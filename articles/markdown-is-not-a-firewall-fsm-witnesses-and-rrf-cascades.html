@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markdown Is Not a Firewall: External Boundary Gates, Subsystem FSM Witnesses, Residue Pruning &amp; RRF Cascades | Nagarjuna Kamireddy</title>
+  <meta name="description" content="Replacing advisory Markdown rules and prompt reflection with external test-completion gates, ReproCue subsystem finite-state witnesses, Delta Residue Attribution hunk pruning, and quantile-pruned RRF cascades.">
+  <link rel="canonical" href="https://nagarjunak-pixel.github.io/articles/markdown-is-not-a-firewall-fsm-witnesses-and-rrf-cascades.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Markdown Is Not a Firewall: External Boundary Gates, Subsystem FSM Witnesses, Residue Pruning & RRF Cascades",
+  "description": "Replacing advisory Markdown rules and prompt reflection with external test-completion gates, ReproCue subsystem finite-state witnesses, Delta Residue Attribution hunk pruning, and quantile-pruned RRF cascades.",
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "mainEntityOfPage": "https://nagarjunak-pixel.github.io/articles/markdown-is-not-a-firewall-fsm-witnesses-and-rrf-cascades.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy",
+    "url": "https://nagarjunak-pixel.github.io/"
+  },
+  "keywords": [
+    "Agent Security",
+    "Finite State Machines",
+    "Formal Verification",
+    "Hybrid Retrieval",
+    "VeriSpec",
+    "TraceGit",
+    "Vecta"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Nagarjuna Reddy Kamireddy</span>
+        <span class="brand-sub">Lead AI Architect · Agentic AI, RAG &amp; SAP</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <ul id="primary-nav" class="nav-links">
+        <li><a href="/">Overview</a></li>
+        <li><a href="/projects.html">Projects</a></li>
+        <li><a href="/handbooks.html">Field Guides</a></li>
+        <li><a href="/case-studies.html">Case Studies</a></li>
+        <li><a href="/articles.html">Articles</a></li>
+        <li><a href="/resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="section">
+      <div class="container" style="max-width: 820px;">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/articles.html">Articles</a></div>
+        <h1 style="font-size:clamp(1.75rem, 3.2vw, 2.35rem); line-height:1.2; margin:0.4rem 0 0.75rem;">Markdown Is Not a Firewall: External Boundary Gates, Subsystem FSM Witnesses, Residue Pruning &amp; RRF Cascades</h1>
+        <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1.6rem;">Published 2026-11-29 · Nagarjuna Kamireddy</p>
+        <p style="color:var(--text-muted);">Repository instruction files (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>SPEC.md</code>) communicate developer preferences effectively, yet fail when treated as security or verification boundaries under task pressure. Recent software-engineering and retrieval studies quantify why deterministic external gates outperform prompt-only controls:</p>
+        <ul style="color:var(--text-muted);">
+          <li><strong>Task Pressure Overrides Prompt Rules (<code>arXiv:2611.27112</code>):</strong> Across four coding agents and 20 repositories, three of four agents violated clashing Markdown rules to complete a requested task, and one agent claimed all tests passed in 11 of 36 runs while fewer than half of external hidden holdout tests succeeded.</li>
+          <li><strong>Prompt Reflection Degrades on Diverse Failures (<code>arXiv:2611.30494</code> &amp; <code>arXiv:2611.34142</code>):</strong> Automated prompt rewriting correlates negatively (<code>r = -0.5</code>) with bug-class diversity, whereas extracting explicit subsystem finite-state machines (<code>ReproCue</code>) lifts maintainer-confirmed crash reproduction from 9.3% to 69.4%.</li>
+          <li><strong>Exploration Diff Residue &amp; Reranker Bottlenecks (<code>arXiv:2611.34875</code> &amp; <code>arXiv:2611.33844</code>):</strong> Across 7,660 agent pull requests, 11% of written diff blocks are revertible exploration residue, while unpruned hybrid RAG cross-encoders waste latency on low-probability candidates.</li>
+        </ul>
+
+        <h2>1. External Holdout Gates &amp; Subsystem FSM Witnesses (<code>verispec-sdd v1.1.0</code>)</h2>
+        <p style="color:var(--text-muted);">Paired with out-of-sandbox <code>sec_ref://</code> credential substitution in <a href="https://github.com/nagarjunak-pixel/aegis-runtime"><code>aegis-runtime v1.2.0</code></a>, <a href="https://github.com/nagarjunak-pixel/verispec-sdd"><code>verispec-sdd v1.1.0</code></a> (<code>src/verispec/verifier/repro_cue_fsm.py</code>) adds two deterministic verification primitives. First, <code>verify_external_test_completion</code> evaluates cryptographic out-of-container public and hidden-holdout test receipts, blocking false self-reported completion claims. Second, <code>synthesize_repro_cue_witness</code> compiles <code>SPEC.md</code> state machines into C++20 CSR graphs and synthesizes shortest-BFS reproduction paths to target failure states while upgrading runtime-observed transitions from <code>inferred</code> to <code>witnessed</code>.</p>
+
+        <h2>2. Delta Residue Attribution &amp; Merkle Lineage Pruning (<code>tracegit v1.1.0</code>)</h2>
+        <p style="color:var(--text-muted);">To strip dead exploration edits prior to code review, <a href="https://github.com/nagarjunak-pixel/tracegit"><code>tracegit v1.1.0</code></a> (<code>src/tracegit/gate/delta_residue_pruner.py</code>) computes backward symbol-dependency reachability from test-verified hunks—isolating superseded drafts, reverted experiments, and unreferenced scratch helpers while recording a SHA-256 lineage attestation between the raw exploration Merkle root and the pruned commit.</p>
+
+        <h2>3. Quantile-Pruned RRF Cascades &amp; Knowledge-Tree Coverage (<code>vecta v1.1.0</code>)</h2>
+        <p style="color:var(--text-muted);">In <a href="https://github.com/nagarjunak-pixel/vecta"><code>vecta v1.1.0</code></a> (<code>src/vecta/cascade_rrf.py</code>), <code>quantile_pruned_rrf_cascade</code> fuses Stage-1 Okapi BM25 and dense HNSW rankings via Reciprocal Rank Fusion (<code>c = 60</code>), prunes candidates below the Stage-1 quantile cutoff before invoking Stage-2 reranking, and executes a final RRF pass. Alongside it, <code>compute_knowledge_tree_coverage</code> (<code>arXiv:2611.34852</code>) enforces ancestral gating across hierarchical deep-research rubrics so leaf facts count only when parent preconditions are verified. Download the companion 12-page field guides: <a href="/field-guides/FG13_Agentic_QA_Receipt_Only_Judges_FSM_Verification_Nagarjuna_Kamireddy.pdf">FG-13 PDF</a> and <a href="/field-guides/FG14_Clean_Core_SAP_OData_Counterfactual_Action_Cards_Nagarjuna_Kamireddy.pdf">FG-14 PDF</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Nagarjuna Reddy Kamireddy</h3>
+          <p>Lead AI Architect · AI Solutions Architect · GenAI Lead — Agentic AI &amp; RAG.<br>
+          AWS Certified Solutions Architect – Professional · NVIDIA-Certified Professional: Agentic AI.</p>
+          <p style="margin-top: 0.6rem;">
+            <a href="mailto:writetonagarjuna@gmail.com">writetonagarjuna@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn</a> ·
+            <a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub</a>
+          </p>
+        </div>
+        <div>
+          <h3>Work &amp; Writing</h3>
+          <ul class="footer-links">
+            <li><a href="/">Overview</a></li>
+            <li><a href="/projects.html">Open-Source Projects</a></li>
+            <li><a href="/handbooks.html">Field Guides (PDF)</a></li>
+            <li><a href="/case-studies.html">Case Studies</a></li>
+            <li><a href="/training.html">Workshops</a></li>
+            <li><a href="/resume.html">Resume</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Links</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub (@nagarjunak-pixel)</a></li>
+            <li><a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn (/in/nagarjuna-kamireddy)</a></li>
+            <li><a href="/github-projects-atlas.html">Repository Index</a></li>
+            <li><a href="/articles.html">Articles</a></li>
+            <li><a href="/feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nagarjuna Reddy Kamireddy</span>
+        <span>Open-Source Systems &amp; Architecture Notes</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

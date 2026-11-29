@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why LLM Judges Rubber-Stamp Failed Tool Calls: Story-Blind Receipt Verification, pass^k Reliability &amp; Counterfactual OData Testing | Nagarjuna Kamireddy</title>
+  <meta name="description" content="Eliminating narrative persuasion bias in LLM-as-a-Judge pipelines via story-blind 7-check receipt verification, combinatorial pass^k reliability, Vernier rank resolution, and counterfactual SAP OData v4 perturbation.">
+  <link rel="canonical" href="https://nagarjunak-pixel.github.io/articles/receipt-only-atomic-judges-and-counterfactual-odata-verification.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Why LLM Judges Rubber-Stamp Failed Tool Calls: Story-Blind Receipt Verification, pass^k Reliability & Counterfactual OData Testing",
+  "description": "Eliminating narrative persuasion bias in LLM-as-a-Judge pipelines via story-blind 7-check receipt verification, combinatorial pass^k reliability, Vernier rank resolution, and counterfactual SAP OData v4 perturbation.",
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "mainEntityOfPage": "https://nagarjunak-pixel.github.io/articles/receipt-only-atomic-judges-and-counterfactual-odata-verification.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy",
+    "url": "https://nagarjunak-pixel.github.io/"
+  },
+  "keywords": [
+    "LLM-as-a-Judge",
+    "Agentic QA",
+    "Statistical Evaluation",
+    "SAP S/4HANA OData",
+    "Clean Core",
+    "Calibra"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Nagarjuna Reddy Kamireddy</span>
+        <span class="brand-sub">Lead AI Architect · Agentic AI, RAG &amp; SAP</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <ul id="primary-nav" class="nav-links">
+        <li><a href="/">Overview</a></li>
+        <li><a href="/projects.html">Projects</a></li>
+        <li><a href="/handbooks.html">Field Guides</a></li>
+        <li><a href="/case-studies.html">Case Studies</a></li>
+        <li><a href="/articles.html">Articles</a></li>
+        <li><a href="/resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="section">
+      <div class="container" style="max-width: 820px;">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/articles.html">Articles</a></div>
+        <h1 style="font-size:clamp(1.75rem, 3.2vw, 2.35rem); line-height:1.2; margin:0.4rem 0 0.75rem;">Why LLM Judges Rubber-Stamp Failed Tool Calls: Story-Blind Receipt Verification, <code>pass^k</code> Reliability &amp; Counterfactual OData Testing</h1>
+        <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1.6rem;">Published 2026-11-29 · Nagarjuna Kamireddy</p>
+        <p style="color:var(--text-muted);">Enterprise teams scaling tool-calling agents across CRM, financial close, and SAP S/4HANA landscapes frequently discover that offline benchmark accuracy fails to predict production incident rates. Three empirical failure modes explain why holistic prose judges and single-snapshot test fixtures overstate reliability:</p>
+        <ul style="color:var(--text-muted);">
+          <li><strong>Narrative Persuasion Bias in LLM Judges:</strong> Across a 500-step production agent audit, a single-prompt LLM-as-a-Judge achieved only 65% accuracy and approved 118 broken tool steps (more than one in four accepted runs) because it weighted the agent's confident final narrative over raw HTTP 500 responses and unchanged state hashes.</li>
+          <li><strong>Leaderboard Over-Resolution &amp; Single-Trial Optimism (<code>arXiv:2611.31619</code>):</strong> Public evaluation tables display distinct integer ranks even when neighbor gaps (0.91 places on GIFT-Eval) sit well inside sampling resolution (6.8 places), producing 43 top-10 rank reversals under task-pool subsampling, while single-try or <code>pass@k</code> metrics conceal multi-trial inconsistency.</li>
+          <li><strong>Coincidence-Passing Database Queries (<code>arXiv:2611.34363</code>):</strong> Evaluated against a single static database snapshot, 54.1% of reward-hacked queries pass by coincidence via hardcoded document IDs or omitted organizational predicates.</li>
+        </ul>
+
+        <h2>1. Story-Blind 7-Check Receipt Grading &amp; <code>pass^k</code> Consistency (<code>calibra v1.1.0</code>)</h2>
+        <p style="color:var(--text-muted);">Building on lessons from operating 255 automated CI checks across 750K+ annual production requests at John Deere, <a href="https://github.com/nagarjunak-pixel/calibra"><code>calibra v1.1.0</code></a> (<code>src/calibra/receipt_atomic_judge.py</code>) enforces <code>story_blind=True</code> so agent prose cannot flip any evaluation outcome. Each tool step is graded strictly over seven binary receipt invariants: <code>tool_invoked</code>, <code>exit_status_ok</code>, <code>target_entity_mutated</code> (<code>before_hash != after_hash</code>), <code>schema_valid</code>, <code>unicode_script_clean</code> (blocking bidirectional control characters and mixed-script homoglyphs), <code>authority_in_scope</code>, and <code>no_unbacked_claim</code>. When an agent's prose claims success while any receipt bit fails, Calibra flags <code>persuasion_hazard_detected=True</code>.</p>
+        <p style="color:var(--text-muted);">For multi-trial SLAs, <code>compute_multi_trial_reliability</code> pairs exact integer-combinatorial <code>pass@k</code> against <code>pass^k = C(c, k) / C(n, k)</code> (all <code>k</code> trials succeeding), alongside <code>vernier_rank_audit</code> for minimum resolvable rank steps and <code>audit_cross_backend_parity</code> (<code>arXiv:2611.34462</code>) for IEEE-754 <code>bfloat16</code> near-tie rank-flip detection.</p>
+
+        <h2>2. System-1 Action Cards &amp; Counterfactual SAP OData Perturbation (<code>enterprise-erp-odata-mcp-server v1.1.0</code>)</h2>
+        <p style="color:var(--text-muted);">In core ERP workflows, <a href="https://github.com/nagarjunak-pixel/enterprise-erp-odata-mcp-server"><code>enterprise-erp-odata-mcp-server v1.1.0</code></a> replaces unconstrained chat-to-SQL loops with two deterministic boundary modules. First, <code>route_erp_action_card</code> maps user keystrokes into mutually exclusive Clean-Core OData v4 action cards (<code>A_PurchaseOrder</code>, <code>A_SalesOrder</code>, <code>A_JournalEntryItem</code>, <code>A_MaterialStock</code>) with automatic <code>CompanyCode</code> and threshold slot extraction, falling back to conversational clarification whenever top-2 probability margins narrow.</p>
+        <p style="color:var(--text-muted);">Second, <code>verify_counterfactual_odata_filter</code> perturbs numeric boundaries (<code>±0.01</code>, <code>±1</code>), rotates <code>CompanyCode</code> and primary-key tuples, and sweeps negated status combinations across four shadow snapshots—blocking tautological filters, vacuous contradictions, and hardcoded-key shortcuts before any query touches SAP S/4HANA. Download the companion 12-page field guides: <a href="/field-guides/FG13_Agentic_QA_Receipt_Only_Judges_FSM_Verification_Nagarjuna_Kamireddy.pdf">FG-13 (Agentic QA &amp; Receipt Judges PDF)</a> and <a href="/field-guides/FG14_Clean_Core_SAP_OData_Counterfactual_Action_Cards_Nagarjuna_Kamireddy.pdf">FG-14 (Clean-Core SAP OData Action Cards PDF)</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Nagarjuna Reddy Kamireddy</h3>
+          <p>Lead AI Architect · AI Solutions Architect · GenAI Lead — Agentic AI &amp; RAG.<br>
+          AWS Certified Solutions Architect – Professional · NVIDIA-Certified Professional: Agentic AI.</p>
+          <p style="margin-top: 0.6rem;">
+            <a href="mailto:writetonagarjuna@gmail.com">writetonagarjuna@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn</a> ·
+            <a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub</a>
+          </p>
+        </div>
+        <div>
+          <h3>Work &amp; Writing</h3>
+          <ul class="footer-links">
+            <li><a href="/">Overview</a></li>
+            <li><a href="/projects.html">Open-Source Projects</a></li>
+            <li><a href="/handbooks.html">Field Guides (PDF)</a></li>
+            <li><a href="/case-studies.html">Case Studies</a></li>
+            <li><a href="/training.html">Workshops</a></li>
+            <li><a href="/resume.html">Resume</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Links</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub (@nagarjunak-pixel)</a></li>
+            <li><a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn (/in/nagarjuna-kamireddy)</a></li>
+            <li><a href="/github-projects-atlas.html">Repository Index</a></li>
+            <li><a href="/articles.html">Articles</a></li>
+            <li><a href="/feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nagarjuna Reddy Kamireddy</span>
+        <span>Open-Source Systems &amp; Architecture Notes</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

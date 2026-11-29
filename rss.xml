@@ -6,9 +6,21 @@
     <atom:link href="https://nagarjunak-pixel.github.io/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Technical architecture articles, regional engineering briefs, open-source releases, and weekly architecture notes by Lead AI Architect Nagarjuna Reddy Kamireddy (Nagarjuna Kamireddy / nagarjunak-pixel).</description>
     <language>en</language>
-    <lastBuildDate>Sat, 28 Nov 2026 05:05:00 +0400</lastBuildDate>
-    
-    
+    <lastBuildDate>Sun, 29 Nov 2026 05:15:00 +0400</lastBuildDate>
+    <item>
+      <title>Why LLM Judges Rubber-Stamp Failed Tool Calls: Story-Blind Receipt Verification, pass^k Reliability &amp; Counterfactual OData Testing</title>
+      <link>https://nagarjunak-pixel.github.io/articles/receipt-only-atomic-judges-and-counterfactual-odata-verification.html</link>
+      <guid isPermaLink="true">https://nagarjunak-pixel.github.io/articles/receipt-only-atomic-judges-and-counterfactual-odata-verification.html</guid>
+      <pubDate>Sun, 29 Nov 2026 05:15:00 +0400</pubDate>
+      <description>Eliminating narrative persuasion bias in LLM-as-a-Judge pipelines via story-blind 7-check receipt verification, combinatorial pass^k reliability, Vernier rank resolution, and counterfactual SAP OData v4 perturbation.</description>
+    </item>
+    <item>
+      <title>Markdown Is Not a Firewall: External Boundary Gates, Subsystem FSM Witnesses, Residue Pruning &amp; RRF Cascades</title>
+      <link>https://nagarjunak-pixel.github.io/articles/markdown-is-not-a-firewall-fsm-witnesses-and-rrf-cascades.html</link>
+      <guid isPermaLink="true">https://nagarjunak-pixel.github.io/articles/markdown-is-not-a-firewall-fsm-witnesses-and-rrf-cascades.html</guid>
+      <pubDate>Sun, 29 Nov 2026 05:15:00 +0400</pubDate>
+      <description>Replacing advisory Markdown rules and prompt reflection with external test-completion gates, ReproCue subsystem finite-state witnesses, Delta Residue Attribution hunk pruning, and quantile-pruned RRF cascades.</description>
+    </item>
     <item>
       <title>From Probabilities to Ledger Decisions: Amount-Scaled Expected Utility, Counterfactual SQL Gates &amp; SHACL Merges</title>
       <link>https://nagarjunak-pixel.github.io/articles/cost-sensitive-decision-layers-and-counterfactual-sql-gates.html</link>
