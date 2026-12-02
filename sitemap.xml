@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/handbooks.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/case-studies.html</loc>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/articles.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/training.html</loc>
@@ -184,5 +184,21 @@
   <url>
     <loc>https://nagarjunak-pixel.github.io/field-guides/FG14_Clean_Core_SAP_OData_Counterfactual_Action_Cards_Nagarjuna_Kamireddy.pdf</loc>
     <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nagarjunak-pixel.github.io/articles/ternary-local-agents-zero-retention-routing-and-portable-connectors.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://nagarjunak-pixel.github.io/articles/constrained-semantic-id-beam-search-and-clarifying-rag-guardrails.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://nagarjunak-pixel.github.io/field-guides/FG15_Sovereign_Ternary_Agents_Zero_Retention_Routing_Portable_MCP_Nagarjuna_Kamireddy.pdf</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://nagarjunak-pixel.github.io/field-guides/FG16_Constrained_Semantic_ID_Recommendation_Clarifying_RAG_Guardrails_Nagarjuna_Kamireddy.pdf</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
 </urlset>

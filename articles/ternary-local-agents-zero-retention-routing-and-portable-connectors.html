@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sovereign &amp; Air-Gapped Agentic Infrastructure: Zero-Retention Routing, Sub-6 GB Ternary Failover, Monitor TPR@1%FPR &amp; Portable MCP | Nagarjuna Kamireddy</title>
+  <meta name="description" content="Preventing regulated telemetry leakage, proxy-benchmarked safety monitor recall collapse at 1% FPR, and proprietary runtime lock-in via PrismGate v1.2.0, SkillBench v1.2.0, and WeaveGraph v1.1.0.">
+  <link rel="canonical" href="https://nagarjunak-pixel.github.io/articles/ternary-local-agents-zero-retention-routing-and-portable-connectors.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Sovereign & Air-Gapped Agentic Infrastructure: Zero-Retention Routing, Sub-6 GB Ternary Failover, Monitor TPR@1%FPR & Portable MCP",
+  "description": "Preventing regulated telemetry leakage, proxy-benchmarked safety monitor recall collapse at 1% FPR, and proprietary runtime lock-in via PrismGate v1.2.0, SkillBench v1.2.0, and WeaveGraph v1.1.0.",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "mainEntityOfPage": "https://nagarjunak-pixel.github.io/articles/ternary-local-agents-zero-retention-routing-and-portable-connectors.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy",
+    "url": "https://nagarjunak-pixel.github.io/"
+  },
+  "keywords": [
+    "Zero Data Retention",
+    "Ternary Quantization",
+    "Agentic Security",
+    "Model Context Protocol",
+    "Multi-Agent Orchestration",
+    "PrismGate"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Nagarjuna Reddy Kamireddy</span>
+        <span class="brand-sub">Lead AI Architect · Agentic AI, RAG &amp; SAP</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <ul id="primary-nav" class="nav-links">
+        <li><a href="/">Overview</a></li>
+        <li><a href="/projects.html">Projects</a></li>
+        <li><a href="/handbooks.html">Field Guides</a></li>
+        <li><a href="/case-studies.html">Case Studies</a></li>
+        <li><a href="/articles.html">Articles</a></li>
+        <li><a href="/resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="section">
+      <div class="container" style="max-width: 820px;">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/articles.html">Articles</a></div>
+        <h1 style="font-size:clamp(1.75rem, 3.2vw, 2.35rem); line-height:1.2; margin:0.4rem 0 0.75rem;">Sovereign &amp; Air-Gapped Agentic Infrastructure: Zero-Retention Routing, Sub-6 GB Ternary Failover, Monitor <code>TPR@1%FPR</code> &amp; Portable MCP</h1>
+        <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1.6rem;">Published 2026-12-02 · Nagarjuna Kamireddy</p>
+        <p style="color:var(--text-muted);">Enterprise teams moving coding and operations agents from sandboxed pilots into regulated financial, healthcare, and industrial environments routinely hit three control-plane blind spots that model upgrades alone do not fix:</p>
+        <ul style="color:var(--text-muted);">
+          <li><strong>Silent Telemetry Retention on Cost-Routed Endpoints:</strong> Latency- and price-driven LLM gateways dispatch serialized tool arguments without checking whether prompts contain IBANs, national IDs, customer emails, or proprietary git diffs destined for telemetry-retaining cloud APIs.</li>
+          <li><strong>Proxy-to-Deployment Safety Monitor Collapse (<code>arXiv:2611.34890</code>):</strong> Runtime monitors evaluated on clean synthetic prompt-injection benchmarks often report <code>0.96+</code> overall AUROC while missing more than half of obfuscated multi-step tool-abuse traces at the strict <code>1%</code> false-positive ceiling required by security operations centers.</li>
+          <li><strong>Shared-State Corruption &amp; Managed Runtime Lock-In:</strong> Parallel multi-agent worktrees writing into flat dictionaries overwrite global configuration or sibling session state, while proprietary cloud connector registries prevent air-gapped execution.</li>
+        </ul>
+
+        <h2>1. Zero-Retention Policy Routing &amp; Sub-6 GB Ternary Failover (<code>prism-gate v1.2.0</code> &amp; <code>skillbench v1.2.0</code>)</h2>
+        <p style="color:var(--text-muted);"><a href="https://github.com/nagarjunak-pixel/prism-gate"><code>prism-gate v1.2.0</code></a> (<code>src/prism_gate/routing/zero_retention_policy.py</code>) introduces <code>ZeroRetentionPolicyRouter</code> ahead of upstream socket dispatch. Whenever payload inspection detects regulated PII, private keys, unified git diffs, or sovereign tenancy, the router deterministically blocks every <code>telemetry_retained</code> and <code>ephemeral_30d</code> endpoint. For air-gapped or on-premise sovereign workloads, it fails over to compact 1.58-bit ternary local tool-calling endpoints (such as <code>bonsai-27b-ternary-5.9gb</code> fitting inside a 6 GB VRAM envelope) while enforcing explicit memory and tool-calling capability checks.</p>
+        <p style="color:var(--text-muted);">To audit monitor reliability under realistic alert budgets, <a href="https://github.com/nagarjunak-pixel/skillbench"><code>skillbench v1.2.0</code></a> (<code>src/skillbench/engine/monitor_proxy_sensitivity.py</code>) pairs exact empirical AUROC with conservative <code>TPR@1%FPR</code> operating-point evaluation across both synthetic proxy suites and covert exfiltration traces, flagging <code>proxy_overoptimism_hazard=True</code> whenever recall drops by 15 percentage points or more.</p>
+
+        <h2>2. Scoped Multi-Agent State Envelopes &amp; Portable MCP Bundles (<code>weavegraph v1.1.0</code>)</h2>
+        <p style="color:var(--text-muted);"><a href="https://github.com/nagarjunak-pixel/weavegraph"><code>weavegraph v1.1.0</code></a> hardens parallel multi-agent software engineering along two axes. First, <code>ScopedStateEnvelope</code> enforces copy-on-write namespace ACLs across <code>app:*</code>, <code>user:*</code>, and <code>session:&lt;lane_id&gt;:*</code> keys so <code>builder</code> and <code>validator</code> lanes cannot mutate global settings or sibling worktree state, while <code>schedule_plan_build_validate_waves</code> enforces stage-monotonic <code>Plan &rarr; Build &rarr; Validate</code> barriers. Second, <code>export_portable_connector_manifest</code> compiles stdio JSON-RPC 2.0 MCP tools and OpenAPI 3.1 HTTP schemas into a single SHA-256 attested offline bundle. Download the companion 12-page field guide: <a href="/field-guides/FG15_Sovereign_Ternary_Agents_Zero_Retention_Routing_Portable_MCP_Nagarjuna_Kamireddy.pdf">FG-15 (Sovereign Ternary Agents, Zero-Retention Routing &amp; Portable MCP PDF)</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Nagarjuna Reddy Kamireddy</h3>
+          <p>Lead AI Architect · AI Solutions Architect · GenAI Lead — Agentic AI &amp; RAG.<br>
+          AWS Certified Solutions Architect – Professional · NVIDIA-Certified Professional: Agentic AI.</p>
+          <p style="margin-top: 0.6rem;">
+            <a href="mailto:writetonagarjuna@gmail.com">writetonagarjuna@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn</a> ·
+            <a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub</a>
+          </p>
+        </div>
+        <div>
+          <h3>Work &amp; Writing</h3>
+          <ul class="footer-links">
+            <li><a href="/">Overview</a></li>
+            <li><a href="/projects.html">Open-Source Projects</a></li>
+            <li><a href="/handbooks.html">Field Guides (PDF)</a></li>
+            <li><a href="/case-studies.html">Case Studies</a></li>
+            <li><a href="/training.html">Workshops</a></li>
+            <li><a href="/resume.html">Resume</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Links</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub (@nagarjunak-pixel)</a></li>
+            <li><a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn (/in/nagarjuna-kamireddy)</a></li>
+            <li><a href="/github-projects-atlas.html">Repository Index</a></li>
+            <li><a href="/articles.html">Articles</a></li>
+            <li><a href="/feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nagarjuna Reddy Kamireddy</span>
+        <span>Open-Source Systems &amp; Architecture Notes</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalog-Grounded Retrieval &amp; Clarifying RAG Guardrails: Prefix-Shared Semantic-ID Beam Search, Subword Fertility &amp; Reversible Memory | Nagarjuna Kamireddy</title>
+  <meta name="description" content="Eliminating out-of-catalog SKU hallucinations, subword identifier splintering, blanket safety over-refusals, and destructive KB deletions via Vecta v1.2.0 and Enterprise Help-Desk RAG v1.1.0.">
+  <link rel="canonical" href="https://nagarjunak-pixel.github.io/articles/constrained-semantic-id-beam-search-and-clarifying-rag-guardrails.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Catalog-Grounded Retrieval & Clarifying RAG Guardrails: Prefix-Shared Semantic-ID Beam Search, Subword Fertility & Reversible Memory",
+  "description": "Eliminating out-of-catalog SKU hallucinations, subword identifier splintering, blanket safety over-refusals, and destructive KB deletions via Vecta v1.2.0 and Enterprise Help-Desk RAG v1.1.0.",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "mainEntityOfPage": "https://nagarjunak-pixel.github.io/articles/constrained-semantic-id-beam-search-and-clarifying-rag-guardrails.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy",
+    "url": "https://nagarjunak-pixel.github.io/"
+  },
+  "keywords": [
+    "Semantic ID",
+    "Constrained Beam Search",
+    "Hybrid RAG",
+    "Subword Fertility",
+    "AI Guardrails",
+    "Vecta"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Nagarjuna Reddy Kamireddy</span>
+        <span class="brand-sub">Lead AI Architect · Agentic AI, RAG &amp; SAP</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <ul id="primary-nav" class="nav-links">
+        <li><a href="/">Overview</a></li>
+        <li><a href="/projects.html">Projects</a></li>
+        <li><a href="/handbooks.html">Field Guides</a></li>
+        <li><a href="/case-studies.html">Case Studies</a></li>
+        <li><a href="/articles.html">Articles</a></li>
+        <li><a href="/resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="section">
+      <div class="container" style="max-width: 820px;">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/articles.html">Articles</a></div>
+        <h1 style="font-size:clamp(1.75rem, 3.2vw, 2.35rem); line-height:1.2; margin:0.4rem 0 0.75rem;">Catalog-Grounded Retrieval &amp; Clarifying RAG Guardrails: Prefix-Shared Semantic-ID Beam Search, Subword Fertility &amp; Reversible Memory</h1>
+        <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1.6rem;">Published 2026-12-02 · Nagarjuna Kamireddy</p>
+        <p style="color:var(--text-muted);">Fast approximate nearest-neighbor search solves candidate latency, yet enterprise parts-catalog recommenders and IT/SAP help-desk assistants continue to fail downstream along four concrete failure modes:</p>
+        <ul style="color:var(--text-muted);">
+          <li><strong>Out-of-Catalog Generative SKU Hallucinations:</strong> Unconstrained autoregressive recommenders and tool-argument decoders synthesize plausible material numbers or discontinued SKUs that do not exist in active ERP masters.</li>
+          <li><strong>Subword Token Fragmentation on Technical Identifiers (<code>arXiv:2611.34938</code>):</strong> General-purpose BPE tokenizers splinter codes such as <code>MAT-S4H-9940-REV12B</code> and <code>Art.42(3)(b)-GDPR</code> into high-fertility subword sequences, diluting dense vector similarity on exact code lookups.</li>
+          <li><strong>Blanket Safety Over-Refusals &amp; Destructive Memory Purges (<code>arXiv:2611.34696</code>, <code>arXiv:2611.34915</code>):</strong> Binary safety filters block legitimate staging operations when ticket context is incomplete, while automated KB cleanup jobs permanently erase unverified runbooks.</li>
+        </ul>
+
+        <h2>1. Prefix-Shared Semantic-ID Beam Search &amp; Subword Fertility Auditing (<code>vecta v1.2.0</code>)</h2>
+        <p style="color:var(--text-muted);"><a href="https://github.com/nagarjunak-pixel/vecta"><code>vecta v1.2.0</code></a> (<code>src/vecta/semantic_id_beam.py</code>) adds <code>SemanticTrieBeamIndex</code>, compiling active catalog items into a prefix-shared radix trie over discrete Semantic-ID codebook tuples (following the <code>vLLM-GR</code> constrained generative recommendation pattern). At every decoding step, <code>constrained_beam_search</code> masks transitions outside <code>allowed_next_tokens(prefix)</code>, guaranteeing that 100% of returned top-k beams map to valid in-catalog items. Alongside it, <code>audit_subword_fertility</code> measures subword fragmentation per whitespace token and triggers <code>recommend_hybrid_lexical_guard=True</code> so high-fertility SKU and clause queries preserve exact BM25 and Semantic-ID weighting.</p>
+
+        <h2>2. Clarifying Precondition Gates &amp; Reversible SHA-256 KB Quarantine (<code>enterprise-helpdesk-rag-guardrails v1.1.0</code>)</h2>
+        <p style="color:var(--text-muted);"><a href="https://github.com/nagarjunak-pixel/enterprise-helpdesk-rag-guardrails"><code>enterprise-helpdesk-rag-guardrails v1.1.0</code></a> upgrades binary guardrail triage into three deterministic regimes via <code>evaluate_clarifying_safety_gate</code>: unconditional <code>HARD_BLOCK</code> for security-control bypasses (disabling MFA or audit logs) and unapproved production drops, <code>CLARIFY_PRECONDITION</code> returning targeted questions when authorized IAM, firewall, or restore requests omit <code>target_environment</code> or <code>change_ticket_id</code>, and <code>ALLOW</code> for read-only or fully specified tickets.</p>
+        <p style="color:var(--text-muted);">For knowledge-base hygiene, <code>ReversibleMemoryGuard</code> demotes stale or anomaly-flagged articles from <code>ACTIVE</code> to <code>QUARANTINED</code> with zero destructive byte deletions, requiring named reviewer sign-off and SHA-256 snapshot verification before restoration. Download the companion 12-page field guide: <a href="/field-guides/FG16_Constrained_Semantic_ID_Recommendation_Clarifying_RAG_Guardrails_Nagarjuna_Kamireddy.pdf">FG-16 (Catalog-Grounded Retrieval &amp; Clarifying RAG Guardrails PDF)</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Nagarjuna Reddy Kamireddy</h3>
+          <p>Lead AI Architect · AI Solutions Architect · GenAI Lead — Agentic AI &amp; RAG.<br>
+          AWS Certified Solutions Architect – Professional · NVIDIA-Certified Professional: Agentic AI.</p>
+          <p style="margin-top: 0.6rem;">
+            <a href="mailto:writetonagarjuna@gmail.com">writetonagarjuna@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn</a> ·
+            <a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub</a>
+          </p>
+        </div>
+        <div>
+          <h3>Work &amp; Writing</h3>
+          <ul class="footer-links">
+            <li><a href="/">Overview</a></li>
+            <li><a href="/projects.html">Open-Source Projects</a></li>
+            <li><a href="/handbooks.html">Field Guides (PDF)</a></li>
+            <li><a href="/case-studies.html">Case Studies</a></li>
+            <li><a href="/training.html">Workshops</a></li>
+            <li><a href="/resume.html">Resume</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Links</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub (@nagarjunak-pixel)</a></li>
+            <li><a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn (/in/nagarjuna-kamireddy)</a></li>
+            <li><a href="/github-projects-atlas.html">Repository Index</a></li>
+            <li><a href="/articles.html">Articles</a></li>
+            <li><a href="/feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nagarjuna Reddy Kamireddy</span>
+        <span>Open-Source Systems &amp; Architecture Notes</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

@@ -6,7 +6,21 @@
     <atom:link href="https://nagarjunak-pixel.github.io/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Technical architecture articles, regional engineering briefs, open-source releases, and weekly architecture notes by Lead AI Architect Nagarjuna Reddy Kamireddy (Nagarjuna Kamireddy / nagarjunak-pixel).</description>
     <language>en</language>
-    <lastBuildDate>Sun, 29 Nov 2026 05:15:00 +0400</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 05:12:00 +0400</lastBuildDate>
+    <item>
+      <title>Sovereign &amp; Air-Gapped Agentic Infrastructure: Zero-Retention Routing, Sub-6 GB Ternary Failover, Monitor TPR@1%FPR &amp; Portable MCP</title>
+      <link>https://nagarjunak-pixel.github.io/articles/ternary-local-agents-zero-retention-routing-and-portable-connectors.html</link>
+      <guid isPermaLink="true">https://nagarjunak-pixel.github.io/articles/ternary-local-agents-zero-retention-routing-and-portable-connectors.html</guid>
+      <pubDate>Wed, 02 Dec 2026 05:12:00 +0400</pubDate>
+      <description>Preventing regulated telemetry leakage, proxy-benchmarked safety monitor recall collapse at 1% FPR, and proprietary runtime lock-in via PrismGate v1.2.0, SkillBench v1.2.0, and WeaveGraph v1.1.0.</description>
+    </item>
+    <item>
+      <title>Catalog-Grounded Retrieval &amp; Clarifying RAG Guardrails: Prefix-Shared Semantic-ID Beam Search, Subword Fertility &amp; Reversible Memory</title>
+      <link>https://nagarjunak-pixel.github.io/articles/constrained-semantic-id-beam-search-and-clarifying-rag-guardrails.html</link>
+      <guid isPermaLink="true">https://nagarjunak-pixel.github.io/articles/constrained-semantic-id-beam-search-and-clarifying-rag-guardrails.html</guid>
+      <pubDate>Wed, 02 Dec 2026 05:12:00 +0400</pubDate>
+      <description>Eliminating out-of-catalog SKU hallucinations, subword identifier splintering, blanket safety over-refusals, and destructive KB deletions via Vecta v1.2.0 and Enterprise Help-Desk RAG v1.1.0.</description>
+    </item>
     <item>
       <title>Why LLM Judges Rubber-Stamp Failed Tool Calls: Story-Blind Receipt Verification, pass^k Reliability &amp; Counterfactual OData Testing</title>
       <link>https://nagarjunak-pixel.github.io/articles/receipt-only-atomic-judges-and-counterfactual-odata-verification.html</link>
