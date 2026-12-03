@@ -6,7 +6,21 @@
     <atom:link href="https://nagarjunak-pixel.github.io/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Technical architecture articles, regional engineering briefs, open-source releases, and weekly architecture notes by Lead AI Architect Nagarjuna Reddy Kamireddy (Nagarjuna Kamireddy / nagarjunak-pixel).</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 05:12:00 +0400</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 05:04:00 +0400</lastBuildDate>
+    <item>
+      <title>Why Authorized Retries Still Double-Charge: Policy-Constrained Causal Repair, Idempotency Receipts &amp; Bank-Grade Agentic Governance</title>
+      <link>https://nagarjunak-pixel.github.io/articles/policy-constrained-causal-repair-and-bank-llm-mrm.html</link>
+      <guid isPermaLink="true">https://nagarjunak-pixel.github.io/articles/policy-constrained-causal-repair-and-bank-llm-mrm.html</guid>
+      <pubDate>Thu, 03 Dec 2026 05:04:00 +0400</pubDate>
+      <description>Eliminating duplicate-write timeout harms, multi-hop goal drift, and constant judge prior bias across banking and ERP agent workflows via AegisRuntime v1.3.0 and Calibra v1.2.0.</description>
+    </item>
+    <item>
+      <title>Fixing Multi-Agent Handoff Collapse, Semantic Read-vs-Write Drift &amp; Repo Instruction Clashes</title>
+      <link>https://nagarjunak-pixel.github.io/articles/handoff-constraint-envelopes-and-instruction-clash-detection.html</link>
+      <guid isPermaLink="true">https://nagarjunak-pixel.github.io/articles/handoff-constraint-envelopes-and-instruction-clash-detection.html</guid>
+      <pubDate>Thu, 03 Dec 2026 05:04:00 +0400</pubDate>
+      <description>Preventing mid-task multi-agent handoff amnesia, stale-read overwrites, contradictory repository instruction files, and raw API join drift via CompanyOS v1.2.0, VeriSpec-SDD v1.2.0, and LangGraph-Newsroom v1.2.0.</description>
+    </item>
     <item>
       <title>Sovereign &amp; Air-Gapped Agentic Infrastructure: Zero-Retention Routing, Sub-6 GB Ternary Failover, Monitor TPR@1%FPR &amp; Portable MCP</title>
       <link>https://nagarjunak-pixel.github.io/articles/ternary-local-agents-zero-retention-routing-and-portable-connectors.html</link>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixing Multi-Agent Handoff Collapse, Semantic Read-vs-Write Drift &amp; Repo Instruction Clashes | Nagarjuna Kamireddy</title>
+  <meta name="description" content="Preventing mid-task multi-agent handoff amnesia, stale-read overwrites, contradictory repository instruction files, and raw API join drift via CompanyOS v1.2.0, VeriSpec-SDD v1.2.0, and LangGraph-Newsroom v1.2.0.">
+  <link rel="canonical" href="https://nagarjunak-pixel.github.io/articles/handoff-constraint-envelopes-and-instruction-clash-detection.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Fixing Multi-Agent Handoff Collapse, Semantic Read-vs-Write Drift & Repo Instruction Clashes",
+  "description": "Preventing mid-task multi-agent handoff amnesia, stale-read overwrites, contradictory repository instruction files, and raw API join drift via CompanyOS v1.2.0, VeriSpec-SDD v1.2.0, and LangGraph-Newsroom v1.2.0.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "mainEntityOfPage": "https://nagarjunak-pixel.github.io/articles/handoff-constraint-envelopes-and-instruction-clash-detection.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy",
+    "url": "https://nagarjunak-pixel.github.io/"
+  },
+  "keywords": [
+    "Multi-Agent Systems",
+    "SAP Clean Core",
+    "Semantic Layer",
+    "Model Context Protocol",
+    "CompanyOS",
+    "VeriSpec-SDD"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Nagarjuna Reddy Kamireddy</span>
+        <span class="brand-sub">Lead AI Architect · Agentic AI, RAG &amp; SAP</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <ul id="primary-nav" class="nav-links">
+        <li><a href="/">Overview</a></li>
+        <li><a href="/projects.html">Projects</a></li>
+        <li><a href="/handbooks.html">Field Guides</a></li>
+        <li><a href="/case-studies.html">Case Studies</a></li>
+        <li><a href="/articles.html">Articles</a></li>
+        <li><a href="/resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="section">
+      <div class="container" style="max-width: 820px;">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/articles.html">Articles</a></div>
+        <h1 style="font-size:clamp(1.75rem, 3.2vw, 2.35rem); line-height:1.2; margin:0.4rem 0 0.75rem;">Fixing Multi-Agent Handoff Collapse, Semantic Read-vs-Write Drift &amp; Repo Instruction Clashes</h1>
+        <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1.6rem;">Published 2026-12-03 · Nagarjuna Kamireddy</p>
+        <p style="color:var(--text-muted);">Enterprise engineering and data organizations scaling specialized multi-agent workflows across SAP S/4HANA, analytical warehouses, and active codebases encounter three structural bottlenecks:</p>
+        <ul style="color:var(--text-muted);">
+          <li><strong>Mid-Task Multi-Agent Handoff Collapse (<code>arXiv:2612.01514</code>):</strong> Frontier models that solve solo tasks reliably drop from <code>100%</code> to <code>45.6%</code> completion on mid-task handoffs when Agent A summarizes actions without transferring discovered constraints and touched state hashes.</li>
+          <li><strong>Cross-Tool Repository Instruction Clashes (<code>arXiv:2612.00485</code>):</strong> Roughly one in five engineering repositories maintain conflicting directives across <code>AGENTS.md</code>, <code>CLAUDE.md</code>, and <code>.cursorrules</code>, causing coding agents to pick whichever rule finishes fastest.</li>
+          <li><strong>Multi-API Analytical Join Drift &amp; Context Blowout:</strong> Joining ERP, CRM, and billing records inside prompt memory via paginated MCP calls corrupts KPI definitions and floods context windows with 20K-token JSON blobs.</li>
+        </ul>
+
+        <h2>1. Version-Bound Commit Contracts, 5-Field Handoffs &amp; Instruction Clash Auditing (<code>company-os v1.2.0</code> &amp; <code>verispec-sdd v1.2.0</code>)</h2>
+        <p style="color:var(--text-muted);"><a href="https://github.com/nagarjunak-pixel/company-os"><code>company-os v1.2.0</code></a> (<code>company_os/handoff_and_contracts.py</code>) pairs two coordination contracts: <code>VersionBoundCommitContract</code> (<code>arXiv:2611.40161</code>), pinning every agent write to <code>(expected_base_hashes, allowed_paths, preview_diff_sha256)</code> to eliminate stale-read clobbers, and <code>validate_handoff_envelope</code>, enforcing five mandatory handoff fields (<code>goal_done_criteria</code>, <code>hard_constraints</code>, <code>verified_facts</code>, <code>touched_paths_hashes</code>, and <code>open_risks</code>). In parallel, <a href="https://github.com/nagarjunak-pixel/verispec-sdd"><code>verispec-sdd v1.2.0</code></a> (<code>src/verispec/verifier/instruction_clash_auditor.py</code>) scans multi-file repository instruction sets to block contradictory mocking, package-manager, typing, and git-push rules prior to merge.</p>
+
+        <h2>2. Separating Modeled Semantic Read Planes From Governed MCP Write Planes (<code>langgraph-newsroom v1.2.0</code>)</h2>
+        <p style="color:var(--text-muted);">Applying clean-core SAP HANA pushdown principles, <a href="https://github.com/nagarjunak-pixel/langgraph-newsroom"><code>langgraph-newsroom v1.2.0</code></a> (<code>src/newsroom/plane_and_context_governor.py</code>) introduces <code>route_read_vs_mcp_write_plane</code> to direct cross-domain analytical joins to modeled warehouse semantic views while reserving typed MCP/OData tools strictly for idempotency-keyed mutations. Oversized tool outputs offload behind 100-line paged <code>PointerContextOffloader</code> handles, while <code>compress_trusuco_checkpoint</code> (<code>arXiv:2611.31621</code>) truncates older reasoning turns without losing <code>[SRC-*]</code> citations or numeric metrics. Download the companion 12-page field guide: <a href="/field-guides/FG18_CDAO_SAP_Clean_Core_Data_Plane_vs_MCP_Action_Plane_Nagarjuna_Kamireddy.pdf">FG-18 (CDAO &amp; SAP Clean-Core Data Plane vs MCP Write Plane PDF)</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Nagarjuna Reddy Kamireddy</h3>
+          <p>Lead AI Architect · AI Solutions Architect · GenAI Lead — Agentic AI &amp; RAG.<br>
+          AWS Certified Solutions Architect – Professional · NVIDIA-Certified Professional: Agentic AI.</p>
+          <p style="margin-top: 0.6rem;">
+            <a href="mailto:writetonagarjuna@gmail.com">writetonagarjuna@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn</a> ·
+            <a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub</a>
+          </p>
+        </div>
+        <div>
+          <h3>Work &amp; Writing</h3>
+          <ul class="footer-links">
+            <li><a href="/">Overview</a></li>
+            <li><a href="/projects.html">Open-Source Projects</a></li>
+            <li><a href="/handbooks.html">Field Guides (PDF)</a></li>
+            <li><a href="/case-studies.html">Case Studies</a></li>
+            <li><a href="/training.html">Workshops</a></li>
+            <li><a href="/resume.html">Resume</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Links</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub (@nagarjunak-pixel)</a></li>
+            <li><a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn (/in/nagarjuna-kamireddy)</a></li>
+            <li><a href="/github-projects-atlas.html">Repository Index</a></li>
+            <li><a href="/articles.html">Articles</a></li>
+            <li><a href="/feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nagarjuna Reddy Kamireddy</span>
+        <span>Open-Source Systems &amp; Architecture Notes</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

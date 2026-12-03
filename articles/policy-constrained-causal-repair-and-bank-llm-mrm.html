@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Authorized Retries Still Double-Charge: Policy-Constrained Causal Repair, Idempotency Receipts &amp; Bank-Grade Agentic Governance | Nagarjuna Kamireddy</title>
+  <meta name="description" content="Eliminating duplicate-write timeout harms, multi-hop goal drift, and constant judge prior bias across banking and ERP agent workflows via AegisRuntime v1.3.0 and Calibra v1.2.0.">
+  <link rel="canonical" href="https://nagarjunak-pixel.github.io/articles/policy-constrained-causal-repair-and-bank-llm-mrm.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Why Authorized Retries Still Double-Charge: Policy-Constrained Causal Repair, Idempotency Receipts & Bank-Grade Agentic Governance",
+  "description": "Eliminating duplicate-write timeout harms, multi-hop goal drift, and constant judge prior bias across banking and ERP agent workflows via AegisRuntime v1.3.0 and Calibra v1.2.0.",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "mainEntityOfPage": "https://nagarjunak-pixel.github.io/articles/policy-constrained-causal-repair-and-bank-llm-mrm.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy",
+    "url": "https://nagarjunak-pixel.github.io/"
+  },
+  "keywords": [
+    "Model Risk Management",
+    "Agentic Governance",
+    "Idempotency",
+    "Causal Timeout Repair",
+    "AegisRuntime",
+    "Calibra"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Nagarjuna Reddy Kamireddy</span>
+        <span class="brand-sub">Lead AI Architect · Agentic AI, RAG &amp; SAP</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <ul id="primary-nav" class="nav-links">
+        <li><a href="/">Overview</a></li>
+        <li><a href="/projects.html">Projects</a></li>
+        <li><a href="/handbooks.html">Field Guides</a></li>
+        <li><a href="/case-studies.html">Case Studies</a></li>
+        <li><a href="/articles.html">Articles</a></li>
+        <li><a href="/resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="section">
+      <div class="container" style="max-width: 820px;">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/articles.html">Articles</a></div>
+        <h1 style="font-size:clamp(1.75rem, 3.2vw, 2.35rem); line-height:1.2; margin:0.4rem 0 0.75rem;">Why Authorized Retries Still Double-Charge: Policy-Constrained Causal Repair, Idempotency Receipts &amp; Bank-Grade Agentic Governance</h1>
+        <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1.6rem;">Published 2026-12-03 · Nagarjuna Kamireddy</p>
+        <p style="color:var(--text-muted);">Financial institutions and regulated enterprises extending AI agents from read-only copilots into payment, refund, and SAP FI/MM settlement flows discover that stateless per-call permission checks fail under routine network faults. Three empirical failure modes dominate regulated Model Risk Management (MRM) reviews:</p>
+        <ul style="color:var(--text-muted);">
+          <li><strong>Duplicate-Write Harms After Authorized Timeouts (<code>arXiv:2612.00565</code>):</strong> Evaluating tool permissions one call at a time incurs <code>3.7x–7.0x</code> higher operational risk after <code>TIMEOUT</code> or <code>HTTP 502–504</code> responses, because an automatic retry of an approved write double-settles whenever the original request committed upstream before the socket dropped.</li>
+          <li><strong>Multi-Hop Trajectory Goal Drift (<code>arXiv:2611.41434</code>):</strong> Indirect prompt injections inside vendor invoices or ticket threads steer intermediate lookups off-mandate across multi-step workflows without triggering single-step syntax blocks.</li>
+          <li><strong>Prompt-Independent Judge Offset Bias (<code>arXiv:2611.39674</code>):</strong> Across 31 decision models and evaluators, constant label and position priors inflate reported accuracy by <code>+4.5</code> to <code>+10.7</code> points independent of input evidence.</li>
+        </ul>
+
+        <h2>1. Policy-Constrained Causal Timeout Repair &amp; Goal-Drift Guards (<code>aegis-runtime v1.3.0</code>)</h2>
+        <p style="color:var(--text-muted);"><a href="https://github.com/nagarjunak-pixel/aegis-runtime"><code>aegis-runtime v1.3.0</code></a> (<code>src/aegis/policy/causal_timeout_repair.py</code>) replaces blind tool retries with <code>CausalTimeoutRepairGate</code>. Prior to initial dispatch, the runtime derives a deterministic SHA-256 <code>idempotency_key</code> over <code>(actor_id, tool_name, canonical_payload)</code>. Whenever a write returns <code>TIMEOUT</code> or <code>HTTP 502..504</code>, the key enters <code>IN_FLIGHT_UNCERTAIN</code> and subsequent retries are blocked (<code>BLOCK_UNRECONCILED_TIMEOUT_RETRY</code>) until a read-only ledger status check supplies a signed reconciliation receipt—skipping execution if the first write settled and permitting a verified retry only when zero prior mutation is proved. Alongside it, <code>GoalDriftStepGuard</code> tracks exponentially weighted lexical alignment against the authenticated user mandate and halts unauthorized domain pivots.</p>
+
+        <h2>2. Null-Counterfactual Judge Offset Decomposition (<code>calibra v1.2.0</code>)</h2>
+        <p style="color:var(--text-muted);">To satisfy SR 11-7, ISO/IEC 42001, and EU AI Act evaluator validation, <a href="https://github.com/nagarjunak-pixel/calibra"><code>calibra v1.2.0</code></a> (<code>src/calibra/offset_bias_audit.py</code>) adds <code>audit_offset_prior_bias</code> and <code>debias_probabilities_with_null_prior</code>. By probing LLM judges and risk routers on content-free or permuted null counterfactuals, Calibra quantifies exact per-class <code>constant_prior_offset</code>, subtracts static log-odds priors, and pairs debiased evaluators with story-blind 7-check execution receipts. Download the companion 12-page field guide: <a href="/field-guides/FG17_Bank_LLM_MRM_Causal_Timeout_Repair_Head_of_AI_Governance_Nagarjuna_Kamireddy.pdf">FG-17 (Bank LLM MRM &amp; Agentic Governance PDF)</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Nagarjuna Reddy Kamireddy</h3>
+          <p>Lead AI Architect · AI Solutions Architect · GenAI Lead — Agentic AI &amp; RAG.<br>
+          AWS Certified Solutions Architect – Professional · NVIDIA-Certified Professional: Agentic AI.</p>
+          <p style="margin-top: 0.6rem;">
+            <a href="mailto:writetonagarjuna@gmail.com">writetonagarjuna@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn</a> ·
+            <a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub</a>
+          </p>
+        </div>
+        <div>
+          <h3>Work &amp; Writing</h3>
+          <ul class="footer-links">
+            <li><a href="/">Overview</a></li>
+            <li><a href="/projects.html">Open-Source Projects</a></li>
+            <li><a href="/handbooks.html">Field Guides (PDF)</a></li>
+            <li><a href="/case-studies.html">Case Studies</a></li>
+            <li><a href="/training.html">Workshops</a></li>
+            <li><a href="/resume.html">Resume</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Links</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub (@nagarjunak-pixel)</a></li>
+            <li><a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn (/in/nagarjuna-kamireddy)</a></li>
+            <li><a href="/github-projects-atlas.html">Repository Index</a></li>
+            <li><a href="/articles.html">Articles</a></li>
+            <li><a href="/feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nagarjuna Reddy Kamireddy</span>
+        <span>Open-Source Systems &amp; Architecture Notes</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

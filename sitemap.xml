@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/handbooks.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/case-studies.html</loc>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/articles.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/training.html</loc>
@@ -200,5 +200,21 @@
   <url>
     <loc>https://nagarjunak-pixel.github.io/field-guides/FG16_Constrained_Semantic_ID_Recommendation_Clarifying_RAG_Guardrails_Nagarjuna_Kamireddy.pdf</loc>
     <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://nagarjunak-pixel.github.io/articles/policy-constrained-causal-repair-and-bank-llm-mrm.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://nagarjunak-pixel.github.io/articles/handoff-constraint-envelopes-and-instruction-clash-detection.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://nagarjunak-pixel.github.io/field-guides/FG17_Bank_LLM_MRM_Causal_Timeout_Repair_Head_of_AI_Governance_Nagarjuna_Kamireddy.pdf</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://nagarjunak-pixel.github.io/field-guides/FG18_CDAO_SAP_Clean_Core_Data_Plane_vs_MCP_Action_Plane_Nagarjuna_Kamireddy.pdf</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
 </urlset>
