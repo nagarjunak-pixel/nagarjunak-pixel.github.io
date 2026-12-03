@@ -6,7 +6,7 @@
     "image": "https://nagarjunak-pixel.github.io/assets/img/nagarjuna-reddy-kamireddy.jpg",
     "email": "writetonagarjuna@gmail.com",
     "url": "https://nagarjunak-pixel.github.io/",
-    "summary": "Lead AI Architect with 22 years in enterprise data and AI: a decade of production ML and GenAI (John Deere, Persistent Systems, Vertiv, Soham Global), built on a decade embedded at client sites as an SAP BW / BPC / HANA consultant across India, Malaysia, Singapore, the UK, and the US. Most recently owned architecture and led a 12+ member team for 23+ AI initiatives at John Deere (01/2023 \u2013 10/2026) \u2014 750K+ automated requests and 42K+ hours saved in FY26. AWS Certified Solutions Architect \u2013 Professional (SAP-C02) \u00b7 NVIDIA-Certified Professional: Agentic AI (NCP-AAI).",
+    "summary": "Lead AI Architect with 22 years in enterprise data and AI: a decade of production ML and GenAI (John Deere, Persistent Systems, Vertiv, Soham Global), built on a decade embedded at client sites as an SAP BW / BPC / HANA consultant across India, Malaysia, Singapore, the UK, and the US. Most recently owned architecture and led a 12+ member team for 23+ AI initiatives at John Deere (01/2023 \u2013 10/2026) \u2014 750K+ automated requests and 42K+ hours saved in FY26. ISB Chief Digital and AI Officer (CDAIO) \u00b7 Open Certified Architect (Open CA) Level 3: Distinguished Architect (The Open Group) \u00b7 Senior Member, IEEE \u00b7 ISO/IEC 42001 Senior Lead Implementer (PECB) \u00b7 Artificial Intelligence Governance Professional \u2014 AIGP (IAPP) \u00b7 AWS Certified Solutions Architect \u2013 Professional (SAP-C02) \u00b7 AWS Certified Generative AI Developer \u2013 Professional (AIP-C01) \u00b7 Claude Certified Architect \u2013 Professional (CCAR-P, Anthropic) \u00b7 NVIDIA-Certified Professional: Agentic AI (NCP-AAI) & Generative AI LLMs (NCP-GENL).",
     "profiles": [
       {
         "network": "LinkedIn",
@@ -85,12 +85,44 @@
   ],
   "certificates": [
     {
+      "name": "Chief Digital and AI Officer (CDAIO) Programme \u2014 Indian School of Business (ISB) Executive Education",
+      "issuer": "Indian School of Business (ISB) Executive Education"
+    },
+    {
+      "name": "Open Certified Architect (Open CA) Level 3: Distinguished Architect \u2014 The Open Group",
+      "issuer": "The Open Group"
+    },
+    {
+      "name": "Senior Member \u2014 IEEE",
+      "issuer": "IEEE"
+    },
+    {
+      "name": "ISO/IEC 42001 Senior Lead Implementer \u2014 PECB",
+      "issuer": "PECB"
+    },
+    {
+      "name": "Artificial Intelligence Governance Professional (AIGP) \u2014 IAPP",
+      "issuer": "IAPP"
+    },
+    {
       "name": "AWS Certified Solutions Architect \u2013 Professional (SAP-C02)",
-      "issuer": "Amazon Web Services"
+      "issuer": "Official Certification"
+    },
+    {
+      "name": "AWS Certified Generative AI Developer \u2013 Professional (AIP-C01)",
+      "issuer": "Official Certification"
+    },
+    {
+      "name": "Claude Certified Architect \u2013 Professional (CCAR-P) \u2014 Anthropic",
+      "issuer": "Anthropic"
     },
     {
       "name": "NVIDIA-Certified Professional: Agentic AI (NCP-AAI)",
-      "issuer": "NVIDIA"
+      "issuer": "Official Certification"
+    },
+    {
+      "name": "NVIDIA-Certified Professional: Generative AI LLMs (NCP-GENL)",
+      "issuer": "Official Certification"
     }
   ],
   "languages": [

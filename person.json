@@ -11,20 +11,27 @@
     "Nagarjuna K"
   ],
   "jobTitle": [
-    "Lead AI Architect",
-    "AI Solutions Architect",
-    "GenAI Lead \u2014 Agentic AI & RAG",
-    "Corporate AI Trainer"
+    "Enterprise AI & Platform Executive (Head of AI / CTO / CAIO / CDAO / VP & Director of AI)",
+    "Distinguished Enterprise AI Architect (Open CA Level 3)",
+    "Lead AI Architect \u2014 Agentic AI, MCP & Hybrid RAG",
+    "Corporate AI & Executive Governance Advisor"
   ],
-  "description": "Lead AI Architect with 22 years in enterprise data and AI: a decade of production ML and GenAI (John Deere, Persistent Systems, Vertiv, Soham Global), built on a decade embedded at client sites as an SAP BW / BPC / HANA consultant across India, Malaysia, Singapore, the UK, and the US. Owned architecture and led a 12+ member team for 23+ AI initiatives at John Deere (01/2023 \u2013 10/2026) \u2014 750K+ automated requests and 42K+ hours saved in FY26. AWS Certified Solutions Architect \u2013 Professional (SAP-C02) \u00b7 NVIDIA-Certified Professional: Agentic AI (NCP-AAI).",
+  "description": "Lead AI Architect with 22 years in enterprise data and AI: a decade of production ML and GenAI (John Deere, Persistent Systems, Vertiv, Soham Global), built on a decade embedded at client sites as an SAP BW / BPC / HANA consultant across India, Malaysia, Singapore, the UK, and the US. Owned architecture and led a 12+ member team for 23+ AI initiatives at John Deere (01/2023 \u2013 10/2026) \u2014 750K+ automated requests and 42K+ hours saved in FY26. ISB Chief Digital and AI Officer (CDAIO) \u00b7 Open Certified Architect (Open CA) Level 3: Distinguished Architect (The Open Group) \u00b7 Senior Member, IEEE \u00b7 ISO/IEC 42001 Senior Lead Implementer (PECB) \u00b7 Artificial Intelligence Governance Professional \u2014 AIGP (IAPP) \u00b7 AWS Certified Solutions Architect \u2013 Professional (SAP-C02) \u00b7 AWS Certified Generative AI Developer \u2013 Professional (AIP-C01) \u00b7 Claude Certified Architect \u2013 Professional (CCAR-P, Anthropic) \u00b7 NVIDIA-Certified Professional: Agentic AI (NCP-AAI) & Generative AI LLMs (NCP-GENL).",
   "url": "https://nagarjunak-pixel.github.io/",
   "image": "https://nagarjunak-pixel.github.io/assets/img/nagarjuna-reddy-kamireddy.jpg",
   "email": "mailto:writetonagarjuna@gmail.com",
-  "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "Periyar University",
-    "description": "M.Sc. (Integrated) Applied Science, Information Technology (1999 \u2013 2004, First Class)"
-  },
+  "alumniOf": [
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "Periyar University",
+      "description": "M.Sc. (Integrated) Applied Science, Information Technology (1999 \u2013 2004, First Class)"
+    },
+    {
+      "@type": "EducationalOrganization",
+      "name": "Indian School of Business (ISB) Executive Education",
+      "description": "Chief Digital and AI Officer (CDAIO) Programme"
+    }
+  ],
   "knowsLanguage": [
     "English",
     "Hindi",
@@ -34,11 +41,43 @@
   "hasCredential": [
     {
       "@type": "EducationalOccupationalCredential",
+      "name": "Chief Digital and AI Officer (CDAIO) Programme \u2014 Indian School of Business (ISB) Executive Education"
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "name": "Open Certified Architect (Open CA) Level 3: Distinguished Architect \u2014 The Open Group"
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "name": "Senior Member \u2014 IEEE"
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "name": "ISO/IEC 42001 Senior Lead Implementer \u2014 PECB"
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "name": "Artificial Intelligence Governance Professional (AIGP) \u2014 IAPP"
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
       "name": "AWS Certified Solutions Architect \u2013 Professional (SAP-C02)"
     },
     {
       "@type": "EducationalOccupationalCredential",
+      "name": "AWS Certified Generative AI Developer \u2013 Professional (AIP-C01)"
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "name": "Claude Certified Architect \u2013 Professional (CCAR-P) \u2014 Anthropic"
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
       "name": "NVIDIA-Certified Professional: Agentic AI (NCP-AAI)"
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "name": "NVIDIA-Certified Professional: Generative AI LLMs (NCP-GENL)"
     }
   ],
   "sameAs": [
@@ -67,5 +106,22 @@
     "https://github.com/nagarjunak-pixel/weavegraph",
     "https://github.com/nagarjunak-pixel/calibra",
     "https://github.com/nagarjunak-pixel/enterprise-ai-field-guides"
+  ],
+  "memberOf": [
+    {
+      "@type": "Organization",
+      "name": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "description": "Senior Member, IEEE"
+    },
+    {
+      "@type": "Organization",
+      "name": "The Open Group",
+      "description": "Open Certified Architect (Open CA) Level 3 \u2014 Distinguished Architect"
+    },
+    {
+      "@type": "Organization",
+      "name": "International Association of Privacy Professionals (IAPP)",
+      "description": "Artificial Intelligence Governance Professional (AIGP)"
+    }
   ]
 }

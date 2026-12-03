@@ -1,6 +1,6 @@
 # Nagarjuna Kamireddy
 
-> Lead AI Architect with 22 years in enterprise data platforms (SAP BW, BPC, HANA) and production machine learning and generative AI systems (John Deere, Persistent Systems, Vertiv, Soham Global, GlaxoSmithKline UK). AWS Certified Solutions Architect – Professional (SAP-C02) and NVIDIA-Certified Professional: Agentic AI (NCP-AAI).
+> Lead AI Architect with 22 years in enterprise data platforms (SAP BW, BPC, HANA) and production machine learning and generative AI systems (John Deere, Persistent Systems, Vertiv, Soham Global, GlaxoSmithKline UK). ISB Chief Digital and AI Officer (CDAIO) · Open Certified Architect (Open CA) Level 3: Distinguished Architect (The Open Group) · Senior Member, IEEE · ISO/IEC 42001 Senior Lead Implementer (PECB) · Artificial Intelligence Governance Professional — AIGP (IAPP) · AWS Certified Solutions Architect – Professional (SAP-C02) · AWS Certified Generative AI Developer – Professional (AIP-C01) · Claude Certified Architect – Professional (CCAR-P, Anthropic) · NVIDIA-Certified Professional: Agentic AI (NCP-AAI) & Generative AI LLMs (NCP-GENL).
 
 ## Open-Source Repositories
 
