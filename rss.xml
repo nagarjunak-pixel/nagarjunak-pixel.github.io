@@ -6,7 +6,21 @@
     <atom:link href="https://nagarjunak-pixel.github.io/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Technical architecture articles, regional engineering briefs, open-source releases, and weekly architecture notes by Lead AI Architect Nagarjuna Reddy Kamireddy (Nagarjuna Kamireddy / nagarjunak-pixel).</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 05:04:00 +0400</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 05:05:00 +0400</lastBuildDate>
+    <item>
+      <title>CTO AI Unit Economics &amp; Multi-Tenant Speculation SLA Control: Verified Workflow Cost, CADENCE Draft Bounds &amp; Pre-Code PR Gates</title>
+      <link>https://nagarjunak-pixel.github.io/articles/ai-unit-economics-and-regulating-speculation-externalities.html</link>
+      <guid isPermaLink="true">https://nagarjunak-pixel.github.io/articles/ai-unit-economics-and-regulating-speculation-externalities.html</guid>
+      <pubDate>Fri, 04 Dec 2026 05:05:00 +0400</pubDate>
+      <description>Replacing raw per-million-token spend dashboards with verified cost per completed workflow, bounding multi-tenant speculative decoding SLA externalities via PrismGate v1.3.0, and gating ambiguous specs and PR diff hunks via TraceGit v1.2.0.</description>
+    </item>
+    <item>
+      <title>Information-Partitioned Financial Calculation Judges &amp; Uniform 9-Surface Agent Security: AST Formula Gates, Answer Masking &amp; Ingress Taint</title>
+      <link>https://nagarjunak-pixel.github.io/articles/information-partitioned-financial-judges-and-multi-surface-security.html</link>
+      <guid isPermaLink="true">https://nagarjunak-pixel.github.io/articles/information-partitioned-financial-judges-and-multi-surface-security.html</guid>
+      <pubDate>Fri, 04 Dec 2026 05:05:00 +0400</pubDate>
+      <description>Eliminating prose-judge arithmetic blindness, reference-answer construct contamination, and non-chat indirect prompt injection across regulated financial and enterprise agents via Syntara v1.2.0, Calibra v1.3.0, and SkillBench v1.3.0.</description>
+    </item>
     <item>
       <title>Why Authorized Retries Still Double-Charge: Policy-Constrained Causal Repair, Idempotency Receipts &amp; Bank-Grade Agentic Governance</title>
       <link>https://nagarjunak-pixel.github.io/articles/policy-constrained-causal-repair-and-bank-llm-mrm.html</link>

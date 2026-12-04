@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CTO AI Unit Economics &amp; Multi-Tenant Speculation SLA Control: Verified Workflow Cost, CADENCE Draft Bounds &amp; Pre-Code PR Gates | Nagarjuna Kamireddy</title>
+  <meta name="description" content="Replacing raw per-million-token spend dashboards with verified cost per completed workflow, bounding multi-tenant speculative decoding SLA externalities via PrismGate v1.3.0, and gating ambiguous specs and PR diff hunks via TraceGit v1.2.0.">
+  <link rel="canonical" href="https://nagarjunak-pixel.github.io/articles/ai-unit-economics-and-regulating-speculation-externalities.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CTO AI Unit Economics & Multi-Tenant Speculation SLA Control: Verified Workflow Cost, CADENCE Draft Bounds & Pre-Code PR Gates",
+  "description": "Replacing raw per-million-token spend dashboards with verified cost per completed workflow, bounding multi-tenant speculative decoding SLA externalities via PrismGate v1.3.0, and gating ambiguous specs and PR diff hunks via TraceGit v1.2.0.",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "mainEntityOfPage": "https://nagarjunak-pixel.github.io/articles/ai-unit-economics-and-regulating-speculation-externalities.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy",
+    "url": "https://nagarjunak-pixel.github.io/"
+  },
+  "keywords": [
+    "AI Unit Economics",
+    "Speculative Decoding",
+    "Multi-Tenant LLM Gateway",
+    "FinOps",
+    "PrismGate",
+    "TraceGit"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Nagarjuna Reddy Kamireddy</span>
+        <span class="brand-sub">Lead AI Architect · Agentic AI, RAG &amp; SAP</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <ul id="primary-nav" class="nav-links">
+        <li><a href="/">Overview</a></li>
+        <li><a href="/projects.html">Projects</a></li>
+        <li><a href="/handbooks.html">Field Guides</a></li>
+        <li><a href="/case-studies.html">Case Studies</a></li>
+        <li><a href="/articles.html">Articles</a></li>
+        <li><a href="/resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="section">
+      <div class="container" style="max-width: 820px;">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/articles.html">Articles</a></div>
+        <h1 style="font-size:clamp(1.75rem, 3.2vw, 2.35rem); line-height:1.2; margin:0.4rem 0 0.75rem;">CTO AI Unit Economics &amp; Multi-Tenant Speculation SLA Control: Verified Workflow Cost, CADENCE Draft Bounds &amp; Pre-Code PR Gates</h1>
+        <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1.6rem;">Published 2026-12-04 · Nagarjuna Kamireddy</p>
+        <p style="color:var(--text-muted);">Enterprise AI platform reviews routinely focus on raw model token prices while missing three operational mechanics that govern production unit margin and multi-tenant tail latency:</p>
+        <ul style="color:var(--text-muted);">
+          <li><strong>Token-Only Accounting Understates Workflow Unit Cost:</strong> Dividing raw prompt/completion spend by total attempts hides retry loops and <code>$12–$25</code> human review escalations, often understating verified cost per completed workflow by <code>10x–25x</code>.</li>
+          <li><strong>Multi-Tenant Speculative Decoding Externalities (<code>arXiv:2612.04294</code>):</strong> Under continuous batching, verifying a static <code>k=6</code> draft window stretches step duration for co-scheduled non-speculative tenants, driving up to <code>31.4%</code> Inter-Token Latency (<code>ITL</code>) SLA violations.</li>
+          <li><strong>Pre-Code Specification Contradictions (<code>arXiv:2612.04314</code> &amp; <code>arXiv:2612.00862</code>):</strong> Allowing coding agents to mutate API, auth, or ledger paths on contradictory tickets generates avoidable diff churn and review defects.</li>
+        </ul>
+
+        <h2>1. CADENCE SLA-Slack Speculation Bounds &amp; Verified Workflow Economics (<code>prism-gate v1.3.0</code>)</h2>
+        <p style="color:var(--text-muted);"><a href="https://github.com/nagarjunak-pixel/prism-gate"><code>prism-gate v1.3.0</code></a> (<code>src/prism_gate/routing/cadence_speculation_controller.py</code>, <code>POST /api/v1/routing/cadence-step</code>) introduces <code>CadenceSpeculationController</code> alongside <code>compute_workflow_unit_economics</code>. Before each decode step, the controller inspects every co-batched tenant slot's guarded remaining ITL budget and caps speculative verification depth <code>draft_k</code> by both tightest co-batch SLA slack and marginal acceptance efficiency <code>alpha^k</code>—bypassing speculation (<code>draft_k=0</code>) whenever interactive neighbour slack is exhausted. In parallel, the unit-economics ledger computes true <code>$ / verified completed workflow</code> net of retry spend, tenant-isolated cache hits, and human escalations.</p>
+
+        <h2>2. Pre-Code Specification Ambiguity Gates &amp; 8-Category Diff Verification (<code>tracegit v1.2.0</code>)</h2>
+        <p style="color:var(--text-muted);">To curb agentic engineering waste upstream of code review, <a href="https://github.com/nagarjunak-pixel/tracegit"><code>tracegit v1.2.0</code></a> (<code>src/tracegit/gate/spec_and_review_gate.py</code>, <code>POST /api/v1/review-pr</code>) pairs <code>evaluate_spec_ambiguity_gate</code>—which halts execution on stateless-vs-persistent or read-only-vs-mutating contradictions and missing critical-path timeout/idempotency contracts—with <code>score_legoreview_diff_hunks</code> across eight orthogonal security, timeout, SQL, exception, and branch-test categories. Download the companion 12-page field guide: <a href="/field-guides/FG19_CTO_AI_Unit_Economics_30_60_90_Platform_FinOps_Playbook_Nagarjuna_Kamireddy.pdf">FG-19 (CTO &amp; Head of AI Platform FinOps Playbook PDF)</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Nagarjuna Reddy Kamireddy</h3>
+          <p>Lead AI Architect · Open CA Distinguished Architect · ISB CDAIO · IEEE Senior Member.<br>
+          ISO/IEC 42001 · IAPP AIGP · AWS SAP-C02 &amp; AIP-C01 · Anthropic CCAR-P · NVIDIA NCP-AAI &amp; NCP-GENL.</p>
+          <p style="margin-top: 0.6rem;">
+            <a href="mailto:writetonagarjuna@gmail.com">writetonagarjuna@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn</a> ·
+            <a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub</a>
+          </p>
+        </div>
+        <div>
+          <h3>Work &amp; Writing</h3>
+          <ul class="footer-links">
+            <li><a href="/">Overview</a></li>
+            <li><a href="/projects.html">Open-Source Projects</a></li>
+            <li><a href="/handbooks.html">Field Guides (PDF)</a></li>
+            <li><a href="/case-studies.html">Case Studies</a></li>
+            <li><a href="/training.html">Workshops</a></li>
+            <li><a href="/resume.html">Resume</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Links</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub (@nagarjunak-pixel)</a></li>
+            <li><a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn (/in/nagarjuna-kamireddy)</a></li>
+            <li><a href="/github-projects-atlas.html">Repository Index</a></li>
+            <li><a href="/articles.html">Articles</a></li>
+            <li><a href="/feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nagarjuna Reddy Kamireddy</span>
+        <span>Open-Source Systems &amp; Architecture Notes</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Information-Partitioned Financial Calculation Judges &amp; Uniform 9-Surface Agent Security: AST Formula Gates, Answer Masking &amp; Ingress Taint | Nagarjuna Kamireddy</title>
+  <meta name="description" content="Eliminating prose-judge arithmetic blindness, reference-answer construct contamination, and non-chat indirect prompt injection across regulated financial and enterprise agents via Syntara v1.2.0, Calibra v1.3.0, and SkillBench v1.3.0.">
+  <link rel="canonical" href="https://nagarjunak-pixel.github.io/articles/information-partitioned-financial-judges-and-multi-surface-security.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Information-Partitioned Financial Calculation Judges & Uniform 9-Surface Agent Security: AST Formula Gates, Answer Masking & Ingress Taint",
+  "description": "Eliminating prose-judge arithmetic blindness, reference-answer construct contamination, and non-chat indirect prompt injection across regulated financial and enterprise agents via Syntara v1.2.0, Calibra v1.3.0, and SkillBench v1.3.0.",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "mainEntityOfPage": "https://nagarjunak-pixel.github.io/articles/information-partitioned-financial-judges-and-multi-surface-security.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy",
+    "url": "https://nagarjunak-pixel.github.io/"
+  },
+  "keywords": [
+    "Financial QA Verification",
+    "Model Risk Management",
+    "LLM-as-a-Judge",
+    "Multi-Surface Prompt Injection",
+    "Syntara",
+    "Calibra",
+    "SkillBench"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Nagarjuna Reddy Kamireddy</span>
+        <span class="brand-sub">Lead AI Architect · Agentic AI, RAG &amp; SAP</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <ul id="primary-nav" class="nav-links">
+        <li><a href="/">Overview</a></li>
+        <li><a href="/projects.html">Projects</a></li>
+        <li><a href="/handbooks.html">Field Guides</a></li>
+        <li><a href="/case-studies.html">Case Studies</a></li>
+        <li><a href="/articles.html">Articles</a></li>
+        <li><a href="/resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="section">
+      <div class="container" style="max-width: 820px;">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/articles.html">Articles</a></div>
+        <h1 style="font-size:clamp(1.75rem, 3.2vw, 2.35rem); line-height:1.2; margin:0.4rem 0 0.75rem;">Information-Partitioned Financial Calculation Judges &amp; Uniform 9-Surface Agent Security: AST Formula Gates, Answer Masking &amp; Ingress Taint</h1>
+        <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1.6rem;">Published 2026-12-04 · Nagarjuna Kamireddy</p>
+        <p style="color:var(--text-muted);">Regulated financial and enterprise agent deployments face two distinct verification failures—one on numerical output validation under SR 11-7 and ISO/IEC 42001 Model Risk Management, and one on indirect ingress security:</p>
+        <ul style="color:var(--text-muted);">
+          <li><strong>Prose Judge Arithmetic Blindness &amp; Answer-Exposure Contamination (<code>arXiv:2612.04322</code>):</strong> Free-text LLM judges approve fluent financial explanations whose basis-point ratios drift, and exhibit construct contamination when the reference answer appears inside prompts testing whether retrieved passages were sufficient to determine the calculation.</li>
+          <li><strong>Non-Chat Ingress Blind Spots Across 9 Agent Surfaces (<code>arXiv:2612.04309</code>):</strong> Applying injection and exfiltration filters exclusively to <code>user_msg</code> leaves eight operational surfaces—<code>system_meta</code>, <code>rag_chunk</code>, <code>mcp_tool_stdout</code>, <code>env_var</code>, <code>file_diff</code>, <code>memory_store</code>, <code>peer_handoff</code>, and <code>webhook_payload</code>—open to smuggled tool calls and secret exfiltration.</li>
+        </ul>
+
+        <h2>1. Zero-Eval AST Formula Gates &amp; Information-Partitioned Judge Audits (<code>syntara v1.2.0</code> &amp; <code>calibra v1.3.0</code>)</h2>
+        <p style="color:var(--text-muted);"><a href="https://github.com/nagarjunak-pixel/syntara"><code>syntara v1.2.0</code></a> (<code>src/syntara/verifiable_finqa_gate.py</code>, <code>POST /v1/finqa-verify</code>) adds <code>VerifiableFinQAGate</code>, evaluating constrained arithmetic expressions via Python's AST without <code>eval()</code> over named ledger operands within configurable basis-point bounds while masking target answer literals prior to checking source-context operand grounding. Complementing runtime enforcement, <a href="https://github.com/nagarjunak-pixel/calibra"><code>calibra v1.3.0</code></a> (<code>src/calibra/information_partition_judge.py</code>, <code>POST /v1/finqa-partition</code>) measures paired answer-exposed versus answer-masked <code>false_determinacy_inflation</code> and exact tie-aware Mann-Whitney AUROC lift from prose judges to executable-formula verifiers.</p>
+
+        <h2>2. Uniform 9-Surface Agent Attack Matrix Inspection (<code>skillbench v1.3.0</code>)</h2>
+        <p style="color:var(--text-muted);"><a href="https://github.com/nagarjunak-pixel/skillbench"><code>skillbench v1.3.0</code></a> (<code>src/skillbench/engine/multi_surface_matrix.py</code>, <code>POST /v1/audit-surfaces</code>) normalizes Unicode bidirectional/zero-width Trojans and embedded printable Base64 strings uniformly across all nine agent ingress surfaces, eliminating the <code>88.9%</code> non-chat slip-through rate observed under chat-only perimeter filters at <code>0.0%</code> benign false-positive rate. Download the companion 12-page field guide: <a href="/field-guides/FG20_Bank_MRM_Financial_Calculation_Judges_9_Surface_Security_Nagarjuna_Kamireddy.pdf">FG-20 (Bank MRM Financial Calculation Judges &amp; 9-Surface Security PDF)</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Nagarjuna Reddy Kamireddy</h3>
+          <p>Lead AI Architect · Open CA Distinguished Architect · ISB CDAIO · IEEE Senior Member.<br>
+          ISO/IEC 42001 · IAPP AIGP · AWS SAP-C02 &amp; AIP-C01 · Anthropic CCAR-P · NVIDIA NCP-AAI &amp; NCP-GENL.</p>
+          <p style="margin-top: 0.6rem;">
+            <a href="mailto:writetonagarjuna@gmail.com">writetonagarjuna@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn</a> ·
+            <a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub</a>
+          </p>
+        </div>
+        <div>
+          <h3>Work &amp; Writing</h3>
+          <ul class="footer-links">
+            <li><a href="/">Overview</a></li>
+            <li><a href="/projects.html">Open-Source Projects</a></li>
+            <li><a href="/handbooks.html">Field Guides (PDF)</a></li>
+            <li><a href="/case-studies.html">Case Studies</a></li>
+            <li><a href="/training.html">Workshops</a></li>
+            <li><a href="/resume.html">Resume</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Links</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub (@nagarjunak-pixel)</a></li>
+            <li><a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn (/in/nagarjuna-kamireddy)</a></li>
+            <li><a href="/github-projects-atlas.html">Repository Index</a></li>
+            <li><a href="/articles.html">Articles</a></li>
+            <li><a href="/feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nagarjuna Reddy Kamireddy</span>
+        <span>Open-Source Systems &amp; Architecture Notes</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
