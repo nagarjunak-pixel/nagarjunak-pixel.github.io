@@ -6,7 +6,21 @@
     <atom:link href="https://nagarjunak-pixel.github.io/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Technical architecture articles, regional engineering briefs, open-source releases, and weekly architecture notes by Lead AI Architect Nagarjuna Reddy Kamireddy (Nagarjuna Kamireddy / nagarjunak-pixel).</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 05:05:00 +0400</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 05:05:00 +0400</lastBuildDate>
+    <item>
+      <title>External Trajectory Drift Scoring, 2% Frontier Escalation &amp; AI CoE Tool-Latency Profiling</title>
+      <link>https://nagarjunak-pixel.github.io/articles/external-drift-scoring-and-frontier-escalation.html</link>
+      <guid isPermaLink="true">https://nagarjunak-pixel.github.io/articles/external-drift-scoring-and-frontier-escalation.html</guid>
+      <pubDate>Sat, 05 Dec 2026 05:05:00 +0400</pubDate>
+      <description>Governing multi-agent coding scope via out-of-session 0..100 drift scoring with exception-only frontier escalation (WeaveGraph v1.2.0), and profiling 4xH100 CoE concurrency and inference-to-tool bottleneck shifts (PrismGate v1.4.0).</description>
+    </item>
+    <item>
+      <title>Signals Over Verdicts: Intent-vs-Environment Runtime Guardrails, Duplex Commit Verification &amp; 3-Lane Merge Governance</title>
+      <link>https://nagarjunak-pixel.github.io/articles/signals-over-verdicts-and-three-lane-merge-governance.html</link>
+      <guid isPermaLink="true">https://nagarjunak-pixel.github.io/articles/signals-over-verdicts-and-three-lane-merge-governance.html</guid>
+      <pubDate>Sat, 05 Dec 2026 05:05:00 +0400</pubDate>
+      <description>Replacing high-false-positive binary safety verdicts with typed intent-vs-environment runtime signals (AegisRuntime v1.4.0), duplex post-commit verification (HelpDesk RAG v1.2.0), and 3-lane orthogonal PR merge risk routing (TraceGit v1.3.0).</description>
+    </item>
     <item>
       <title>CTO AI Unit Economics &amp; Multi-Tenant Speculation SLA Control: Verified Workflow Cost, CADENCE Draft Bounds &amp; Pre-Code PR Gates</title>
       <link>https://nagarjunak-pixel.github.io/articles/ai-unit-economics-and-regulating-speculation-externalities.html</link>

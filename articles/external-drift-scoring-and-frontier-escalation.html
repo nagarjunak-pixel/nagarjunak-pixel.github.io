@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>External Trajectory Drift Scoring, 2% Frontier Escalation &amp; AI CoE Tool-Latency Profiling | Nagarjuna Kamireddy</title>
+  <meta name="description" content="Governing multi-agent coding scope via out-of-session 0..100 drift scoring with exception-only frontier escalation (WeaveGraph v1.2.0), and profiling 4xH100 CoE concurrency and inference-to-tool bottleneck shifts (PrismGate v1.4.0).">
+  <link rel="canonical" href="https://nagarjunak-pixel.github.io/articles/external-drift-scoring-and-frontier-escalation.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "External Trajectory Drift Scoring, 2% Frontier Escalation & AI CoE Tool-Latency Profiling",
+  "description": "Governing multi-agent coding scope via out-of-session 0..100 drift scoring with exception-only frontier escalation (WeaveGraph v1.2.0), and profiling 4xH100 CoE concurrency and inference-to-tool bottleneck shifts (PrismGate v1.4.0).",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "mainEntityOfPage": "https://nagarjunak-pixel.github.io/articles/external-drift-scoring-and-frontier-escalation.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy",
+    "url": "https://nagarjunak-pixel.github.io/"
+  },
+  "keywords": [
+    "Trajectory Drift",
+    "Multi-Model Escalation",
+    "AI Center of Excellence",
+    "Tool Latency",
+    "WeaveGraph",
+    "PrismGate"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Nagarjuna Reddy Kamireddy</span>
+        <span class="brand-sub">Lead AI Architect · Agentic AI, RAG &amp; SAP</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <ul id="primary-nav" class="nav-links">
+        <li><a href="/">Overview</a></li>
+        <li><a href="/projects.html">Projects</a></li>
+        <li><a href="/handbooks.html">Field Guides</a></li>
+        <li><a href="/case-studies.html">Case Studies</a></li>
+        <li><a href="/articles.html">Articles</a></li>
+        <li><a href="/resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="section">
+      <div class="container" style="max-width: 820px;">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/articles.html">Articles</a></div>
+        <h1 style="font-size:clamp(1.75rem, 3.2vw, 2.35rem); line-height:1.2; margin:0.4rem 0 0.75rem;">External Trajectory Drift Scoring, 2% Frontier Escalation &amp; AI CoE Tool-Latency Profiling</h1>
+        <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1.6rem;">Published 2026-12-05 · Nagarjuna Kamireddy</p>
+        <p style="color:var(--text-muted);">Multi-agent software and analytical platforms lose gross margin in two complementary ways: calling a heavyweight frontier judge on every step when 98% of steps are on-scope, and optimizing model decode speed while unbatched MCP tool calls quietly dominate end-to-end turn latency:</p>
+        <ul style="color:var(--text-muted);">
+          <li><strong>Out-of-Session Drift Scoring vs Every-Step Frontier Judging (<code>arXiv:2612.06122</code>):</strong> Same-session self-grading suffers compliance bias and misses scope creep, whereas every-step frontier oversight multiplies latency and false alarms. Scoring trajectory drift outside the worker session escalates to a frontier advisor on ~2% of clean steps while halting unrequested file edits immediately.</li>
+          <li><strong>Inference-to-Tool Bottleneck Shift &amp; CoE Capacity Scaling (<code>arXiv:2612.06141</code>):</strong> When serving infrastructure accelerates model inference by 10x, a 400 ms sequential MCP/API tool budget jumps from ~18% to ~69% of total turn time—shifting engineering ROI from model quantization to parallel tool batching.</li>
+        </ul>
+
+        <h2>1. Out-of-Session Drift Scoring &amp; Zero Unrequested File Edits (<code>weavegraph v1.2.0</code>)</h2>
+        <p style="color:var(--text-muted);"><a href="https://github.com/nagarjunak-pixel/weavegraph"><code>weavegraph v1.2.0</code></a> (<code>src/weavegraph/scheduler/drift_advisor.py</code>, <code>POST /api/v1/drift-advisor</code>) adds <code>DriftMonitorAdvisorGate</code>. On every turn, the gate scores lexical alignment against the authorized task goal, repeated error loops, check failures, and touched file paths from <code>0</code> to <code>100</code> outside the worker context—returning <code>SCOPE_CLEAN_CONTINUE</code> on clean steps, <code>ESCALATE_FRONTIER_ADVISOR</code> when drift crosses threshold, and <code>HALT_UNREQUESTED_FILE_MUTATION</code> whenever <code>unrequested_file_delta &gt; 0</code>.</p>
+
+        <h2>2. AI CoE Concurrency &amp; Tool-Latency Bottleneck Profiling (<code>prism-gate v1.4.0</code>)</h2>
+        <p style="color:var(--text-muted);"><a href="https://github.com/nagarjunak-pixel/prism-gate"><code>prism-gate v1.4.0</code></a> (<code>src/prism_gate/routing/coe_profiler.py</code>, <code>POST /api/v1/routing/coe-profile</code>) introduces <code>CoECapacityAndToolLatencyProfiler</code>, decomposing turn latency across <code>inference_ms</code> and <code>mcp_tool_ms</code> to flag when tool overhead exceeds <code>65%</code> after serving speedups, while modeling <code>1..64</code> concurrent multi-tenant continuous-batching throughput and sub-second interactive SLO envelopes on shared GPU pools.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Nagarjuna Reddy Kamireddy</h3>
+          <p>Lead AI Architect · Open CA Distinguished Architect · ISB CDAIO · IEEE Senior Member.<br>
+          ISO/IEC 42001 · IAPP AIGP · AWS SAP-C02 &amp; AIP-C01 · Anthropic CCAR-P · NVIDIA NCP-AAI &amp; NCP-GENL.</p>
+          <p style="margin-top: 0.6rem;">
+            <a href="mailto:writetonagarjuna@gmail.com">writetonagarjuna@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn</a> ·
+            <a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub</a>
+          </p>
+        </div>
+        <div>
+          <h3>Work &amp; Writing</h3>
+          <ul class="footer-links">
+            <li><a href="/">Overview</a></li>
+            <li><a href="/projects.html">Open-Source Projects</a></li>
+            <li><a href="/handbooks.html">Field Guides (PDF)</a></li>
+            <li><a href="/case-studies.html">Case Studies</a></li>
+            <li><a href="/training.html">Workshops</a></li>
+            <li><a href="/resume.html">Resume</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Links</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub (@nagarjunak-pixel)</a></li>
+            <li><a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn (/in/nagarjuna-kamireddy)</a></li>
+            <li><a href="/github-projects-atlas.html">Repository Index</a></li>
+            <li><a href="/articles.html">Articles</a></li>
+            <li><a href="/feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nagarjuna Reddy Kamireddy</span>
+        <span>Open-Source Systems &amp; Architecture Notes</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
