@@ -6,7 +6,21 @@
     <atom:link href="https://nagarjunak-pixel.github.io/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Technical architecture articles, regional engineering briefs, open-source releases, and weekly architecture notes by Lead AI Architect Nagarjuna Reddy Kamireddy (Nagarjuna Kamireddy / nagarjunak-pixel).</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 05:05:00 +0400</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 05:08:00 +0400</lastBuildDate>
+    <item>
+      <title>From Review Comments to Deterministic AST Gates: Shadow-Mode Invariant Promotion &amp; Clustered Multi-Repo Migrations at 400 PRs/Week</title>
+      <link>https://nagarjunak-pixel.github.io/articles/shadow-mode-invariant-promotion-and-multi-repo-clustering.html</link>
+      <guid isPermaLink="true">https://nagarjunak-pixel.github.io/articles/shadow-mode-invariant-promotion-and-multi-repo-clustering.html</guid>
+      <pubDate>Sun, 06 Dec 2026 05:08:00 +0400</pubDate>
+      <description>Scaling AI-assisted pull request throughput via shadow-mode AST invariant promotion (VeriSpec-SDD v1.3.0), anti-reward-hacking test-tamper rubrics (SkillBench v1.4.0), and clustered WIP-capped multi-repo migrations (CompanyOS v1.3.0).</description>
+    </item>
+    <item>
+      <title>Why Threat-Named Guardrails Miss 39 Incident Propositions: Legal-Grid Coverage, Server-Side ERP Scope Isolation &amp; Canary Erasure Proofs</title>
+      <link>https://nagarjunak-pixel.github.io/articles/legal-grid-guardrail-gaps-and-server-side-erp-scope-isolation.html</link>
+      <guid isPermaLink="true">https://nagarjunak-pixel.github.io/articles/legal-grid-guardrail-gaps-and-server-side-erp-scope-isolation.html</guid>
+      <pubDate>Sun, 06 Dec 2026 05:08:00 +0400</pubDate>
+      <description>Closing the 39 enterprise AI incident gaps missed by prompt filters via 52-proposition legal-grid coverage (SkillBench v1.4.0), deny-by-default SAP IdP scope isolation &amp; OBYC key disambiguation (ERP OData MCP v1.2.0), and DELETE-CANARY erasure verification (LLM Knowledge Base v1.2.0).</description>
+    </item>
     <item>
       <title>External Trajectory Drift Scoring, 2% Frontier Escalation &amp; AI CoE Tool-Latency Profiling</title>
       <link>https://nagarjunak-pixel.github.io/articles/external-drift-scoring-and-frontier-escalation.html</link>
