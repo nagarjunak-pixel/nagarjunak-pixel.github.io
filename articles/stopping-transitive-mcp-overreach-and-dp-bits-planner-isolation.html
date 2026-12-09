@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stopping Transitive MCP Over-Reach and Bounding Planner Prompt Injection with DP-Bits | Nagarjuna Kamireddy</title>
+  <meta name="description" content="Eliminating foreign-key backend graph leaks behind MCP gateways via typed placeholder substitution (Enterprise ERP OData MCP Server v1.3.0), and bounding untrusted document influence on isolated planners via log2(K) DP-Bits budgets and 3-hop authority-cue stripping (AegisRuntime v1.5.0).">
+  <link rel="canonical" href="https://nagarjunak-pixel.github.io/articles/stopping-transitive-mcp-overreach-and-dp-bits-planner-isolation.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Stopping Transitive MCP Over-Reach and Bounding Planner Prompt Injection with DP-Bits",
+  "description": "Eliminating foreign-key backend graph leaks behind MCP gateways via typed placeholder substitution (Enterprise ERP OData MCP Server v1.3.0), and bounding untrusted document influence on isolated planners via log2(K) DP-Bits budgets and 3-hop authority-cue stripping (AegisRuntime v1.5.0).",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "mainEntityOfPage": "https://nagarjunak-pixel.github.io/articles/stopping-transitive-mcp-overreach-and-dp-bits-planner-isolation.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy",
+    "url": "https://nagarjunak-pixel.github.io/"
+  },
+  "keywords": [
+    "Transitive MCP Over-Reach",
+    "DP-Bits Planner Isolation",
+    "Prompt Injection Defense",
+    "AegisRuntime",
+    "Authority-Cue Sanitization"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Nagarjuna Reddy Kamireddy</span>
+        <span class="brand-sub">Lead AI Architect · Agentic AI, RAG &amp; SAP</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <ul id="primary-nav" class="nav-links">
+        <li><a href="/">Overview</a></li>
+        <li><a href="/projects.html">Projects</a></li>
+        <li><a href="/handbooks.html">Field Guides</a></li>
+        <li><a href="/case-studies.html">Case Studies</a></li>
+        <li><a href="/articles.html">Articles</a></li>
+        <li><a href="/resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="section">
+      <div class="container" style="max-width: 820px;">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/articles.html">Articles</a></div>
+        <h1 style="font-size:clamp(1.75rem, 3.2vw, 2.35rem); line-height:1.2; margin:0.4rem 0 0.75rem;">Stopping Transitive MCP Over-Reach and Bounding Planner Prompt Injection with DP-Bits</h1>
+        <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1.6rem;">Published 2026-12-09 · Nagarjuna Kamireddy</p>
+        <p style="color:var(--text-muted);">Checking Model Context Protocol (MCP) tool names and JSON input arguments at an outer proxy solves direct unauthorized calls, yet leaves two deeper multi-hop vulnerabilities open across enterprise ERP, issue-tracker, and financial workflows:</p>
+        <ul style="color:var(--text-muted);">
+          <li><strong>Transitive Backend Graph Leaks (<code>arXiv:2612.04826</code>):</strong> A permitted read on an authorized Purchase Order or sprint ticket frequently traverses foreign-key edges inside the backend database and returns linked records from restricted company codes or classified projects. Conversely, silently deleting those edges causes reasoning agents to assume no upstream blocker exists.</li>
+          <li><strong>Unbounded Untrusted Text in Tool Planners (<code>arXiv:2612.05556</code> &amp; <code>arXiv:2612.04649</code>):</strong> Allowing a privileged planner to read raw external emails or vendor attachments lets arbitrary adversarial tokens steer code/tool generation, while imperative override phrasing propagates across <code>Planner -&gt; Worker -&gt; Executor</code> handoffs.</li>
+        </ul>
+
+        <h2>1. Typed Foreign-Record Placeholders Over Silent Edge Deletion (<code>enterprise-erp-odata-mcp-server v1.3.0</code>)</h2>
+        <p style="color:var(--text-muted);"><a href="https://github.com/nagarjunak-pixel/enterprise-erp-odata-mcp-server"><code>enterprise-erp-odata-mcp-server v1.3.0</code></a> (<code>POST /api/v1/mcp/filter-transitive</code>) ships <code>TransitiveObjectPlaceholderFilter</code>. Linked objects whose <code>(company_code, project_scope)</code> fall outside the caller's backend entitlements are replaced with typed <code>RESTRICTED_*</code> placeholder stubs—preventing confidential field exposure while preserving exact dependency-blocker topology for planner reasoning.</p>
+
+        <h2>2. <code>log2(K)</code> Priced Guidance &amp; 3-Hop Authority Stripping (<code>aegis-runtime v1.5.0</code>)</h2>
+        <p style="color:var(--text-muted);"><a href="https://github.com/nagarjunak-pixel/aegis-runtime"><code>aegis-runtime v1.5.0</code></a> (<code>src/aegis/policy/dp_bits_and_authority.py</code>, <code>POST /api/v1/guard/dp-bits-authority</code>) introduces <code>DPBitsGuidanceAccountant</code> and <code>DelegationAuthorityStripper</code>. Untrusted documents are queried exclusively through closed-set enum questions priced at <code>log2(|choices|)</code> bits against a per-source ceiling (e.g., 6–8 bits total), while inter-agent handoffs strip forged executive-waiver and system-override cues and fail closed whenever an authority-spoofing token targets the executor hop.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Nagarjuna Reddy Kamireddy</h3>
+          <p>Lead AI Architect · Open CA Distinguished Architect · ISB CDAIO · IEEE Senior Member.<br>
+          ISO/IEC 42001 · IAPP AIGP · AWS SAP-C02 &amp; AIP-C01 · Anthropic CCAR-P · NVIDIA NCP-AAI &amp; NCP-GENL.</p>
+          <p style="margin-top: 0.6rem;">
+            <a href="mailto:writetonagarjuna@gmail.com">writetonagarjuna@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn</a> ·
+            <a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub</a>
+          </p>
+        </div>
+        <div>
+          <h3>Work &amp; Writing</h3>
+          <ul class="footer-links">
+            <li><a href="/">Overview</a></li>
+            <li><a href="/projects.html">Open-Source Projects</a></li>
+            <li><a href="/handbooks.html">Field Guides (PDF)</a></li>
+            <li><a href="/case-studies.html">Case Studies</a></li>
+            <li><a href="/training.html">Workshops</a></li>
+            <li><a href="/resume.html">Resume</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Links</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub (@nagarjunak-pixel)</a></li>
+            <li><a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn (/in/nagarjuna-kamireddy)</a></li>
+            <li><a href="/github-projects-atlas.html">Repository Index</a></li>
+            <li><a href="/articles.html">Articles</a></li>
+            <li><a href="/feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nagarjuna Reddy Kamireddy</span>
+        <span>Open-Source Systems &amp; Architecture Notes</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

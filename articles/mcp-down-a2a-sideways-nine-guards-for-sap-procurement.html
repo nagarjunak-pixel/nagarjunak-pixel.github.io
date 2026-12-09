@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP Points Down, A2A Points Sideways: Nine Deterministic Guards for Cross-Boundary SAP Procurement &amp; Temporal Policy Reconciliation | Nagarjuna Kamireddy</title>
+  <meta name="description" content="Separating internal MCP tool calls from cross-organization signed A2A supplier procurement (Enterprise ERP OData MCP Server v1.3.0), externalizing 8x-32x ERP quoting catalogs (Vecta v1.3.0), and reconciling timestamped executive policy overrides (Syntara v1.3.0).">
+  <link rel="canonical" href="https://nagarjunak-pixel.github.io/articles/mcp-down-a2a-sideways-nine-guards-for-sap-procurement.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "MCP Points Down, A2A Points Sideways: Nine Deterministic Guards for Cross-Boundary SAP Procurement & Temporal Policy Reconciliation",
+  "description": "Separating internal MCP tool calls from cross-organization signed A2A supplier procurement (Enterprise ERP OData MCP Server v1.3.0), externalizing 8x-32x ERP quoting catalogs (Vecta v1.3.0), and reconciling timestamped executive policy overrides (Syntara v1.3.0).",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "mainEntityOfPage": "https://nagarjunak-pixel.github.io/articles/mcp-down-a2a-sideways-nine-guards-for-sap-procurement.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy",
+    "url": "https://nagarjunak-pixel.github.io/"
+  },
+  "keywords": [
+    "Model Context Protocol",
+    "Agent2Agent Protocol",
+    "SAP S/4HANA Procurement",
+    "Externalized Context Slicing",
+    "Temporal Policy Reconciliation"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Nagarjuna Reddy Kamireddy</span>
+        <span class="brand-sub">Lead AI Architect · Agentic AI, RAG &amp; SAP</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <ul id="primary-nav" class="nav-links">
+        <li><a href="/">Overview</a></li>
+        <li><a href="/projects.html">Projects</a></li>
+        <li><a href="/handbooks.html">Field Guides</a></li>
+        <li><a href="/case-studies.html">Case Studies</a></li>
+        <li><a href="/articles.html">Articles</a></li>
+        <li><a href="/resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="section">
+      <div class="container" style="max-width: 820px;">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/articles.html">Articles</a></div>
+        <h1 style="font-size:clamp(1.75rem, 3.2vw, 2.35rem); line-height:1.2; margin:0.4rem 0 0.75rem;">MCP Points Down, A2A Points Sideways: Nine Deterministic Guards for Cross-Boundary SAP Procurement &amp; Temporal Policy Reconciliation</h1>
+        <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1.6rem;">Published 2026-12-09 · Nagarjuna Kamireddy</p>
+        <p style="color:var(--text-muted);">Multi-agent prototypes frequently wrap internal Python helper functions inside cross-agent network protocols, adding serialization overhead and extra authentication surfaces inside a single VPC. In enterprise ERP and industrial quoting architectures, the protocol split is topological:</p>
+        <ul style="color:var(--text-muted);">
+          <li><strong>MCP Points Down Into Owned Tools:</strong> Internal inventory checks (<code>I_MaterialStock_2</code>), released Clean-Core OData views, and human-confirmed <code>ME21N</code> Purchase Order commits execute inside your own security boundary via the Model Context Protocol.</li>
+          <li><strong>A2A Points Sideways Across Opaque Org Boundaries:</strong> Agent-to-Agent wire protocols earn their complexity when negotiating RFQs and order confirmations with an external supplier agent that does not share your memory, identity directory, or database—and must never see your internal landed-cost targets or CFO approval ceilings.</li>
+        </ul>
+
+        <h2>1. Cross-Boundary SAP Procurement Guards G1–G8 (<code>enterprise-erp-odata-mcp-server v1.3.0</code>)</h2>
+        <p style="color:var(--text-muted);"><a href="https://github.com/nagarjunak-pixel/enterprise-erp-odata-mcp-server"><code>enterprise-erp-odata-mcp-server v1.3.0</code></a> (<code>src/erp_odata_mcp/a2a_procurement_bridge.py</code>, <code>POST /api/v1/a2a/procurement-guard</code>) adds <code>A2AProcurementGuardBridge</code>. Before any supplier dispatch, <code>G1</code> verifies canonical cryptographic signatures and HTTPS transport on the fetched Supplier Agent Card; <code>G2</code> enforces narrow per-skill OAuth2 scopes so a <code>quote.request</code> token cannot invoke <code>order.place</code>; <code>G3</code> applies a fail-closed outbound allowlist stripping <code>landedCostTarget</code> and <code>competingQuotes</code>; <code>G6</code> evaluates internal CFO spend limits privately off the wire; and <code>G8</code> hashes <code>(mrp_run, material, plant, required_by_date, quantity)</code> into an idempotency ledger so network retries never create duplicate SAP Purchase Orders.</p>
+
+        <h2>2. Externalized Context Variable Slicing for 8x–32x Quoting Catalogs (<code>vecta v1.3.0</code>)</h2>
+        <p style="color:var(--text-muted);"><a href="https://github.com/nagarjunak-pixel/vecta"><code>vecta v1.3.0</code></a> (<code>src/vecta/external_context_slicer.py</code>, <code>POST /v1/context/external-slice</code>) introduces <code>ExternalContextVariableSlicer</code>, registering large supplier BOMs and terms catalogs as external SHA-256 handles outside the root prompt and projecting overlap-guarded line/token windows into stateless worker sub-calls to cut repeated context-compaction tokens while keeping sub-calls locally in-distribution.</p>
+
+        <h2>3. Reconciling Timestamped Executive Policy Overrides vs Peer Rumors (<code>syntara v1.3.0</code>)</h2>
+        <p style="color:var(--text-muted);"><a href="https://github.com/nagarjunak-pixel/syntara"><code>syntara v1.3.0</code></a> (<code>src/syntara/temporal_policy_override.py</code>, <code>POST /v1/policy-reconcile</code>) ships <code>TemporalPolicyOverrideAuditor</code>, resolving baseline handbook caps against timestamped, named-approver executive overrides per line item while deterministically ignoring unsigned overrides and informal peer chat rumors.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Nagarjuna Reddy Kamireddy</h3>
+          <p>Lead AI Architect · Open CA Distinguished Architect · ISB CDAIO · IEEE Senior Member.<br>
+          ISO/IEC 42001 · IAPP AIGP · AWS SAP-C02 &amp; AIP-C01 · Anthropic CCAR-P · NVIDIA NCP-AAI &amp; NCP-GENL.</p>
+          <p style="margin-top: 0.6rem;">
+            <a href="mailto:writetonagarjuna@gmail.com">writetonagarjuna@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn</a> ·
+            <a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub</a>
+          </p>
+        </div>
+        <div>
+          <h3>Work &amp; Writing</h3>
+          <ul class="footer-links">
+            <li><a href="/">Overview</a></li>
+            <li><a href="/projects.html">Open-Source Projects</a></li>
+            <li><a href="/handbooks.html">Field Guides (PDF)</a></li>
+            <li><a href="/case-studies.html">Case Studies</a></li>
+            <li><a href="/training.html">Workshops</a></li>
+            <li><a href="/resume.html">Resume</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Links</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub (@nagarjunak-pixel)</a></li>
+            <li><a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn (/in/nagarjuna-kamireddy)</a></li>
+            <li><a href="/github-projects-atlas.html">Repository Index</a></li>
+            <li><a href="/articles.html">Articles</a></li>
+            <li><a href="/feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nagarjuna Reddy Kamireddy</span>
+        <span>Open-Source Systems &amp; Architecture Notes</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

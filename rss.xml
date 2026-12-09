@@ -6,7 +6,21 @@
     <atom:link href="https://nagarjunak-pixel.github.io/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Technical architecture articles, regional engineering briefs, open-source releases, and weekly architecture notes by Lead AI Architect Nagarjuna Reddy Kamireddy (Nagarjuna Kamireddy / nagarjunak-pixel).</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 05:08:00 +0400</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 09:25:00 +0400</lastBuildDate>
+    <item>
+      <title>MCP Points Down, A2A Points Sideways: Nine Deterministic Guards for Cross-Boundary SAP Procurement &amp; Temporal Policy Reconciliation</title>
+      <link>https://nagarjunak-pixel.github.io/articles/mcp-down-a2a-sideways-nine-guards-for-sap-procurement.html</link>
+      <guid isPermaLink="true">https://nagarjunak-pixel.github.io/articles/mcp-down-a2a-sideways-nine-guards-for-sap-procurement.html</guid>
+      <pubDate>Wed, 09 Dec 2026 09:25:00 +0400</pubDate>
+      <description>Separating internal MCP tool calls from cross-organization signed A2A supplier procurement (Enterprise ERP OData MCP Server v1.3.0), externalizing 8x-32x ERP quoting catalogs (Vecta v1.3.0), and reconciling timestamped executive policy overrides (Syntara v1.3.0).</description>
+    </item>
+    <item>
+      <title>Stopping Transitive MCP Over-Reach and Bounding Planner Prompt Injection with DP-Bits</title>
+      <link>https://nagarjunak-pixel.github.io/articles/stopping-transitive-mcp-overreach-and-dp-bits-planner-isolation.html</link>
+      <guid isPermaLink="true">https://nagarjunak-pixel.github.io/articles/stopping-transitive-mcp-overreach-and-dp-bits-planner-isolation.html</guid>
+      <pubDate>Wed, 09 Dec 2026 09:25:00 +0400</pubDate>
+      <description>Eliminating foreign-key backend graph leaks behind MCP gateways via typed placeholder substitution (Enterprise ERP OData MCP Server v1.3.0), and bounding untrusted document influence on isolated planners via log2(K) DP-Bits budgets and 3-hop authority-cue stripping (AegisRuntime v1.5.0).</description>
+    </item>
     <item>
       <title>From Review Comments to Deterministic AST Gates: Shadow-Mode Invariant Promotion &amp; Clustered Multi-Repo Migrations at 400 PRs/Week</title>
       <link>https://nagarjunak-pixel.github.io/articles/shadow-mode-invariant-promotion-and-multi-repo-clustering.html</link>
