@@ -6,7 +6,7 @@
     "image": "https://nagarjunak-pixel.github.io/assets/img/nagarjuna-reddy-kamireddy.jpg",
     "email": "writetonagarjuna@gmail.com",
     "url": "https://nagarjunak-pixel.github.io/",
-    "summary": "Lead AI Architect with 22 years in enterprise data and AI: a decade of production ML and GenAI (John Deere, Persistent Systems, Vertiv, Soham Global), built on a decade embedded at client sites as an SAP BW / BPC / HANA consultant across India, Malaysia, Singapore, the UK, and the US. Most recently owned architecture and led a 12+ member team for 23+ AI initiatives at John Deere (01/2023 \u2013 10/2026) \u2014 750K+ automated requests and 42K+ hours saved in FY26. ISB Chief Digital and AI Officer (CDAIO) \u00b7 Open Certified Architect (Open CA) Level 3: Distinguished Architect (The Open Group) \u00b7 Senior Member, IEEE \u00b7 ISO/IEC 42001 Senior Lead Implementer (PECB) \u00b7 Artificial Intelligence Governance Professional \u2014 AIGP (IAPP) \u00b7 AWS Certified Solutions Architect \u2013 Professional (SAP-C02) \u00b7 AWS Certified Generative AI Developer \u2013 Professional (AIP-C01) \u00b7 Claude Certified Architect \u2013 Professional (CCAR-P, Anthropic) \u00b7 NVIDIA-Certified Professional: Agentic AI (NCP-AAI) & Generative AI LLMs (NCP-GENL).",
+    "summary": "Lead AI Architect with 22 years in enterprise data and AI: a decade of production ML and GenAI (LocalAI Media Network, John Deere, Persistent Systems, Vertiv, Soham Global), built on a decade embedded at client sites as an SAP BW / BPC / HANA consultant across India, Malaysia, Singapore, the UK, and the US. Most recently led end-to-end AI architecture for Local AI TV across 285 constituency channels at LocalAI Media Network Private Limited (01/2026 \u2013 11/2026), after owning architecture and leading a 12+ member team for 23+ AI initiatives at John Deere (01/2023 \u2013 01/2026) \u2014 750K+ automated requests and 42K+ hours saved in FY26. ISB Chief Digital and AI Officer (CDAIO) \u00b7 Open Certified Architect (Open CA) Level 3: Distinguished Architect (The Open Group) \u00b7 Senior Member, IEEE \u00b7 ISO/IEC 42001 Senior Lead Implementer (PECB) \u00b7 Artificial Intelligence Governance Professional \u2014 AIGP (IAPP) \u00b7 AWS Certified Solutions Architect \u2013 Professional (SAP-C02) \u00b7 AWS Certified Generative AI Developer \u2013 Professional (AIP-C01) \u00b7 Claude Certified Architect \u2013 Professional (CCAR-P, Anthropic) \u00b7 NVIDIA-Certified Professional: Agentic AI (NCP-AAI) & Generative AI LLMs (NCP-GENL).",
     "profiles": [
       {
         "network": "LinkedIn",
@@ -27,11 +27,28 @@
   },
   "work": [
     {
+      "name": "LocalAI Media Network Private Limited",
+      "position": "Lead AI Architect",
+      "location": "Hyderabad, India",
+      "url": "https://localaitv.com",
+      "startDate": "2026-01",
+      "endDate": "2026-11",
+      "summary": "Local AI TV \u2013 AI-Powered Hyperlocal Digital Media Platform (localaitv.com) \u2014 Generative AI, Agentic AI, Digital Media & Broadcasting across 285 constituency-level channels in Andhra Pradesh and Telangana.",
+      "highlights": [
+        "Led end-to-end AI technical strategy and solution design for the Local AI TV hyperlocal digital media platform across 285 constituency-level channels.",
+        "Architected multi-agent workflows (LangGraph, LangChain) for automated news discovery, content generation, verification, and publishing.",
+        "Designed Hybrid RAG combining semantic search, keyword retrieval, and reranking alongside multilingual Generative AI pipelines for regional-language generation, translation, and summarization.",
+        "Implemented factual verification mechanisms and human-in-the-loop workflows for editorial validation, content moderation, and publishing approvals.",
+        "Architected FastAPI/Python microservices across mobile, web, and digital broadcasting platforms plus location-based news personalization.",
+        "Established LLMOps evaluation, observability, prompt management, caching, inference cost optimization, security, and data governance standards."
+      ]
+    },
+    {
       "name": "John Deere",
       "position": "AI Architect & Technical Lead (Official Title: Senior Data Scientist)",
       "location": "Pune, India",
       "startDate": "2023-01",
-      "endDate": "2026-10",
+      "endDate": "2026-01",
       "summary": "Owned architecture, AWS platform, and delivery for 23+ AI initiatives across a 12+ member team in Customer & Product Support (750K+ automated requests, 42K+ hours saved in FY26).",
       "highlights": [
         "Built StoneAge multi-model agentic writing copilot (LangGraph, OpenSearch hybrid search, GPT-5/GPT-4o/Gemini routing, React, FastAPI, Okta).",
