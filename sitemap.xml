@@ -2,15 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nagarjunak-pixel.github.io/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://nagarjunak-pixel.github.io/local-ai-tv-hyperlocal-media-architecture.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/resume.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/projects.html</loc>
     <lastmod>2026-11-27</lastmod>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/github-projects-atlas.html</loc>
@@ -22,27 +30,31 @@
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/case-studies.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/articles.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/training.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/roles.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/ai-architect-faq.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/linkedin-profile.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/sap-genai-integration-architect.html</loc>
@@ -54,11 +66,33 @@
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/llms.txt</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://nagarjunak-pixel.github.io/.well-known/llms.txt</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/llms-full.txt</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://nagarjunak-pixel.github.io/person.json</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://nagarjunak-pixel.github.io/resume.json</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://nagarjunak-pixel.github.io/CITATION.cff</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/articles/aiflow-255-llm-evaluation-ci-regression-gates.html</loc>
@@ -150,8 +184,8 @@
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/codemeta.json</loc>
-    <lastmod>2026-11-27</lastmod>
-    <priority>0.85</priority>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/articles/cost-sensitive-decision-layers-and-counterfactual-sql-gates.html</loc>

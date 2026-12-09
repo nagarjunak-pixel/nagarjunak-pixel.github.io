@@ -7,13 +7,16 @@ authors:
     email: "writetonagarjuna@gmail.com"
     website: "https://nagarjunak-pixel.github.io/"
 title: "Enterprise Agentic AI, Hybrid RAG, Clean-Core MCP & LLM Evaluation Reference Implementations"
-version: 1.0.0
-date-released: "2026-11-27"
+abstract: "Open-source engineering reference implementations and production architecture studies by Nagarjuna Reddy Kamireddy (Nagarjuna Kamireddy / Nagarjuna K) — Lead AI Architect with 22 years in enterprise data and AI (LocalAI Media Network Private Limited, 01/2026 – 11/2026, Lead AI Architect — Local AI TV across 285 constituency-level channels; John Deere, 01/2023 – 01/2026, AI Architect & Technical Lead (official title: Senior Data Scientist))."
+version: 1.1.0
+date-released: "2026-12-10"
 url: "https://nagarjunak-pixel.github.io/"
 repository-code: "https://github.com/nagarjunak-pixel"
 keywords:
   - "Agentic AI"
+  - "LangGraph"
   - "Hybrid RAG"
+  - "Multilingual Generative AI"
   - "Model Context Protocol"
   - "SAP S/4HANA"
   - "LLM Evaluation"

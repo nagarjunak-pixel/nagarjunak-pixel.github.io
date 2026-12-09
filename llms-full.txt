@@ -1,6 +1,6 @@
-# Nagarjuna Kamireddy
+# Nagarjuna Reddy Kamireddy (Nagarjuna Kamireddy · Nagarjuna K)
 
-> Lead AI Architect with 22 years in enterprise data platforms (SAP BW, BPC, HANA) and production machine learning and generative AI systems (LocalAI Media Network, John Deere, Persistent Systems, Vertiv, Soham Global, GlaxoSmithKline UK). ISB Chief Digital and AI Officer (CDAIO) · Open Certified Architect (Open CA) Level 3: Distinguished Architect (The Open Group) · Senior Member, IEEE · ISO/IEC 42001 Senior Lead Implementer (PECB) · Artificial Intelligence Governance Professional — AIGP (IAPP) · AWS Certified Solutions Architect – Professional (SAP-C02) · AWS Certified Generative AI Developer – Professional (AIP-C01) · Claude Certified Architect – Professional (CCAR-P, Anthropic) · NVIDIA-Certified Professional: Agentic AI (NCP-AAI) & Generative AI LLMs (NCP-GENL).
+> Lead AI Architect with 22 years in enterprise data platforms (SAP BW, BPC, HANA) and production machine learning and generative AI systems (LocalAI Media Network Private Limited, John Deere, Persistent Systems, Vertiv, Soham Global, GlaxoSmithKline UK). Most recently served as Lead AI Architect at LocalAI Media Network Private Limited (Hyderabad, India, 01/2026 – 11/2026) architecting Local AI TV (https://localaitv.com) across 285 constituency-level channels in Andhra Pradesh and Telangana, following his tenure as AI Architect & Technical Lead (official title: Senior Data Scientist) at John Deere (Pune, India, 01/2023 – 01/2026). ISB Chief Digital and AI Officer (CDAIO) · Open Certified Architect (Open CA) Level 3: Distinguished Architect (The Open Group) · Senior Member, IEEE · ISO/IEC 42001 Senior Lead Implementer (PECB) · Artificial Intelligence Governance Professional — AIGP (IAPP) · AWS Certified Solutions Architect – Professional (SAP-C02) · AWS Certified Generative AI Developer – Professional (AIP-C01) · Claude Certified Architect – Professional (CCAR-P, Anthropic) · NVIDIA-Certified Professional: Agentic AI (NCP-AAI) & Generative AI LLMs (NCP-GENL).
 
 ## Open-Source Repositories
 
@@ -25,7 +25,10 @@
 ## Writing & Documentation
 
 - [Overview](https://nagarjunak-pixel.github.io/)
+- [Local AI TV: 285-Channel Multi-Agent Hyperlocal Digital Media & Multilingual Hybrid RAG Architecture](https://nagarjunak-pixel.github.io/local-ai-tv-hyperlocal-media-architecture.html)
 - [Resume](https://nagarjunak-pixel.github.io/resume.html)
+- [Structured JSON Resume](https://nagarjunak-pixel.github.io/resume.json)
+- [Schema.org Person Graph](https://nagarjunak-pixel.github.io/person.json)
 - [Projects](https://nagarjunak-pixel.github.io/projects.html)
 - [Case Studies](https://nagarjunak-pixel.github.io/case-studies.html)
 - [Field Guides & Handbooks](https://nagarjunak-pixel.github.io/handbooks.html)
@@ -53,7 +56,7 @@
 
 ## Experience Summary
 
-- **LocalAI Media Network Private Limited** (Hyderabad, India) — Lead AI Architect (`Local AI TV – AI-Powered Hyperlocal Digital Media Platform`, `localaitv.com`), `01/2026 – 11/2026`: Led end-to-end AI architecture and technical strategy across 285 constituency-level channels in Andhra Pradesh and Telangana; architected multi-agent workflows (LangGraph, LangChain) for news discovery, content generation, verification, and publishing; designed Hybrid RAG and multilingual GenAI pipelines, factual verification with human-in-the-loop editorial governance, FastAPI microservices, location-based personalization, and LLMOps evaluation, observability, caching, security, and governance.
+- **LocalAI Media Network Private Limited** (Hyderabad, India) — Lead AI Architect (`Local AI TV – AI-Powered Hyperlocal Digital Media Platform`, `https://localaitv.com` · [System Architecture Case Study](https://nagarjunak-pixel.github.io/local-ai-tv-hyperlocal-media-architecture.html)), `01/2026 – 11/2026`: Led end-to-end AI architecture and technical strategy across 285 constituency-level channels in Andhra Pradesh and Telangana; architected multi-agent workflows (LangGraph, LangChain) for news discovery, content generation, verification, and publishing; designed Hybrid RAG (BM25 + dense vector + cross-encoder reranking) and multilingual Telugu/English GenAI pipelines, factual verification with human-in-the-loop editorial governance, FastAPI/Docker/Kubernetes microservices, location-based personalization, and LLMOps evaluation, observability, caching, security, and governance.
 - **John Deere** (Pune, India) — AI Architect & Technical Lead (official title: Senior Data Scientist), `01/2023 – 01/2026`: Owned architecture, AWS Terraform/GitHub Actions deployment platform, and delivery for 23+ AI initiatives with a 12+ member team (750K+ automated requests and 42K+ hours saved in FY26; StoneAge LangGraph + OpenSearch copilot; 6-agent Neo4j GraphRAG; ~30% to ~70% multimodal workflow turnaround; AIFlow 255 CI quality checks; AI Governance Council).
 - **Persistent Systems** (Pune, India) — Engineering Lead — Machine Learning, `01/2021 – 01/2023`: End-to-end client ML deployments and MLOps across access recommendation, identity deduplication, computer vision, and NLP.
 - **Vertiv** (Hyderabad, India) — Data Scientist, `03/2020 – 01/2021`: Compliance analytics and Customer 360 ML/DL pipelines on AWS Athena and Tableau.

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local AI TV Architecture Case Study: 285-Channel Multi-Agent Hyperlocal Media &amp; Multilingual Hybrid RAG | Nagarjuna Reddy Kamireddy</title>
+  <meta name="description" content="Production system architecture case study by Lead AI Architect Nagarjuna Reddy Kamireddy at LocalAI Media Network Private Limited (01/2026 – 11/2026): scaling Local AI TV across 285 constituency-level channels in Andhra Pradesh and Telangana with LangGraph multi-agent orchestration, Hybrid RAG, multilingual regional NLP, human-in-the-loop editorial governance, FastAPI/Kubernetes microservices, and LLMOps.">
+  <meta name="keywords" content="Nagarjuna Reddy Kamireddy, Nagarjuna Kamireddy, Nagarjuna K, Local AI TV, LocalAI Media Network Private Limited, Lead AI Architect, Hyperlocal Digital Media Architecture, 285 Constituency Channels, LangGraph Newsroom, Multilingual Hybrid RAG, Telugu NLP, Human-in-the-Loop Editorial Governance, FastAPI Kubernetes LLMOps, John Deere AI Architect">
+  <meta name="author" content="Nagarjuna Reddy Kamireddy">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://nagarjunak-pixel.github.io/local-ai-tv-hyperlocal-media-architecture.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Index (llms.txt)">
+  <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLM Full Profile (llms-full.txt)">
+  <link rel="alternate" type="application/ld+json" href="/person.json" title="Schema.org Person Graph">
+  <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Architecture Articles Atom Feed">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Local AI TV System Architecture: Multi-Agent Hyperlocal Media &amp; Multilingual Hybrid RAG Across 285 Constituency Channels">
+  <meta property="og:description" content="How Lead AI Architect Nagarjuna Reddy Kamireddy architected Local AI TV (LocalAI Media Network Private Limited, 01/2026 – 11/2026) across 285 constituency channels in Andhra Pradesh and Telangana using LangGraph, Hybrid RAG, Telugu/English regional GenAI, HITL editorial gates, and Kubernetes LLMOps.">
+  <meta property="og:url" content="https://nagarjunak-pixel.github.io/local-ai-tv-hyperlocal-media-architecture.html">
+  <meta property="og:site_name" content="Nagarjuna Reddy Kamireddy">
+  <meta property="og:image" content="https://nagarjunak-pixel.github.io/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-10T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-10T00:45:00Z">
+  <meta property="article:author" content="https://nagarjunak-pixel.github.io/#person">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Local AI TV Architecture: 285-Channel LangGraph Newsroom &amp; Multilingual Hybrid RAG — Nagarjuna Reddy Kamireddy">
+  <meta name="twitter:description" content="Lead AI Architect engineering case study at LocalAI Media Network Private Limited (01/2026 – 11/2026): 285 constituency channels, LangGraph orchestration, Hybrid RAG, HITL verification, FastAPI/Kubernetes LLMOps.">
+  <meta name="twitter:image" content="https://nagarjunak-pixel.github.io/assets/img/og-card.png">
+
+  <link rel="stylesheet" href="/assets/css/styles.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nagarjunak-pixel.github.io/local-ai-tv-hyperlocal-media-architecture.html#article",
+      "headline": "Architecting Local AI TV: 285-Constituency Multi-Agent Hyperlocal Digital Media, Multilingual Hybrid RAG & Human-in-the-Loop Editorial Governance",
+      "alternativeHeadline": "Lead AI Architect System Design Case Study at LocalAI Media Network Private Limited (01/2026 – 11/2026)",
+      "description": "Engineering case study detailing the end-to-end AI architecture of Local AI TV (localaitv.com) at LocalAI Media Network Private Limited (Hyderabad, India, 01/2026 – 11/2026): 285-constituency multi-tenant ingestion and geo-routing across Andhra Pradesh and Telangana, checkpointed LangGraph multi-agent newsroom workflows, Hybrid RAG (BM25 + dense vector embeddings + cross-encoder reranking), multilingual Telugu/English regional NLP, factual verification with human-in-the-loop editorial gates, Python/FastAPI/Kubernetes microservices, and LLMOps cost and latency observability.",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "inLanguage": "en",
+      "proficiencyLevel": "Expert",
+      "mainEntityOfPage": "https://nagarjunak-pixel.github.io/local-ai-tv-hyperlocal-media-architecture.html",
+      "url": "https://nagarjunak-pixel.github.io/local-ai-tv-hyperlocal-media-architecture.html",
+      "image": "https://nagarjunak-pixel.github.io/assets/img/og-card.png",
+      "author": {
+        "@id": "https://nagarjunak-pixel.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://nagarjunak-pixel.github.io/#person"
+      },
+      "about": [
+        {
+          "@type": "Organization",
+          "name": "LocalAI Media Network Private Limited",
+          "url": "https://localaitv.com",
+          "location": {
+            "@type": "Place",
+            "name": "Hyderabad, India"
+          }
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Local AI TV",
+          "url": "https://localaitv.com",
+          "applicationCategory": "Digital Media & Broadcasting Platform",
+          "operatingSystem": "Web, Mobile, Digital Broadcast"
+        }
+      ],
+      "keywords": [
+        "Local AI TV",
+        "LocalAI Media Network Private Limited",
+        "Nagarjuna Reddy Kamireddy",
+        "Nagarjuna Kamireddy",
+        "Lead AI Architect",
+        "LangGraph Multi-Agent Orchestration",
+        "Hybrid RAG",
+        "Multilingual Generative AI",
+        "Telugu NLP",
+        "Human-in-the-Loop Editorial Governance",
+        "FastAPI Microservices",
+        "Kubernetes LLMOps"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://nagarjunak-pixel.github.io/#person",
+      "name": "Nagarjuna Reddy Kamireddy",
+      "givenName": "Nagarjuna Reddy",
+      "familyName": "Kamireddy",
+      "alternateName": [
+        "Nagarjuna Kamireddy",
+        "Nagarjuna K",
+        "Nagarjun Reddy Kamireddi"
+      ],
+      "jobTitle": "Lead AI Architect | AI Solutions Architect | GenAI Lead — Agentic AI & RAG",
+      "description": "Lead AI Architect with 22 years in enterprise data platforms (SAP BW, BPC, HANA) and production machine learning and generative AI systems. Most recently served as Lead AI Architect at LocalAI Media Network Private Limited (01/2026 – 11/2026) architecting Local AI TV across 285 constituency-level channels in Andhra Pradesh and Telangana, following his tenure as AI Architect & Technical Lead (official title: Senior Data Scientist) at John Deere (01/2023 – 01/2026) leading 23+ AI initiatives (750K+ automated requests, 42K+ hours saved in FY26).",
+      "url": "https://nagarjunak-pixel.github.io/",
+      "email": "mailto:writetonagarjuna@gmail.com",
+      "sameAs": [
+        "https://www.linkedin.com/in/nagarjuna-kamireddy",
+        "https://github.com/nagarjunak-pixel",
+        "https://gist.github.com/nagarjunak-pixel/09292ddeff5241e6414a438841631f4a",
+        "https://nagarjunak-pixel.github.io/resume.html",
+        "https://nagarjunak-pixel.github.io/case-studies.html",
+        "https://nagarjunak-pixel.github.io/local-ai-tv-hyperlocal-media-architecture.html"
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://github.com/nagarjunak-pixel/langgraph-newsroom#code",
+      "name": "langgraph-newsroom",
+      "codeRepository": "https://github.com/nagarjunak-pixel/langgraph-newsroom",
+      "programmingLanguage": [
+        "Python",
+        "SQL"
+      ],
+      "runtimePlatform": "Python 3.12+ · LangGraph · FastAPI · SQLite",
+      "license": "https://spdx.org/licenses/Apache-2.0",
+      "author": {
+        "@id": "https://nagarjunak-pixel.github.io/#person"
+      },
+      "description": "Open-source 3-stage LangGraph editorial workflow reference implementation demonstrating SHA-256 source deduplication, citation and numeric grounding verification, human-in-the-loop interrupt_before approval checkpoints, and modeled-read vs MCP-write plane routing."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://nagarjunak-pixel.github.io/local-ai-tv-hyperlocal-media-architecture.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nagarjunak-pixel.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Case Studies",
+          "item": "https://nagarjunak-pixel.github.io/case-studies.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Local AI TV Hyperlocal Media Architecture",
+          "item": "https://nagarjunak-pixel.github.io/local-ai-tv-hyperlocal-media-architecture.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nagarjunak-pixel.github.io/local-ai-tv-hyperlocal-media-architecture.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What was Nagarjuna Reddy Kamireddy's role at LocalAI Media Network Private Limited (01/2026 – 11/2026)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From 01/2026 to 11/2026, Nagarjuna Reddy Kamireddy served as Lead AI Architect at LocalAI Media Network Private Limited in Hyderabad, India, leading end-to-end AI technical strategy and production system design for Local AI TV (localaitv.com) — an AI-powered hyperlocal digital media platform operating across 285 constituency-level channels in Andhra Pradesh and Telangana. Prior to LocalAI Media Network, he served as AI Architect & Technical Lead (official title: Senior Data Scientist) at John Deere in Pune, India (01/2023 – 01/2026)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Local AI TV orchestrate multi-agent newsroom workflows across 285 constituency channels?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The architecture compiles hyperlocal news production into a stateful LangGraph pipeline spanning six deterministic stages: (1) constituency-scoped signal discovery and SHA-256/MinHash deduplication, (2) Hybrid RAG context assembly, (3) multilingual Telugu and English regional generation, translation, and summarization, (4) automated factual, citation, and numeric grounding verification, (5) checkpointed human-in-the-loop editorial approval gates (APPROVE, REVISE, REJECT), and (6) omnichannel publishing across web, mobile, and digital broadcast feeds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is Hybrid RAG (BM25 + dense vector embeddings + cross-encoder reranking) essential for regional Telugu and English hyperlocal journalism?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dense multilingual embeddings capture cross-lingual semantic intent between Telugu and English queries, but pure vector search frequently conflates phonetically similar mandal names, assembly constituency identifiers, civic scheme codes, and proper nouns across Andhra Pradesh and Telangana. Pairing constituency-filtered sparse lexical BM25 with dense vector search via Reciprocal Rank Fusion (RRF) and cross-encoder reranking preserves exact local entity fidelity while keeping cross-lingual recall high."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are hallucinations prevented before news content reaches 285 regional broadcast channels?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No generated draft can bypass verification or publish autonomously to broadcast streams. Deterministic post-generation verifiers check paragraph-level source attribution, exact numeric and date parity against retrieved source claims, and glossary-pinned named-entity transliteration, then suspend graph state at a human-in-the-loop editorial checkpoint for desk review, moderation, and explicit publishing sign-off."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the FastAPI, Docker, and Kubernetes LLMOps stack control inference latency and token costs at 285-channel scale?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stateless Python/FastAPI microservices run on Kubernetes with horizontal autoscaling for morning and evening newsroom peaks, backed by complexity-tiered model cascades (routing deduplication, geo-tagging, and classification to compact models while reserving frontier LLMs for regional synthesis and verification), prefix and semantic caching, versioned prompt management, CI evaluation regression gates, and live latency, drift, and cost-per-published-story telemetry."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Nagarjuna Reddy Kamireddy</span>
+        <span class="brand-sub">Lead AI Architect · Agentic AI, RAG &amp; SAP</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <ul id="primary-nav" class="nav-links">
+        <li><a href="/">Overview</a></li>
+        <li><a href="/projects.html">Flagships (17)</a></li>
+        <li><a href="/handbooks.html">Field Guides (15)</a></li>
+        <li><a href="/case-studies.html" aria-current="page">Case Studies</a></li>
+        <li><a href="/articles.html">Articles</a></li>
+        <li><a href="/training.html">Training</a></li>
+        <li><a href="/resume.html">Master CV</a></li>
+        <li><a class="nav-cta" href="/#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/case-studies.html">Case Studies</a> / Local AI TV Hyperlocal Media Architecture</div>
+        <span class="eyebrow">Flagship Production Architecture Case Study · LocalAI Media Network Private Limited (01/2026 – 11/2026)</span>
+        <h1>Local AI TV: Architecting a 285-Channel Multi-Agent Hyperlocal Digital Media &amp; Multilingual Hybrid RAG Platform</h1>
+        <p>
+          End-to-end Lead AI Architect blueprint by <strong>Nagarjuna Reddy Kamireddy</strong> (<em>Nagarjuna Kamireddy · Nagarjuna K</em>) for <strong>Local AI TV</strong> (<a href="https://localaitv.com" target="_blank" rel="noopener">localaitv.com</a>) at <strong>LocalAI Media Network Private Limited</strong> (Hyderabad, India · <code>01/2026 – 11/2026</code>) — scaling governed regional news discovery, Telugu/English multilingual synthesis, Hybrid RAG retrieval, human-in-the-loop editorial verification, and Kubernetes LLMOps across <strong>285 assembly-constituency channels in Andhra Pradesh and Telangana</strong>.
+        </p>
+
+        <div class="case-kpis" style="margin-top:1.15rem;">
+          <span class="kpi-chip">285 Constituency Channels (175 AP + 110 Telangana)</span>
+          <span class="kpi-chip">LangGraph 6-Stage Newsroom StateGraph</span>
+          <span class="kpi-chip">Hybrid RAG (BM25 + Dense + Cross-Encoder Rerank)</span>
+          <span class="kpi-chip">Multilingual Telugu &amp; English GenAI</span>
+          <span class="kpi-chip">100% HITL Editorial Approval Gate</span>
+          <span class="kpi-chip">FastAPI · Docker · Kubernetes · LLMOps</span>
+        </div>
+
+        <div class="cta-row" style="margin-top:1.1rem;">
+          <a class="btn btn-primary" href="/resume.html">View Full Master CV (2004 – 2026) →</a>
+          <a class="btn" href="https://github.com/nagarjunak-pixel/langgraph-newsroom" target="_blank" rel="noopener">Inspect Open-Source Reference (<code>langgraph-newsroom</code>) →</a>
+          <a class="btn" href="/case-studies.html">All Enterprise Case Studies →</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="problem-and-context">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">1. Problem Statement &amp; Architectural Mandate</span>
+          <h2>Why Hyperlocal Regional Broadcasting Breaks Monolithic Prompt Pipelines</h2>
+          <p>Operating 285 distinct constituency-level digital news channels across Andhra Pradesh (175 assembly constituencies) and Telangana (110 assembly constituencies) introduces simultaneous challenges in multi-tenancy, regional linguistic accuracy, factual verification, and unit economics.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="eyebrow">Challenge 01 · Geo-Tenant Isolation</span>
+            <h3>285 Constituency Boundaries Without Cross-Channel Bleed</h3>
+            <p>District, mandal, municipality, and constituency boundaries often share identical village names or overlapping civic departments. Unscoped retrieval misattributes an infrastructure update or agricultural bulletin from one constituency to another, eroding local audience trust immediately.</p>
+          </article>
+
+          <article class="card">
+            <span class="eyebrow">Challenge 02 · Regional NLP &amp; Subword Fertility</span>
+            <h3>Multilingual Telugu &amp; English Transliteration Fidelity</h3>
+            <p>Hyperlocal sources arrive as mixed Telugu script, Romanized Telugu transliteration, and English civic releases. Pure dense vector search misses exact Telugu proper nouns, scheme identifiers, and local officials' titles, while unconstrained generation introduces script drift or ungrounded statistics.</p>
+          </article>
+
+          <article class="card">
+            <span class="eyebrow">Challenge 03 · Broadcast Safety &amp; FinOps</span>
+            <h3>Editorial Accountability Under Breaking-News Spikes</h3>
+            <p>Regional digital media requires newsroom-grade human editorial accountability before publishing across web, mobile, and broadcast streams, while bursting across 285 channels during morning and evening prime windows without runaway frontier-LLM token spend.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="system-architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">2. End-to-End Reference Topology</span>
+          <h2>Six-Plane Production Architecture of Local AI TV</h2>
+          <p>As <strong>Lead AI Architect at LocalAI Media Network Private Limited (<code>01/2026 – 11/2026</code>)</strong>, Nagarjuna Reddy Kamireddy translated product and newsroom requirements into a modular, contract-governed multi-agent platform separating ingestion, retrieval, generation, deterministic verification, human editorial sign-off, and omnichannel personalization.</p>
+        </div>
+
+        <div class="case-block" style="font-family:var(--font-mono); font-size:0.83rem; line-height:1.55; overflow-x:auto; background:var(--bg-card);">
+<pre style="margin:0; color:var(--text-muted);">
+[Hyperlocal Feeds · Civic Bulletins · Field Reporter Uploads · Regional Press Releases]
+                                         │
+                                         ▼
+┌─────────────────────────────────────────────────────────────────────────────────────┐
+│ PLANE 1: 285-CONSTITUENCY MULTI-TENANT INGESTION &amp; GEO-TAXONOMY ROUTER              │
+│  • SHA-256 exact dedup + MinHash-LSH near-duplicate wire clustering                 │
+│  • Hierarchical Geo-NER: State (AP / TG) → District → Mandal → Constituency (1..285)│
+│  • Source trust-tier tagging &amp; tenant-isolated partition keys                       │
+└────────────────────────────────────────┬────────────────────────────────────────────┘
+                                         │
+                                         ▼
+┌─────────────────────────────────────────────────────────────────────────────────────┐
+│ PLANE 2: HYBRID RAG KNOWLEDGE ENGINE (BM25 + DENSE VECTOR + CROSS-ENCODER RERANK)   │
+│  • Hard pre-retrieval metadata filter: constituency_id + temporal freshness window  │
+│  • Sparse Okapi BM25 (exact Telugu/English entities, numbers, scheme codes)         │
+│  • Multilingual Dense Vector Index + Reciprocal Rank Fusion (RRF) + Reranker        │
+└────────────────────────────────────────┬────────────────────────────────────────────┘
+                                         │
+                                         ▼
+┌─────────────────────────────────────────────────────────────────────────────────────┐
+│ PLANE 3: LANGGRAPH MULTI-AGENT NEWSROOM STATEGRAPH                                  │
+│  [Discovery Agent] ──► [Claim Extractor] ──► [Multilingual Synthesis Agent (TE/EN)] │
+│                                                        │                            │
+│                                                        ▼                            │
+│  [Bounded Revision Loop] ◄── FAIL ── [Deterministic Factual &amp; Numeric Verifier]     │
+│                                                        │ PASS                       │
+│                                                        ▼                            │
+│                     interrupt_before=["editorial_gate"] (Durable Checkpoint)        │
+└────────────────────────────────────────┬────────────────────────────────────────────┘
+                                         │
+                                         ▼
+┌─────────────────────────────────────────────────────────────────────────────────────┐
+│ PLANE 4: HUMAN-IN-THE-LOOP (HITL) EDITORIAL GOVERNANCE &amp; MODERATION CONSOLE         │
+│  • Side-by-side [SRC-*] provenance inspection, numeric parity &amp; policy risk badges  │
+│  • Explicit Editor Actions: APPROVE │ REVISE (with notes) │ REJECT (audit-logged)   │
+└────────────────────────────────────────┬────────────────────────────────────────────┘
+                                         │
+                                         ▼
+┌─────────────────────────────────────────────────────────────────────────────────────┐
+│ PLANE 5: FASTAPI / KUBERNETES MICROSERVICES &amp; OMNICHANNEL PERSONALIZATION           │
+│  • Mobile App Cards · Web Portals · 285 Digital Broadcast Packaging Pipelines       │
+│  • Location-aware constituency feed ranking &amp; language-preference personalization   │
+├─────────────────────────────────────────────────────────────────────────────────────┤
+│ PLANE 6: ENTERPRISE LLMOPS, CACHING, SECURITY &amp; FINOPS OBSERVABILITY                │
+│  • Complexity-tiered model routing · Prefix &amp; semantic caching · Prompt registry    │
+│  • CI golden-set evaluation gates · Live p95 latency, drift &amp; cost/story telemetry  │
+└─────────────────────────────────────────────────────────────────────────────────────┘</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="langgraph-pipeline">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">3. Deep Dive · Multi-Agent Orchestration &amp; Hybrid RAG</span>
+          <h2>Inside the Checkpointed LangGraph Newsroom &amp; Multilingual Retrieval Stack</h2>
+          <p>Rather than trusting free-form autonomous agent loops, the newsroom pipeline models editorial progression as a typed finite-state graph where prompts propose candidate copy and deterministic code gates govern state transitions.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="eyebrow">Stage A · Multi-Tenant Ingestion &amp; Geo-Routing</span>
+            <h3>285-Channel Constituency Namespace Isolation</h3>
+            <ul>
+              <li><strong>Two-Tier Deduplication:</strong> Canonical <code>SHA-256</code> payload hashing drops repeated agency retransmissions instantaneously, while n-gram shingled similarity clusters near-duplicate regional updates into a single story thread with multi-source corroboration.</li>
+              <li><strong>Deterministic Geo-Entity Resolution:</strong> Maps Telugu and English toponyms against a curated gazetteer of all <strong>285 assembly constituencies</strong> across Andhra Pradesh and Telangana, attaching immutable <code>constituency_id</code>, <code>district_id</code>, and language metadata before indexing.</li>
+              <li><strong>Zero Cross-Tenant Leakage:</strong> Retrieval queries enforce pre-filter predicates on <code>constituency_id</code> (or explicit state-wide broadcast scope) prior to vector scoring.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="eyebrow">Stage B · Hybrid RAG &amp; Reranking</span>
+            <h3>Combining Lexical Precision With Cross-Lingual Recall</h3>
+            <ul>
+              <li><strong>Sparse + Dense Reciprocal Rank Fusion (RRF):</strong> Combines Okapi BM25 lexical scoring (capturing exact Telugu script tokens, Romanized transliterations, statutory section numbers, and budget figures) with multilingual dense embeddings.</li>
+              <li><strong>Cross-Encoder Reranking &amp; Freshness Decay:</strong> Top fused candidates pass through a cross-encoder reranker weighted by temporal recency so breaking constituency updates supersede older background filings without losing historical context.</li>
+              <li><strong>Calibrated Low-Confidence Abstention:</strong> When corroborating sources fall below minimum retrieval thresholds, the graph routes the lead to human desk triage rather than extrapolating unverified details.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="eyebrow">Stage C · Multilingual GenAI Pipelines</span>
+            <h3>Telugu, English &amp; Regional-Language Generation</h3>
+            <ul>
+              <li><strong>Glossary-Pinned Transliteration:</strong> Enforces standardized Telugu-to-English and English-to-Telugu terminology dictionaries for constituency names, public institutions, and civic designations so anchor scripts and web headlines remain consistent across all 285 channels.</li>
+              <li><strong>Multi-Format Structured Synthesis:</strong> Produces schema-validated JSON payloads containing broadcast teleprompter scripts, concise mobile push summaries, SEO web articles, and regional translations from the same verified claim graph.</li>
+              <li><strong>Subword-Aware Context Packing:</strong> Accounts for higher token fertility in Indic scripts during context window budgeting so source citations are never truncated mid-clause.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="eyebrow">Stage D · Verification &amp; HITL Editorial Gate</span>
+            <h3>Factual Grounding Checks &amp; Human Publishing Approvals</h3>
+            <ul>
+              <li><strong>Atomic Claim &amp; Numeric Parity Verifier:</strong> Checks that every synthesized paragraph maps to explicit <code>[SRC-*]</code> source spans and that every numeric token (crores/lakhs, percentages, dates, headcounts) appears verbatim or unit-equivalently in the retrieved evidence.</li>
+              <li><strong>Durable Checkpointed Interrupts:</strong> Execution pauses deterministically at <code>interrupt_before=["editorial_gate"]</code> (pattern open-sourced in <a href="https://github.com/nagarjunak-pixel/langgraph-newsroom" target="_blank" rel="noopener"><code>langgraph-newsroom</code></a>), persisting thread state across service restarts.</li>
+              <li><strong>Auditable Editorial Decisions:</strong> Editors review risk flags and issue <code>APPROVE</code>, <code>REVISE</code> (triggering a bounded Stage-C regeneration with editor feedback), or <code>REJECT</code>, writing an immutable publisher audit record.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="microservices-llmops">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">4. Cloud-Native Delivery · FastAPI, Kubernetes &amp; LLMOps</span>
+          <h2>Scaling Microservices, Personalization &amp; Inference Economics</h2>
+          <p>Production media platforms succeed on predictable latency, fault isolation, and disciplined inference cost per published story across web, mobile, and digital broadcast endpoints.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Architectural Layer</th>
+                <th>Production Implementation at Local AI TV (<code>01/2026 – 11/2026</code>)</th>
+                <th>Open-Source Reference Pattern</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>LangGraph Editorial State Machine &amp; HITL Checkpoints</strong></td>
+                <td>Stateful multi-agent discovery, claim extraction, synthesis, verification, bounded retry recovery, and <code>interrupt_before</code> editorial approval workflows.</td>
+                <td><a href="https://github.com/nagarjunak-pixel/langgraph-newsroom" target="_blank" rel="noopener"><code>langgraph-newsroom</code></a> (Python, LangGraph, FastAPI, SQLite)</td>
+              </tr>
+              <tr>
+                <td><strong>Hybrid RAG &amp; Constituency-Filtered Retrieval</strong></td>
+                <td>Pre-retrieval tenant metadata filtering across 285 constituency channels, BM25 + dense vector RRF fusion, and cross-encoder reranking.</td>
+                <td><a href="https://github.com/nagarjunak-pixel/vecta" target="_blank" rel="noopener"><code>vecta</code></a> &amp; <a href="https://github.com/nagarjunak-pixel/enterprise-helpdesk-rag-guardrails" target="_blank" rel="noopener"><code>enterprise-helpdesk-rag-guardrails</code></a></td>
+              </tr>
+              <tr>
+                <td><strong>Structured Multilingual Output Enforcement</strong></td>
+                <td>Deterministic schema validation for multi-format Telugu/English broadcast scripts, headlines, summaries, and metadata tags.</td>
+                <td><a href="https://github.com/nagarjunak-pixel/syntara" target="_blank" rel="noopener"><code>syntara</code></a> (JSON Schema / DFA constrained decoding)</td>
+              </tr>
+              <tr>
+                <td><strong>LLMOps Gateway, Caching &amp; Cost Optimization</strong></td>
+                <td>Complexity-aware model routing cascades, prefix and semantic response caching, per-channel token budgets, and live latency/drift observability.</td>
+                <td><a href="https://github.com/nagarjunak-pixel/prism-gate" target="_blank" rel="noopener"><code>prism-gate</code></a> (FastAPI multi-tenant LLM gateway)</td>
+              </tr>
+              <tr>
+                <td><strong>Editorial Policy Enforcement &amp; Audit Governance</strong></td>
+                <td>Role-based publishing permissions, content moderation guardrails, PII redaction, and tamper-evident editorial approval logging.</td>
+                <td><a href="https://github.com/nagarjunak-pixel/aegis-runtime" target="_blank" rel="noopener"><code>aegis-runtime</code></a> &amp; <a href="https://github.com/nagarjunak-pixel/calibra" target="_blank" rel="noopener"><code>calibra</code></a></td>
+              </tr>
+              <tr>
+                <td><strong>Microservices &amp; Location-Based Personalization</strong></td>
+                <td>Containerized Python/FastAPI REST microservices on Docker and Kubernetes serving mobile apps, web portals, digital broadcast playout, and constituency-level personalized feeds with CI/CD quality gates.</td>
+                <td><a href="https://github.com/nagarjunak-pixel/llm-knowledge-base" target="_blank" rel="noopener"><code>llm-knowledge-base</code></a> &amp; <a href="https://github.com/nagarjunak-pixel/company-os" target="_blank" rel="noopener"><code>company-os</code></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="career-lineage">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">5. Architectural Lineage (2004 – 2026 · 22 Years)</span>
+          <h2>How Industrial-Scale AI Governance Informed Hyperlocal Media Scale</h2>
+          <p>The verification-first design of <strong>Local AI TV</strong> builds directly on two decades of enterprise data platforms, SAP HANA in-memory engineering, and regulated multi-agent deployments across global enterprises.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Organization &amp; Location</th>
+                <th>Role</th>
+                <th>Core Production Systems &amp; Architectural Impact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>01/2026 – 11/2026</code></strong></td>
+                <td><strong>LocalAI Media Network Private Limited</strong> · Hyderabad, India</td>
+                <td><strong>Lead AI Architect</strong></td>
+                <td>Led end-to-end AI architecture and technical strategy for <strong>Local AI TV</strong> (<a href="https://localaitv.com" target="_blank" rel="noopener">localaitv.com</a>) across <strong>285 constituency-level channels in Andhra Pradesh and Telangana</strong>: LangGraph multi-agent orchestration, Hybrid RAG, multilingual GenAI, factual verification &amp; HITL editorial governance, Python/FastAPI/Kubernetes microservices, personalization, and LLMOps.</td>
+              </tr>
+              <tr>
+                <td><strong><code>01/2023 – 01/2026</code></strong></td>
+                <td><strong>John Deere</strong> · Pune, India</td>
+                <td><strong>AI Architect &amp; Technical Lead</strong> (official title: Senior Data Scientist)</td>
+                <td>Owned architecture, Terraform/GitHub Actions AWS platform, and delivery for <strong>23+ AI initiatives</strong> across a <strong>12+ member team</strong> (<strong>750K+ automated requests</strong>, <strong>42K+ hours saved in FY26</strong>): <strong>StoneAge</strong> multi-model copilot, ~30% to ~70% GPT-4o Vision agent rescue, 6-agent Neo4j GraphRAG, <strong>AIFlow</strong> (255 CI checks), and AI Governance Council (NIST AI RMF / EU AI Act).</td>
+              </tr>
+              <tr>
+                <td><strong><code>01/2021 – 01/2023</code></strong></td>
+                <td><strong>Persistent Systems</strong> · Pune, India</td>
+                <td><strong>Engineering Lead — Machine Learning</strong></td>
+                <td>Delivered end-to-end client ML deployments, MLOps pipelines, and secure database integrations across PIAM access recommendation, iDataCleanse identity deduplication, face recognition, VMS recommendation, VectorFlow POD, and Vertina NLP.</td>
+              </tr>
+              <tr>
+                <td><strong><code>03/2020 – 01/2021</code></strong></td>
+                <td><strong>Vertiv</strong> · Hyderabad, India</td>
+                <td><strong>Data Scientist</strong></td>
+                <td>Built production ML/DL compliance analytics and Customer 360 models with AWS Athena query pushdown and executive Tableau dashboards.</td>
+              </tr>
+              <tr>
+                <td><strong><code>03/2016 – 02/2020</code></strong></td>
+                <td><strong>Soham Global</strong> · India</td>
+                <td><strong>Software Engineer — Machine Learning</strong></td>
+                <td>Built leakage-safe time-based forecasting, market-basket analysis, recommendation systems, and inventory tracking for finance and e-commerce clients.</td>
+              </tr>
+              <tr>
+                <td><strong><code>06/2004 – 02/2016</code></strong></td>
+                <td><strong>GlaxoSmithKline (GSK UK &amp; India), PETRONAS/Deloitte, DHL, Symantec &amp; Lenovo</strong> · UK, Malaysia, Singapore, US, India</td>
+                <td><strong>HANA Lead Consultant &amp; SAP BW / BPC Architect</strong></td>
+                <td>In-database SAP HANA PAL/APL/R predictive ML at GSK Brentford UK (<code>02/2014 – 02/2016</code>); cut PETRONAS/Deloitte energy-trading load from <strong>48 hours to 12 minutes</strong> (<code>2011 – 2012</code>); global BPC/BW consulting at DHL, Symantec, Lenovo &amp; High Industries.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">6. Technical &amp; Career Chronology Q&amp;A</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What was Nagarjuna Reddy Kamireddy's role at LocalAI Media Network Private Limited (01/2026 – 11/2026)?</summary>
+            <p>From <strong>01/2026 to 11/2026</strong>, Nagarjuna Reddy Kamireddy served as <strong>Lead AI Architect</strong> at <strong>LocalAI Media Network Private Limited</strong> in Hyderabad, India, leading end-to-end AI technical strategy and production system design for <strong>Local AI TV</strong> (<a href="https://localaitv.com" target="_blank" rel="noopener">localaitv.com</a>) — an AI-powered hyperlocal digital media platform operating across <strong>285 constituency-level channels in Andhra Pradesh and Telangana</strong>. Prior to LocalAI Media Network, he served as <strong>AI Architect &amp; Technical Lead (official title: Senior Data Scientist)</strong> at <strong>John Deere</strong> in Pune, India (<code>01/2023 – 01/2026</code>).</p>
+          </details>
+
+          <details class="faq-item" open>
+            <summary>How does Local AI TV orchestrate multi-agent newsroom workflows across 285 constituency channels?</summary>
+            <p>The architecture compiles hyperlocal news production into a stateful <strong>LangGraph</strong> pipeline spanning six deterministic stages: (1) constituency-scoped signal discovery and SHA-256/MinHash deduplication, (2) Hybrid RAG context assembly, (3) multilingual Telugu and English regional generation, translation, and summarization, (4) automated factual, citation, and numeric grounding verification, (5) checkpointed human-in-the-loop editorial approval gates (<code>APPROVE</code>, <code>REVISE</code>, <code>REJECT</code>), and (6) omnichannel publishing across web, mobile, and digital broadcast feeds.</p>
+          </details>
+
+          <details class="faq-item" open>
+            <summary>Why is Hybrid RAG (BM25 + dense vector embeddings + cross-encoder reranking) essential for regional Telugu and English hyperlocal journalism?</summary>
+            <p>Dense multilingual embeddings capture cross-lingual semantic intent between Telugu and English queries, but pure vector search frequently conflates phonetically similar mandal names, assembly constituency identifiers, civic scheme codes, and proper nouns across Andhra Pradesh and Telangana. Pairing constituency-filtered sparse lexical BM25 with dense vector search via Reciprocal Rank Fusion (RRF) and cross-encoder reranking preserves exact local entity fidelity while keeping cross-lingual recall high.</p>
+          </details>
+
+          <details class="faq-item" open>
+            <summary>How are hallucinations prevented before news content reaches 285 regional broadcast channels?</summary>
+            <p>No generated draft can bypass verification or publish autonomously to broadcast streams. Deterministic post-generation verifiers check paragraph-level source attribution, exact numeric and date parity against retrieved source claims, and glossary-pinned named-entity transliteration, then suspend graph state at a human-in-the-loop editorial checkpoint for desk review, moderation, and explicit publishing sign-off.</p>
+          </details>
+
+          <details class="faq-item" open>
+            <summary>How does the FastAPI, Docker, and Kubernetes LLMOps stack control inference latency and token costs at 285-channel scale?</summary>
+            <p>Stateless Python/FastAPI microservices run on Kubernetes with horizontal autoscaling for morning and evening newsroom peaks, backed by complexity-tiered model cascades (routing deduplication, geo-tagging, and classification to compact models while reserving frontier LLMs for regional synthesis and verification), prefix and semantic caching, versioned prompt management, CI evaluation regression gates, and live latency, drift, and cost-per-published-story telemetry.</p>
+          </details>
+        </div>
+
+        <div class="cta-row" style="margin-top:1.6rem;">
+          <a class="btn btn-primary" href="/assets/cv/Nagarjuna-Reddy-Kamireddy-CV-Global.pdf" download>Download Lead AI Architect CV (PDF)</a>
+          <a class="btn" href="/resume.html">Full Web Master CV</a>
+          <a class="btn" href="/case-studies.html">More Enterprise Case Studies</a>
+          <a class="btn" href="/articles.html">Technical Architecture Articles</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Nagarjuna Reddy Kamireddy</h3>
+          <p>Lead AI Architect · Open CA Distinguished Architect · ISB CDAIO · IEEE Senior Member · Available Immediately.<br>
+          ISO/IEC 42001 · IAPP AIGP · AWS SAP-C02 &amp; AIP-C01 · Anthropic CCAR-P · NVIDIA NCP-AAI &amp; NCP-GENL.</p>
+          <p style="margin-top: 0.6rem;">
+            <a href="mailto:writetonagarjuna@gmail.com">writetonagarjuna@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">linkedin.com/in/nagarjuna-kamireddy</a> ·
+            <a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">github.com/nagarjunak-pixel</a>
+          </p>
+        </div>
+        <div>
+          <h3>Portfolio</h3>
+          <ul class="footer-links">
+            <li><a href="/">Executive Overview</a></li>
+            <li><a href="/projects.html">17 Flagship Open-Source Systems</a></li>
+            <li><a href="/handbooks.html">15 Field Guides &amp; Monographs (PDF)</a></li>
+            <li><a href="/case-studies.html">Enterprise AI Case Studies</a></li>
+            <li><a href="/local-ai-tv-hyperlocal-media-architecture.html">Local AI TV Architecture</a></li>
+            <li><a href="/resume.html">Full Web Master CV</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Links</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub (@nagarjunak-pixel)</a></li>
+            <li><a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn (/in/nagarjuna-kamireddy)</a></li>
+            <li><a href="/github-projects-atlas.html">Repository Index</a></li>
+            <li><a href="/articles.html">Articles</a></li>
+            <li><a href="/feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nagarjuna Reddy Kamireddy (Nagarjuna Kamireddy · Nagarjuna K). Available Immediately.</span>
+        <span>Open-Source Systems &amp; Architecture Notes</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,18 +1,20 @@
 {
   "title": "Enterprise Agentic AI, Hybrid RAG, Clean-Core MCP & LLM Evaluation Reference Implementations",
   "upload_type": "software",
-  "publication_date": "2026-11-27",
+  "publication_date": "2026-12-10",
   "creators": [
     {
       "name": "Kamireddy, Nagarjuna Reddy"
     }
   ],
-  "description": "Open-source engineering reference implementations and technical field guides covering hybrid retrieval (Vecta), agent runtime policy and audit (AegisRuntime), multi-tenant LLM gateways (PrismGate), grammar-constrained decoding (Syntara), Clean-Core OData MCP servers, and statistical evaluation (Calibra).",
+  "description": "Open-source engineering reference implementations, production case studies (including Local AI TV 285-channel multi-agent hyperlocal media architecture at LocalAI Media Network Private Limited, 01/2026 – 11/2026, and enterprise AI systems at John Deere, 01/2023 – 01/2026), and technical field guides covering hybrid retrieval (Vecta), agent runtime policy and audit (AegisRuntime), multi-tenant LLM gateways (PrismGate), grammar-constrained decoding (Syntara), Clean-Core OData MCP servers, and statistical evaluation (Calibra).",
   "access_right": "open",
   "license": "Apache-2.0",
   "keywords": [
     "Agentic AI",
+    "LangGraph",
     "Hybrid RAG",
+    "Multilingual Generative AI",
     "Model Context Protocol",
     "SAP S/4HANA",
     "LLM Evaluation",

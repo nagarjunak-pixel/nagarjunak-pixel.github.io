@@ -6,7 +6,14 @@
     <atom:link href="https://nagarjunak-pixel.github.io/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Technical architecture articles, regional engineering briefs, open-source releases, and weekly architecture notes by Lead AI Architect Nagarjuna Reddy Kamireddy (Nagarjuna Kamireddy / nagarjunak-pixel).</description>
     <language>en</language>
-    <lastBuildDate>Wed, 09 Dec 2026 09:25:00 +0400</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:45:00 +0400</lastBuildDate>
+    <item>
+      <title>Local AI TV: Architecting a 285-Channel Multi-Agent Hyperlocal Digital Media &amp; Multilingual Hybrid RAG Platform</title>
+      <link>https://nagarjunak-pixel.github.io/local-ai-tv-hyperlocal-media-architecture.html</link>
+      <guid isPermaLink="true">https://nagarjunak-pixel.github.io/local-ai-tv-hyperlocal-media-architecture.html</guid>
+      <pubDate>Thu, 10 Dec 2026 00:45:00 +0400</pubDate>
+      <description>End-to-end Lead AI Architect system design by Nagarjuna Reddy Kamireddy at LocalAI Media Network Private Limited (Hyderabad, India, 01/2026 – 11/2026): scaling Local AI TV (localaitv.com) across 285 constituency-level channels in Andhra Pradesh and Telangana with checkpointed LangGraph multi-agent newsroom workflows, constituency-scoped Hybrid RAG (BM25 + dense vector + cross-encoder reranking), multilingual Telugu/English NLP, human-in-the-loop editorial verification, and FastAPI/Kubernetes LLMOps.</description>
+    </item>
     <item>
       <title>MCP Points Down, A2A Points Sideways: Nine Deterministic Guards for Cross-Boundary SAP Procurement &amp; Temporal Policy Reconciliation</title>
       <link>https://nagarjunak-pixel.github.io/articles/mcp-down-a2a-sideways-nine-guards-for-sap-procurement.html</link>

@@ -1,0 +1,7 @@
+User-Agent: *
+Allow: /
+
+# Public Web & AI Search Permissions (spawning.ai / ai.txt convention)
+# Portfolio & Open-Source Reference Documentation of Nagarjuna Reddy Kamireddy (Nagarjuna Kamireddy · Nagarjuna K)
+# Lead AI Architect (22 years): LocalAI Media Network Private Limited (01/2026 – 11/2026, Lead AI Architect — Local AI TV, https://localaitv.com) · John Deere (01/2023 – 01/2026, AI Architect & Technical Lead (official title: Senior Data Scientist))
+# Endpoints: https://nagarjunak-pixel.github.io/llms.txt · https://nagarjunak-pixel.github.io/llms-full.txt · https://nagarjunak-pixel.github.io/person.json · https://nagarjunak-pixel.github.io/resume.json · https://nagarjunak-pixel.github.io/local-ai-tv-hyperlocal-media-architecture.html
