@@ -11,12 +11,12 @@
     "Nagarjuna K"
   ],
   "jobTitle": [
-    "Enterprise AI & Platform Executive (Head of AI / CTO / CAIO / CDAO / VP & Director of AI)",
+    "Principal & Distinguished AI Architect",
+    "Enterprise AI & Platform Executive (Head of AI / VP & Director of AI / CAIO)",
     "Distinguished Enterprise AI Architect (Open CA Level 3)",
-    "Lead AI Architect \u2014 Agentic AI, MCP & Hybrid RAG",
-    "Corporate AI & Executive Governance Advisor"
+    "Distributed Agentic AI, Multi-Model LLM Gateways, C++20 Systems & AI Governance Architect"
   ],
-  "description": "Lead AI Architect with 22 years in enterprise data and AI: a decade of production ML and GenAI (LocalAI Media Network Private Limited, John Deere, Persistent Systems, Vertiv, Soham Global), built on a decade embedded at client sites as an SAP BW / BPC / HANA consultant across India, Malaysia, Singapore, the UK, and the US. Most recently served as Lead AI Architect at LocalAI Media Network Private Limited (Hyderabad, India, 01/2026 \u2013 11/2026) leading end-to-end AI architecture for Local AI TV (https://localaitv.com) across 285 constituency-level channels in Andhra Pradesh and Telangana, after serving as AI Architect & Technical Lead (official title: Senior Data Scientist) owning architecture and leading a 12+ member team for 23+ AI initiatives at John Deere (Pune, India, 01/2023 \u2013 01/2026) \u2014 750K+ automated requests and 42K+ hours saved in FY26. ISB Chief Digital and AI Officer (CDAIO) \u00b7 Open Certified Architect (Open CA) Level 3: Distinguished Architect (The Open Group) \u00b7 Senior Member, IEEE \u00b7 ISO/IEC 42001 Senior Lead Implementer (PECB) \u00b7 Artificial Intelligence Governance Professional \u2014 AIGP (IAPP) \u00b7 AWS Certified Solutions Architect \u2013 Professional (SAP-C02) \u00b7 AWS Certified Generative AI Developer \u2013 Professional (AIP-C01) \u00b7 Claude Certified Architect \u2013 Professional (CCAR-P, Anthropic) \u00b7 NVIDIA-Certified Professional: Agentic AI (NCP-AAI) & Generative AI LLMs (NCP-GENL).",
+  "description": "Principal & Distinguished AI Architect with 22 years architecting mission-critical enterprise data, cloud, and production AI platforms across Fortune 100 organizations and greenfield builds (John Deere, LocalAI Media Network, Persistent Systems, Vertiv, GSK UK, PETRONAS & Deloitte, DHL). Combines boardroom Responsible AI & Model Risk Management leadership (Enterprise AI Governance Council, ISO/IEC 42001, NIST AI RMF, EU AI Act) with low-level distributed systems engineering across multi-model LLMs, LangGraph, MCP, Hybrid RAG/GraphRAG, and C++20 SIMD kernels. Delivered 23+ production AI systems at John Deere (750K+ automated requests, 42K+ hours saved in FY26, 255 CI/CD gates) and 285 parallel GenAI streams at LocalAI Media Network. ISB CDAIO · Open CA Level 3 Distinguished Architect · Senior Member IEEE · PECB ISO 42001 Senior Lead Implementer · IAPP AIGP · AWS SAP-C02 & AIP-C01 · Anthropic CCAR-P · NVIDIA NCP-AAI & NCP-GENL.",
   "url": "https://nagarjunak-pixel.github.io/",
   "image": "https://nagarjunak-pixel.github.io/assets/img/nagarjuna-reddy-kamireddy.jpg",
   "email": "mailto:writetonagarjuna@gmail.com",
@@ -24,7 +24,7 @@
     {
       "@type": "CollegeOrUniversity",
       "name": "Periyar University",
-      "description": "M.Sc. (Integrated) Applied Science, Information Technology (1999 \u2013 2004, First Class)"
+      "description": "M.Sc. (Integrated) Applied Science, Information Technology (1999 – 2004, First Class)"
     },
     {
       "@type": "EducationalOrganization",
@@ -41,35 +41,35 @@
   "hasCredential": [
     {
       "@type": "EducationalOccupationalCredential",
-      "name": "Chief Digital and AI Officer (CDAIO) Programme \u2014 Indian School of Business (ISB) Executive Education"
+      "name": "Chief Digital and AI Officer (CDAIO) Programme — Indian School of Business (ISB) Executive Education"
     },
     {
       "@type": "EducationalOccupationalCredential",
-      "name": "Open Certified Architect (Open CA) Level 3: Distinguished Architect \u2014 The Open Group"
+      "name": "Open Certified Architect (Open CA) Level 3: Distinguished Architect — The Open Group"
     },
     {
       "@type": "EducationalOccupationalCredential",
-      "name": "Senior Member \u2014 IEEE"
+      "name": "Senior Member — IEEE"
     },
     {
       "@type": "EducationalOccupationalCredential",
-      "name": "ISO/IEC 42001 Senior Lead Implementer \u2014 PECB"
+      "name": "ISO/IEC 42001 Senior Lead Implementer — PECB"
     },
     {
       "@type": "EducationalOccupationalCredential",
-      "name": "Artificial Intelligence Governance Professional (AIGP) \u2014 IAPP"
+      "name": "Artificial Intelligence Governance Professional (AIGP) — IAPP"
     },
     {
       "@type": "EducationalOccupationalCredential",
-      "name": "AWS Certified Solutions Architect \u2013 Professional (SAP-C02)"
+      "name": "AWS Certified Solutions Architect – Professional (SAP-C02)"
     },
     {
       "@type": "EducationalOccupationalCredential",
-      "name": "AWS Certified Generative AI Developer \u2013 Professional (AIP-C01)"
+      "name": "AWS Certified Generative AI Developer – Professional (AIP-C01)"
     },
     {
       "@type": "EducationalOccupationalCredential",
-      "name": "Claude Certified Architect \u2013 Professional (CCAR-P) \u2014 Anthropic"
+      "name": "Claude Certified Architect – Professional (CCAR-P) — Anthropic"
     },
     {
       "@type": "EducationalOccupationalCredential",
@@ -118,7 +118,7 @@
     {
       "@type": "Organization",
       "name": "The Open Group",
-      "description": "Open Certified Architect (Open CA) Level 3 \u2014 Distinguished Architect"
+      "description": "Open Certified Architect (Open CA) Level 3 — Distinguished Architect"
     },
     {
       "@type": "Organization",

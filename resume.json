@@ -2,11 +2,11 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Nagarjuna Reddy Kamireddy",
-    "label": "Lead AI Architect | AI Solutions Architect | GenAI Lead \u2014 Agentic AI & RAG | Corporate AI Trainer",
+    "label": "Principal & Distinguished AI Architect | Distributed Agentic Platforms, LLM Systems & AI Governance",
     "image": "https://nagarjunak-pixel.github.io/assets/img/nagarjuna-reddy-kamireddy.jpg",
     "email": "writetonagarjuna@gmail.com",
     "url": "https://nagarjunak-pixel.github.io/",
-    "summary": "Lead AI Architect with 22 years in enterprise data and AI: a decade of production ML and GenAI (LocalAI Media Network Private Limited, John Deere, Persistent Systems, Vertiv, Soham Global), built on a decade embedded at client sites as an SAP BW / BPC / HANA consultant across India, Malaysia, Singapore, the UK, and the US. Most recently led end-to-end AI architecture for Local AI TV (https://localaitv.com) across 285 constituency-level channels in Andhra Pradesh and Telangana at LocalAI Media Network Private Limited (01/2026 \u2013 11/2026), after serving as AI Architect & Technical Lead (official title: Senior Data Scientist) owning architecture and leading a 12+ member team for 23+ AI initiatives at John Deere (01/2023 \u2013 01/2026) \u2014 750K+ automated requests and 42K+ hours saved in FY26. ISB Chief Digital and AI Officer (CDAIO) \u00b7 Open Certified Architect (Open CA) Level 3: Distinguished Architect (The Open Group) \u00b7 Senior Member, IEEE \u00b7 ISO/IEC 42001 Senior Lead Implementer (PECB) \u00b7 Artificial Intelligence Governance Professional \u2014 AIGP (IAPP) \u00b7 AWS Certified Solutions Architect \u2013 Professional (SAP-C02) \u00b7 AWS Certified Generative AI Developer \u2013 Professional (AIP-C01) \u00b7 Claude Certified Architect \u2013 Professional (CCAR-P, Anthropic) \u00b7 NVIDIA-Certified Professional: Agentic AI (NCP-AAI) & Generative AI LLMs (NCP-GENL).",
+    "summary": "Principal & Distinguished AI Architect with 22 years architecting mission-critical enterprise data, cloud, and production AI platforms across Fortune 100 organizations and greenfield builds (John Deere, LocalAI Media Network, Persistent Systems, Vertiv, GSK UK, PETRONAS & Deloitte, DHL). Combines boardroom Responsible AI & Model Risk Management leadership (Enterprise AI Governance Council, ISO/IEC 42001, NIST AI RMF, EU AI Act) with low-level distributed systems engineering across multi-model LLMs, LangGraph, MCP, Hybrid RAG/GraphRAG, and C++20 SIMD kernels. Delivered 23+ production AI systems at John Deere (750K+ automated requests, 42K+ hours saved in FY26, 255 CI/CD gates) and 285 parallel GenAI streams at LocalAI Media Network. ISB CDAIO · Open CA Level 3 Distinguished Architect · Senior Member IEEE · PECB ISO 42001 Senior Lead Implementer · IAPP AIGP · AWS SAP-C02 & AIP-C01 · Anthropic CCAR-P · NVIDIA NCP-AAI & NCP-GENL.",
     "profiles": [
       {
         "network": "LinkedIn",
@@ -33,7 +33,7 @@
       "url": "https://localaitv.com",
       "startDate": "2026-01",
       "endDate": "2026-11",
-      "summary": "Local AI TV \u2013 AI-Powered Hyperlocal Digital Media Platform (localaitv.com) \u2014 Generative AI, Agentic AI, Digital Media & Broadcasting across 285 constituency-level channels in Andhra Pradesh and Telangana.",
+      "summary": "Local AI TV – AI-Powered Hyperlocal Digital Media Platform (localaitv.com) — Generative AI, Agentic AI, Digital Media & Broadcasting across 285 constituency-level channels in Andhra Pradesh and Telangana.",
       "highlights": [
         "Led end-to-end AI technical strategy and solution design for the Local AI TV hyperlocal digital media platform across 285 constituency-level channels.",
         "Architected multi-agent workflows (LangGraph, LangChain) for automated news discovery, content generation, verification, and publishing.",
@@ -60,7 +60,7 @@
     },
     {
       "name": "Persistent Systems",
-      "position": "Engineering Lead \u2014 Machine Learning",
+      "position": "Engineering Lead — Machine Learning",
       "location": "Pune, India",
       "startDate": "2021-01",
       "endDate": "2023-01",
@@ -76,7 +76,7 @@
     },
     {
       "name": "Soham Global",
-      "position": "Software Engineer \u2014 Machine Learning",
+      "position": "Software Engineer — Machine Learning",
       "location": "India",
       "startDate": "2016-03",
       "endDate": "2020-02",
@@ -88,49 +88,49 @@
       "location": "United Kingdom, Malaysia, Singapore, United States, India",
       "startDate": "2004-06",
       "endDate": "2016-02",
-      "summary": "In-database HANA PAL/APL/R ML at GSK Brentford UK (2014\u20132016); cut PETRONAS/Deloitte data load from 48 hours to 12 minutes (2011\u20132012); global BPC/BW consulting at DHL, Symantec, Lenovo & High Industries."
+      "summary": "In-database HANA PAL/APL/R ML at GSK Brentford UK (2014–2016); cut PETRONAS/Deloitte data load from 48 hours to 12 minutes (2011–2012); global BPC/BW consulting at DHL, Symantec, Lenovo & High Industries."
     }
   ],
   "education": [
     {
       "institution": "Periyar University",
       "area": "Applied Science, Information Technology",
-      "studyType": "M.Sc. (Integrated) \u2014 First Class",
+      "studyType": "M.Sc. (Integrated) — First Class",
       "startDate": "1999",
       "endDate": "2004"
     }
   ],
   "certificates": [
     {
-      "name": "Chief Digital and AI Officer (CDAIO) Programme \u2014 Indian School of Business (ISB) Executive Education",
+      "name": "Chief Digital and AI Officer (CDAIO) Programme — Indian School of Business (ISB) Executive Education",
       "issuer": "Indian School of Business (ISB) Executive Education"
     },
     {
-      "name": "Open Certified Architect (Open CA) Level 3: Distinguished Architect \u2014 The Open Group",
+      "name": "Open Certified Architect (Open CA) Level 3: Distinguished Architect — The Open Group",
       "issuer": "The Open Group"
     },
     {
-      "name": "Senior Member \u2014 IEEE",
+      "name": "Senior Member — IEEE",
       "issuer": "IEEE"
     },
     {
-      "name": "ISO/IEC 42001 Senior Lead Implementer \u2014 PECB",
+      "name": "ISO/IEC 42001 Senior Lead Implementer — PECB",
       "issuer": "PECB"
     },
     {
-      "name": "Artificial Intelligence Governance Professional (AIGP) \u2014 IAPP",
+      "name": "Artificial Intelligence Governance Professional (AIGP) — IAPP",
       "issuer": "IAPP"
     },
     {
-      "name": "AWS Certified Solutions Architect \u2013 Professional (SAP-C02)",
+      "name": "AWS Certified Solutions Architect – Professional (SAP-C02)",
       "issuer": "Official Certification"
     },
     {
-      "name": "AWS Certified Generative AI Developer \u2013 Professional (AIP-C01)",
+      "name": "AWS Certified Generative AI Developer – Professional (AIP-C01)",
       "issuer": "Official Certification"
     },
     {
-      "name": "Claude Certified Architect \u2013 Professional (CCAR-P) \u2014 Anthropic",
+      "name": "Claude Certified Architect – Professional (CCAR-P) — Anthropic",
       "issuer": "Anthropic"
     },
     {
@@ -164,7 +164,7 @@
     {
       "name": "CompanyOS",
       "url": "https://github.com/nagarjunak-pixel/company-os",
-      "description": "7 executive AI agents plan, assign and track a company's work from one config file \u2014 Kanban, live logs, KPI engine (Python)."
+      "description": "7 executive AI agents plan, assign and track a company's work from one config file — Kanban, live logs, KPI engine (Python)."
     },
     {
       "name": "Adaptive AI Tutor",
@@ -184,22 +184,22 @@
     {
       "name": "AegisRuntime",
       "url": "https://github.com/nagarjunak-pixel/aegis-runtime",
-      "description": "Policy and audit layer for AI-agent tool calls \u2014 deny-by-default policy language, saga rollback and a signed, tamper-evident audit log."
+      "description": "Policy and audit layer for AI-agent tool calls — deny-by-default policy language, saga rollback and a signed, tamper-evident audit log."
     },
     {
       "name": "PrismGate",
       "url": "https://github.com/nagarjunak-pixel/prism-gate",
-      "description": "OpenAI-compatible LLM gateway \u2014 adaptive concurrency, per-tenant rate limits, cost-aware model cascade and drift detection (FastAPI)."
+      "description": "OpenAI-compatible LLM gateway — adaptive concurrency, per-tenant rate limits, cost-aware model cascade and drift detection (FastAPI)."
     },
     {
       "name": "Vecta",
       "url": "https://github.com/nagarjunak-pixel/vecta",
-      "description": "From-scratch vector search engine \u2014 HNSW, IVF-PQ and hybrid BM25 + dense retrieval with C++20 kernels; 0.999 recall@10 (Python)."
+      "description": "From-scratch vector search engine — HNSW, IVF-PQ and hybrid BM25 + dense retrieval with C++20 kernels; 0.999 recall@10 (Python)."
     },
     {
       "name": "Syntara",
       "url": "https://github.com/nagarjunak-pixel/syntara",
-      "description": "Grammar-constrained decoding \u2014 compiles JSON Schema / regex into token masks so LLM output is valid by construction (20/20 schema-valid)."
+      "description": "Grammar-constrained decoding — compiles JSON Schema / regex into token masks so LLM output is valid by construction (20/20 schema-valid)."
     },
     {
       "name": "Enterprise Help-Desk RAG & Guardrails System",

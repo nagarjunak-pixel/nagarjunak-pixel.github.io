@@ -2,17 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nagarjunak-pixel.github.io/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/local-ai-tv-hyperlocal-media-architecture.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/resume.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
@@ -26,34 +26,34 @@
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/handbooks.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/case-studies.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/articles.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/training.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/roles.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/ai-architect-faq.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/linkedin-profile.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
@@ -66,32 +66,32 @@
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/llms.txt</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/.well-known/llms.txt</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/llms-full.txt</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/person.json</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/resume.json</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/CITATION.cff</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
@@ -184,7 +184,7 @@
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/codemeta.json</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
@@ -221,74 +221,74 @@
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/articles/ternary-local-agents-zero-retention-routing-and-portable-connectors.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/articles/constrained-semantic-id-beam-search-and-clarifying-rag-guardrails.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/field-guides/FG15_Sovereign_Ternary_Agents_Zero_Retention_Routing_Portable_MCP_Nagarjuna_Kamireddy.pdf</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/field-guides/FG16_Constrained_Semantic_ID_Recommendation_Clarifying_RAG_Guardrails_Nagarjuna_Kamireddy.pdf</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/articles/policy-constrained-causal-repair-and-bank-llm-mrm.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/articles/handoff-constraint-envelopes-and-instruction-clash-detection.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/field-guides/FG17_Bank_LLM_MRM_Causal_Timeout_Repair_Head_of_AI_Governance_Nagarjuna_Kamireddy.pdf</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/field-guides/FG18_CDAO_SAP_Clean_Core_Data_Plane_vs_MCP_Action_Plane_Nagarjuna_Kamireddy.pdf</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/articles/ai-unit-economics-and-regulating-speculation-externalities.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/articles/information-partitioned-financial-judges-and-multi-surface-security.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/field-guides/FG19_CTO_AI_Unit_Economics_30_60_90_Platform_FinOps_Playbook_Nagarjuna_Kamireddy.pdf</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/field-guides/FG20_Bank_MRM_Financial_Calculation_Judges_9_Surface_Security_Nagarjuna_Kamireddy.pdf</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/articles/external-drift-scoring-and-frontier-escalation.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/articles/signals-over-verdicts-and-three-lane-merge-governance.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/articles/shadow-mode-invariant-promotion-and-multi-repo-clustering.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/articles/legal-grid-guardrail-gaps-and-server-side-erp-scope-isolation.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/articles/mcp-down-a2a-sideways-nine-guards-for-sap-procurement.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/articles/stopping-transitive-mcp-overreach-and-dp-bits-planner-isolation.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>
