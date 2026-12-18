@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deterministic Small-to-Frontier Model Handoff, Anti-Oscillation Cooldowns &amp; Accuracy-Gated Parallel Agent Fan-Out | Nagarjuna Kamireddy</title>
+  <meta name="description" content="Replacing prompt-level model guesswork with deterministic small-to-frontier agent handoff switching, anti-oscillation cooldown windows, hard workflow USD caps, and accuracy-gated K-worker parallel fan-out economics in PrismGate v1.5.0.">
+  <link rel="canonical" href="https://nagarjunak-pixel.github.io/articles/model-handoff-switch-routing-and-parallel-fanout-finops.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Deterministic Small-to-Frontier Model Handoff, Anti-Oscillation Cooldowns & Accuracy-Gated Parallel Agent Fan-Out",
+  "description": "Replacing prompt-level model guesswork with deterministic small-to-frontier agent handoff switching, anti-oscillation cooldown windows, hard workflow USD caps, and accuracy-gated K-worker parallel fan-out economics in PrismGate v1.5.0.",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "mainEntityOfPage": "https://nagarjunak-pixel.github.io/articles/model-handoff-switch-routing-and-parallel-fanout-finops.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy",
+    "url": "https://nagarjunak-pixel.github.io/"
+  },
+  "keywords": [
+    "Model Handoff Routing",
+    "LLM FinOps",
+    "Parallel Agent Fan-Out",
+    "Anti-Oscillation Cooldown",
+    "Harness Engineering",
+    "PrismGate"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Nagarjuna Reddy Kamireddy</span>
+        <span class="brand-sub">Principal &amp; Distinguished AI Architect · Agentic AI, RAG &amp; SAP</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <ul id="primary-nav" class="nav-links">
+        <li><a href="/">Overview</a></li>
+        <li><a href="/projects.html">Projects</a></li>
+        <li><a href="/handbooks.html">Field Guides</a></li>
+        <li><a href="/case-studies.html">Case Studies</a></li>
+        <li><a href="/articles.html">Articles</a></li>
+        <li><a href="/resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="section">
+      <div class="container" style="max-width: 820px;">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/articles.html">Articles</a></div>
+        <h1 style="font-size:clamp(1.75rem, 3.2vw, 2.35rem); line-height:1.2; margin:0.4rem 0 0.75rem;">Deterministic Small-to-Frontier Model Handoff, Anti-Oscillation Cooldowns &amp; Accuracy-Gated Parallel Agent Fan-Out</h1>
+        <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1.6rem;">Published 2026-12-19 · Nagarjuna Kamireddy</p>
+        <p style="color:var(--text-muted);">Inference now dominates enterprise AI GPU and API budgets, and two failure modes quietly erode multi-step agent margins in production: uncontrolled small-to-frontier model thrashing inside long loops, and benchmark-blind routing that pushes every workload onto cheap parallel sub-agents even in domains where small-model accuracy collapses.</p>
+        <ul style="color:var(--text-muted);">
+          <li><strong>Explicit Control-Plane Model Handoff:</strong> Recent agent routing advances (including dedicated decision models for model handoff, frontier-switching gates, and harness engineering as a capacity substitute for small models on commodity hardware, <code>arXiv:2612.27703</code>) show that escalation belongs in a deterministic gateway layer rather than ad-hoc prompt instructions.</li>
+          <li><strong>Coordinated Small-Agent Fan-Out vs Domain Accuracy Floors:</strong> Parallel low-effort small agents can outperform a single max-reasoning frontier call on latency and Cost Per Million Tokens (CPM), yet leaderboard wins in web or legal research do not transfer automatically to strict financial reasoning or schema-heavy ERP mutations.</li>
+        </ul>
+
+        <h2>1. Hard vs Soft Escalation Triggers &amp; Anti-Oscillation Cooldowns (<code>prism-gate v1.5.0</code>)</h2>
+        <p style="color:var(--text-muted);"><a href="https://github.com/nagarjunak-pixel/prism-gate/releases/tag/v1.5.0"><code>prism-gate v1.5.0</code></a> (<code>src/prism_gate/routing/handoff_switch_router.py</code>, <code>POST /api/v1/routing/handoff-switch</code>) introduces <code>ModelHandoffSwitchRouter</code>. Every agent turn submits observable runtime signals (<code>AgentTurnSignals</code>: small-model confidence, tool error count, schema validation status, consecutive retries, domain risk tier, turns since last handoff, and cumulative workflow spend) to produce a typed <code>HandoffSwitchDecision</code>:</p>
+        <ul style="color:var(--text-muted);">
+          <li><strong>Hard triggers bypass cooldown:</strong> <code>SCHEMA_VALIDATION_FAILURE</code> and <code>TOOL_ERROR_CASCADE</code> (repeated tool errors or consecutive retries) escalate immediately when budget permits.</li>
+          <li><strong>Soft triggers obey anti-oscillation cooldowns:</strong> <code>HIGH_RISK_LOW_CONFIDENCE</code> (using a stricter <code>0.88</code> floor for high-risk domains) and <code>LOW_CONFIDENCE_HANDOFF</code> (<code>0.72</code> default floor) defer back to <code>small_local</code> with <code>COOLDOWN_DEFERRED_TO_SMALL</code> whenever <code>turns_since_last_handoff &lt; anti_oscillation_cooldown_turns</code>, stopping step-by-step tier thrashing.</li>
+          <li><strong>Hard workflow USD ceiling:</strong> Before authorizing frontier spend, the router checks <code>workflow_spend_so_far_usd + frontier_cost &gt; workflow_budget_cap_usd</code> and cleanly returns <code>budget_clamped_small</code> (<code>escalation_allowed=False</code>) so runaway loops cannot breach tenant FinOps caps.</li>
+        </ul>
+
+        <h2>2. Accuracy-Gated K-Worker Parallel Fan-Out vs Single Frontier</h2>
+        <p style="color:var(--text-muted);"><code>compare_fanout_vs_frontier()</code> evaluates <code>K</code> parallel small-tier workers plus synthesis overhead against one high-effort frontier call across total token spend, wall-clock latency speedup, and an explicit <code>min_domain_accuracy_floor</code>. Parallel fan-out (<code>parallel_small_fanout</code>) is recommended only when <code>expected_parallel_pass_rate &gt;= min_domain_accuracy_floor</code> and cost or latency improves; otherwise the gateway deterministically pins <code>single_frontier</code> to protect accuracy on high-precision workloads.</p>
+
+        <h2>3. Verification Proof</h2>
+        <p style="color:var(--text-muted);"><code>prism-gate v1.5.0</code> ships with <strong>50 passing tests</strong> (<code>98.07%</code> total repository coverage, <strong>100% statement and branch coverage</strong> across <code>handoff_switch_router.py</code>), zero strict <code>mypy</code> issues across 25 source files, and zero <code>ruff</code> lint or formatting violations. Inspect the full release at <a href="https://github.com/nagarjunak-pixel/prism-gate/releases/tag/v1.5.0">github.com/nagarjunak-pixel/prism-gate/releases/tag/v1.5.0</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Nagarjuna Reddy Kamireddy</h3>
+          <p>Principal &amp; Distinguished AI Architect · Open CA Distinguished Architect · ISB CDAIO · IEEE Senior Member.<br>
+          ISO/IEC 42001 · IAPP AIGP · AWS SAP-C02 &amp; AIP-C01 · Anthropic CCAR-P · NVIDIA NCP-AAI &amp; NCP-GENL.</p>
+          <p style="margin-top: 0.6rem;">
+            <a href="mailto:writetonagarjuna@gmail.com">writetonagarjuna@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn</a> ·
+            <a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub</a>
+          </p>
+        </div>
+        <div>
+          <h3>Work &amp; Writing</h3>
+          <ul class="footer-links">
+            <li><a href="/">Overview</a></li>
+            <li><a href="/projects.html">Open-Source Projects</a></li>
+            <li><a href="/handbooks.html">Field Guides (PDF)</a></li>
+            <li><a href="/case-studies.html">Case Studies</a></li>
+            <li><a href="/training.html">Workshops</a></li>
+            <li><a href="/resume.html">Resume</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Links</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/nagarjunak-pixel" target="_blank" rel="noopener">GitHub (@nagarjunak-pixel)</a></li>
+            <li><a href="https://www.linkedin.com/in/nagarjuna-kamireddy" target="_blank" rel="noopener">LinkedIn (/in/nagarjuna-kamireddy)</a></li>
+            <li><a href="/github-projects-atlas.html">Repository Index</a></li>
+            <li><a href="/articles.html">Articles</a></li>
+            <li><a href="/feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nagarjuna Reddy Kamireddy</span>
+        <span>Open-Source Systems &amp; Architecture Notes</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

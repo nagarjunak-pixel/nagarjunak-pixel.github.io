@@ -6,13 +6,13 @@
     <atom:link href="https://nagarjunak-pixel.github.io/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Technical architecture articles, regional engineering briefs, open-source releases, and weekly architecture notes by Principal &amp; Distinguished AI Architect Nagarjuna Reddy Kamireddy (Nagarjuna Kamireddy / nagarjunak-pixel).</description>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 20:30:00 +0400</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 02:32:00 +0400</lastBuildDate>
     <item>
-      <title>PrismGate v1.5.0: Deterministic Small-to-Frontier Agent Model-Handoff Switch Router &amp; Parallel Fan-Out FinOps Controller</title>
-      <link>https://github.com/nagarjunak-pixel/prism-gate/releases/tag/v1.5.0</link>
-      <guid isPermaLink="true">https://github.com/nagarjunak-pixel/prism-gate/releases/tag/v1.5.0</guid>
-      <pubDate>Fri, 18 Dec 2026 14:35:00 +0400</pubDate>
-      <description>Open-source release PrismGate v1.5.0 introducing ModelHandoffSwitchRouter (POST /api/v1/routing/handoff-switch): risk-tiered confidence floors, hard schema and tool-error escalation triggers, anti-oscillation cooldown windows, hard workflow USD FinOps budget caps, and accuracy-gated K-worker parallel fan-out vs single-frontier topology comparisons (50/50 tests passing, 98.07% total coverage, 100% branch coverage on the new router).</description>
+      <title>Deterministic Small-to-Frontier Model Handoff, Anti-Oscillation Cooldowns &amp; Accuracy-Gated Parallel Agent Fan-Out (PrismGate v1.5.0)</title>
+      <link>https://nagarjunak-pixel.github.io/articles/model-handoff-switch-routing-and-parallel-fanout-finops.html</link>
+      <guid isPermaLink="true">https://nagarjunak-pixel.github.io/articles/model-handoff-switch-routing-and-parallel-fanout-finops.html</guid>
+      <pubDate>Sat, 19 Dec 2026 02:32:00 +0400</pubDate>
+      <description>Technical architecture note and open-source release PrismGate v1.5.0 introducing ModelHandoffSwitchRouter (POST /api/v1/routing/handoff-switch): risk-tiered confidence floors, hard schema and tool-error escalation triggers, anti-oscillation cooldown windows, hard workflow USD FinOps budget caps, and accuracy-gated K-worker parallel fan-out vs single-frontier topology comparisons (50/50 tests passing, 98.07% total coverage, 100% branch coverage on the new router).</description>
     </item>
     <item>
       <title>Local AI TV: Architecting a 285-Channel Multi-Agent Hyperlocal Digital Media &amp; Multilingual Hybrid RAG Platform</title>
