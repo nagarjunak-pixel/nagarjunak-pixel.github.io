@@ -43,6 +43,7 @@
 - [Case Studies](https://nagarjunak-pixel.github.io/case-studies.html)
 - [Field Guides & Handbooks](https://nagarjunak-pixel.github.io/handbooks.html)
 - [Technical Articles](https://nagarjunak-pixel.github.io/articles.html)
+- [Preventing Self-Induced Compaction Livelock & Cutting Agent Token Burn with Contextual Code Graphs](https://nagarjunak-pixel.github.io/articles/preventing-compaction-livelock-and-graph-backed-agent-context.html)
 - [Deterministic Small-to-Frontier Model Handoff, Anti-Oscillation Cooldowns & Accuracy-Gated Parallel Agent Fan-Out](https://nagarjunak-pixel.github.io/articles/model-handoff-switch-routing-and-parallel-fanout-finops.html)
 - [MCP Points Down, A2A Points Sideways: Nine Deterministic Guards for Cross-Boundary SAP Procurement & Temporal Policy Reconciliation](https://nagarjunak-pixel.github.io/articles/mcp-down-a2a-sideways-nine-guards-for-sap-procurement.html)
 - [Stopping Transitive MCP Over-Reach and Bounding Planner Prompt Injection with DP-Bits](https://nagarjunak-pixel.github.io/articles/stopping-transitive-mcp-overreach-and-dp-bits-planner-isolation.html)
