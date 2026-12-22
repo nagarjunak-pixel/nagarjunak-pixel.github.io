@@ -6,7 +6,14 @@
     <atom:link href="https://nagarjunak-pixel.github.io/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Technical architecture articles, regional engineering briefs, open-source releases, and weekly architecture notes by Principal &amp; Distinguished AI Architect Nagarjuna Reddy Kamireddy (Nagarjuna Kamireddy / nagarjunak-pixel).</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 02:32:00 +0400</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 08:40:00 +0400</lastBuildDate>
+    <item>
+      <title>Stopping Compaction Livelock, Multi-Agent Swarm Drift &amp; Memory Poisoning in Production</title>
+      <link>https://nagarjunak-pixel.github.io/articles/compaction-livelock-swarm-drift-and-evidence-gated-memory.html</link>
+      <guid isPermaLink="true">https://nagarjunak-pixel.github.io/articles/compaction-livelock-swarm-drift-and-evidence-gated-memory.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:40:00 +0400</pubDate>
+      <description>How AegisRuntime v1.6.0 solves three production multi-agent failure modes: task-scoped pinned working sets for compaction livelock (arXiv:2612.29384), shared-board drift budgets, and cryptographic evidence-gated memory promotion (arXiv:2612.27408).</description>
+    </item>
     <item>
       <title>Testing vs. Proving AI Code, Native Recursive Language Models &amp; Vendor-Agnostic Multi-Model Control Planes</title>
       <link>https://nagarjunak-pixel.github.io/articles/testing-vs-proving-ai-code-recursive-models-and-vendor-agnostic-gateways.html</link>

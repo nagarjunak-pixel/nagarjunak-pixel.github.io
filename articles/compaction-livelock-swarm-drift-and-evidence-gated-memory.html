@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stopping Compaction Livelock, Multi-Agent Swarm Drift &amp; Memory Poisoning in Production | Nagarjuna Kamireddy</title>
+  <meta name="description" content="How AegisRuntime v1.6.0 solves three production multi-agent failure modes: task-scoped pinned working sets for compaction livelock (arXiv:2612.29384), shared-board drift budgets, and cryptographic evidence-gated memory promotion (arXiv:2612.27408).">
+  <link rel="canonical" href="https://nagarjunak-pixel.github.io/articles/compaction-livelock-swarm-drift-and-evidence-gated-memory.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Stopping Compaction Livelock, Multi-Agent Swarm Drift & Memory Poisoning in Production",
+  "description": "How AegisRuntime v1.6.0 solves three production multi-agent failure modes: task-scoped pinned working sets for compaction livelock (arXiv:2612.29384), shared-board drift budgets, and cryptographic evidence-gated memory promotion (arXiv:2612.27408).",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "mainEntityOfPage": "https://nagarjunak-pixel.github.io/articles/compaction-livelock-swarm-drift-and-evidence-gated-memory.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy",
+    "url": "https://nagarjunak-pixel.github.io/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy"
+  },
+  "keywords": [
+    "Compaction Livelock",
+    "Multi-Agent Swarm Governance",
+    "Evidence-Gated Memory",
+    "AegisRuntime v1.6.0",
+    "Enterprise Agentic AI",
+    "arXiv:2612.29384",
+    "arXiv:2612.27408"
+  ]
+}
+</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">Nagarjuna Kamireddy</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#about">About</a>
+        <a href="/case-studies.html">Case Studies</a>
+        <a href="/projects.html">Open Source</a>
+        <a href="/articles.html" aria-current="page">Articles</a>
+        <a href="/roles.html">Roles</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-shell">
+    <p class="eyebrow">Release Engineering Note &middot; 22 December 2026 &middot; AegisRuntime v1.6.0</p>
+    <h1>Stopping Compaction Livelock, Multi-Agent Swarm Drift &amp; Memory Poisoning in Production</h1>
+    <p class="lead">Recent multi-agent failure reports and December 2026 systems research point to the same architectural truth: autonomous agents rarely fail because the underlying language model is too weak. They fail because the runtime lacks deterministic boundaries around context compaction, shared message boards, and persistent memory writes. Today we shipped <a href="https://github.com/nagarjunak-pixel/aegis-runtime/releases/tag/v1.6.0" target="_blank" rel="noopener">AegisRuntime v1.6.0</a> to close all three gaps in code.</p>
+
+    <section>
+      <h2>1. Context Compaction Livelock: Pinning Invariants and Breaking Evict-Reacquire Loops</h2>
+      <p>Long-horizon enterprise agents rely on automated context compaction to keep prompts inside window and latency budgets. Without working-set protection, compactors routinely evict core contract specifications or schema files that the planner immediately re-reads on the next step, creating an expensive <code>EVICT &rarr; REACQUIRE &rarr; COMPACT</code> livelock that burns tokens while making zero forward progress (<code>arXiv:2612.29384</code>).</p>
+      <p>In <code>aegis-runtime v1.6.0</code>, <code>CompactionLivelockGuard</code> introduces two deterministic mechanisms:</p>
+      <ul>
+        <li><strong>Bounded Task-Scoped Pinning (<code>pin_artifact</code>):</strong> High-value contracts and specifications can be pinned inside a strict <code>max_pinned_tokens</code> budget so compaction sweeps cannot evict them until the subtask completes.</li>
+        <li><strong>Evict-Reacquire Cycle Detection:</strong> Every unpinned artifact evicted during a compaction epoch and re-read by the planner increments a cycle counter. The first cycle triggers <code>PIN_RECOMMENDED</code>; reaching <code>max_reacquire_cycles</code> halts the loop deterministically with <code>LIVELOCK_HALTED</code>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Multi-Agent Shared-Board Drift Budgets</h2>
+      <p>When dozens of autonomous workers communicate on a shared message board across long execution or wait intervals, unconstrained chatter amplifies goal drift. Agents gradually shift compute toward off-mandate tangents and self-reinforcing peer messages while appearing busy in telemetry dashboards.</p>
+      <p><code>CompactionLivelockGuard.record_board_turn</code> wraps shared swarm channels in two cheap, zero-LLM circuit breakers: a hard <code>max_board_messages</code> ceiling per task and a consecutive <code>max_off_topic_streak</code> breaker measured deterministically against the original mandate anchor tokens. Both trip fail-closed before runaway token spend or out-of-scope actions occur.</p>
+    </section>
+
+    <section>
+      <h2>3. Cryptographic Evidence-Gated Memory Promotion</h2>
+      <p>Persistent memory transforms a one-turn error into permanent operational drift if raw model speculation or unverified swarm chat can write directly into shared state (<code>arXiv:2612.27408</code>). <code>EvidenceMemoryGate</code> enforces tiered provenance before any claim is promoted:</p>
+      <ul>
+        <li><strong>Trusted Provenance Allowlist:</strong> Only <code>TOOL_OUTPUT</code>, <code>VERIFIED_TEST</code>, <code>SEALED_USER</code>, and <code>EXTERNAL_DOC</code> references count toward corroboration; <code>MODEL_SPECULATION</code> and <code>UNVERIFIED_SWARM_CHAT</code> are unconditionally rejected.</li>
+        <li><strong>Scope-Tiered Corroboration &amp; Anti-Tamper Digests:</strong> <code>EPISODIC_LOCAL</code> requires at least one verified artifact SHA-256; <code>SHARED_SWARM</code> requires two distinct artifacts; <code>POLICY_MEMORY</code> requires two artifacts strictly from <code>SEALED_USER</code> or <code>VERIFIED_TEST</code> sources. Circular self-citations and digest mismatches fail closed.</li>
+        <li><strong>Deterministic Promotion Receipts:</strong> Approved memory writes receive a canonical 64-character SHA-256 receipt tied to the actor, scope, claim text, and sorted evidence digests.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Verification &amp; Control-Plane API</h2>
+      <p>All three controls are exposed via the new FastAPI endpoint <code>POST /api/v1/guard/swarm-livelock-memory</code> and verified across 114 passing unit, integration, and Hypothesis property-based tests with <code>ruff</code> and strict <code>mypy</code> passing cleanly across all 42 source files.</p>
+      <p>Explore the full implementation and tests in the <a href="https://github.com/nagarjunak-pixel/aegis-runtime/releases/tag/v1.6.0" target="_blank" rel="noopener">AegisRuntime v1.6.0 release on GitHub</a>, or browse all reference architectures in the <a href="/projects.html">Open-Source Systems Catalog</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Nagarjuna Reddy Kamireddy &middot; Lead AI Architect &amp; Enterprise Systems Engineer &middot; <a href="/llms.txt">llms.txt</a> &middot; <a href="/feed.xml">RSS</a></p>
+    </div>
+  </footer>
+</body>
+</html>
