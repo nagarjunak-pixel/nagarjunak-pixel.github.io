@@ -33,6 +33,7 @@
 - [Case Studies](https://nagarjunak-pixel.github.io/case-studies.html)
 - [Field Guides & Handbooks](https://nagarjunak-pixel.github.io/handbooks.html)
 - [Technical Articles](https://nagarjunak-pixel.github.io/articles.html)
+- [Real-Time Agent Security Oversight, Safety Cases & Tiered Multi-Model Routing](https://nagarjunak-pixel.github.io/articles/real-time-agent-oversight-and-tiered-model-routing-governance.html)
 - [Stopping Compaction Livelock, Multi-Agent Swarm Drift & Memory Poisoning in Production](https://nagarjunak-pixel.github.io/articles/compaction-livelock-swarm-drift-and-evidence-gated-memory.html)
 - [Testing vs. Proving AI Code, Native Recursive Language Models & Vendor-Agnostic Multi-Model Control Planes](https://nagarjunak-pixel.github.io/articles/testing-vs-proving-ai-code-recursive-models-and-vendor-agnostic-gateways.html)
 - [Preventing Self-Induced Compaction Livelock & Cutting Agent Token Burn with Contextual Code Graphs](https://nagarjunak-pixel.github.io/articles/preventing-compaction-livelock-and-graph-backed-agent-context.html)
