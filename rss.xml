@@ -6,7 +6,14 @@
     <atom:link href="https://nagarjunak-pixel.github.io/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Technical architecture articles, regional engineering briefs, open-source releases, and weekly architecture notes by Principal &amp; Distinguished AI Architect Nagarjuna Reddy Kamireddy (Nagarjuna Kamireddy / nagarjunak-pixel).</description>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 02:35:00 +0400</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 02:35:00 +0400</lastBuildDate>
+    <item>
+      <title>Compact Local Workers, Cross-Provider Failover &amp; OpenTelemetry Cost per Verified Task (PrismGate v1.6.0)</title>
+      <link>https://nagarjunak-pixel.github.io/articles/compact-local-workers-cross-provider-failover-and-otel-finops.html</link>
+      <guid isPermaLink="true">https://nagarjunak-pixel.github.io/articles/compact-local-workers-cross-provider-failover-and-otel-finops.html</guid>
+      <pubDate>Fri, 25 Dec 2026 02:35:00 +0400</pubDate>
+      <description>Open-source release PrismGate v1.6.0 introducing LocalWorkerFailoverRouter: deterministic VRAM and zero-retention filtering, distinct-provider failover chains, and zero-dependency OpenTelemetry GenAI span attribution measuring honest cost per verified task (55 tests passing, 98.14% coverage).</description>
+    </item>
     <item>
       <title>Independent Agent Control, Sovereign Local Harnesses &amp; Multi-Provider Resilience</title>
       <link>https://nagarjunak-pixel.github.io/articles/independent-agent-control-local-verification-and-model-portability.html</link>

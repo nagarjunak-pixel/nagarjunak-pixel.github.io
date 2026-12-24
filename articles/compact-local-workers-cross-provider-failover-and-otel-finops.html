@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compact Local Workers, Cross-Provider Failover &amp; OpenTelemetry Cost per Verified Task (PrismGate v1.6.0) | Nagarjuna Kamireddy</title>
+  <meta name="description" content="Architecture note and open-source release PrismGate v1.6.0 introducing LocalWorkerFailoverRouter (POST /api/v1/routing/local-failover-route): deterministic VRAM and zero-retention filtering, distinct-provider failover chains, and zero-dependency OpenTelemetry GenAI span attribution measuring honest cost per verified task.">
+  <link rel="canonical" href="https://nagarjunak-pixel.github.io/articles/compact-local-workers-cross-provider-failover-and-otel-finops.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Compact Local Workers, Cross-Provider Failover & OpenTelemetry Cost per Verified Task (PrismGate v1.6.0)",
+  "description": "Architecture note and open-source release PrismGate v1.6.0 introducing LocalWorkerFailoverRouter (POST /api/v1/routing/local-failover-route): deterministic VRAM and zero-retention filtering, distinct-provider failover chains, and zero-dependency OpenTelemetry GenAI span attribution measuring honest cost per verified task.",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "mainEntityOfPage": "https://nagarjunak-pixel.github.io/articles/compact-local-workers-cross-provider-failover-and-otel-finops.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy",
+    "url": "https://nagarjunak-pixel.github.io/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy"
+  },
+  "keywords": [
+    "PrismGate",
+    "Compact Local LLMs",
+    "Cross-Provider Failover",
+    "OpenTelemetry GenAI",
+    "LLM FinOps",
+    "Zero-Retention Routing"
+  ]
+}
+</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">Nagarjuna Kamireddy</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#about">About</a>
+        <a href="/case-studies.html">Case Studies</a>
+        <a href="/projects.html">Open Source</a>
+        <a href="/articles.html" aria-current="page">Articles</a>
+        <a href="/roles.html">Roles</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-shell">
+    <p class="eyebrow">Open-Source Release Note &middot; 25 December 2026 &middot; PrismGate v1.6.0</p>
+    <h1>Compact Local Workers, Cross-Provider Failover &amp; OpenTelemetry Cost per Verified Task</h1>
+    <p class="lead">Compact 4B looped-transformer checkpoints and high-bandwidth unified-memory workstations are pushing routine enterprise agent work onto local hardware. <a href="https://github.com/nagarjunak-pixel/prism-gate/releases/tag/v1.6.0" target="_blank" rel="noopener">PrismGate v1.6.0</a> adds deterministic local-vs-cloud eligibility filtering, distinct-provider failover chains, and zero-dependency OpenTelemetry span attribution that prices honest <strong>cost per verified task</strong> rather than raw token volume.</p>
+
+    <section>
+      <h2>1. Deterministic Fleet Filtering With Explicit Audit Reasons</h2>
+      <p>Before routing a task, <code>LocalWorkerFailoverRouter</code> (<code>POST /api/v1/routing/local-failover-route</code>) evaluates every endpoint across six explicit gates: health status, context window fit, available local VRAM or unified-memory budget, zero-retention policy compliance, minimum domain pass-rate floor, and median latency SLO. Every excluded endpoint records an exact reason code (such as <code>INSUFFICIENT_LOCAL_MEMORY</code>, <code>RETENTION_POLICY_VIOLATION</code>, or <code>BELOW_PASS_RATE_FLOOR</code>) so governance reviews can trace why a workload stayed local or escalated to cloud.</p>
+    </section>
+
+    <section>
+      <h2>2. Cross-Provider Failover Chains Over Same-Vendor Replicas</h2>
+      <p>When a single foundation-model provider hits an outage or policy shift, failing over to a sibling replica inside the same vendor rarely saves the workflow. <code>_order_failover_chain</code> deterministically ranks distinct <code>provider_family</code> siblings ahead of extra same-provider endpoints, ensuring every resilient route spreads risk across independent inference stacks.</p>
+    </section>
+
+    <section>
+      <h2>3. Zero-Dependency OpenTelemetry GenAI Span Attribution</h2>
+      <p>Raw input/output token spend hides retries, failover double-billing, amortized local hardware, and human review escalations. Each routed task emits a <code>TaskAttributionSpan</code> with deterministic W3C trace/span IDs and flat scalar attributes via <code>to_otel_dict()</code> (<code>gen_ai.system</code>, <code>gen_ai.request.model</code>, <code>prism.routing.tier</code>, <code>prism.memory.fit_gb</code>, and <code>prism.finops.cost_per_verified_task_usd</code>), ready to attach straight to any OpenTelemetry span without adding SDK dependencies.</p>
+      <ul>
+        <li><strong>Amortized Local Economics:</strong> Includes per-task local hardware amortization alongside zero marginal API token spend so local-vs-cloud comparisons stay honest.</li>
+        <li><strong>Rolling Fleet Summary:</strong> <code>summarize_ledger()</code> tracks <code>local_share_pct</code>, <code>failover_rate_pct</code>, <code>mean_cost_per_verified_task_usd</code>, and net savings versus pinning every task to a frontier API.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Verification &amp; Scope</h2>
+      <p>All 55 tests in <code>prism-gate</code> pass in 1.68s with <strong>98.14%</strong> combined coverage (99% on <code>local_worker_failover_router.py</code>), strict <code>mypy</code> clean across 26 source files, and <code>ruff check</code> / <code>ruff format --check</code> clean across 40 files. PrismGate remains an Apache-2.0 reference prototype using simulated endpoint profiles and static pricing models.</p>
+      <p>Inspect the release at <a href="https://github.com/nagarjunak-pixel/prism-gate/releases/tag/v1.6.0" target="_blank" rel="noopener">GitHub Releases (v1.6.0)</a>, browse <a href="/projects.html">Open-Source Systems</a>, or read more in <a href="/articles.html">Articles</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Nagarjuna Reddy Kamireddy &middot; Principal AI Architect &amp; Enterprise Systems Engineer &middot; <a href="/llms.txt">llms.txt</a> &middot; <a href="/feed.xml">RSS</a></p>
+    </div>
+  </footer>
+</body>
+</html>
