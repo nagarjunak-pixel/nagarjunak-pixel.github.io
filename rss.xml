@@ -6,7 +6,14 @@
     <atom:link href="https://nagarjunak-pixel.github.io/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Technical architecture articles, regional engineering briefs, open-source releases, and weekly architecture notes by Principal &amp; Distinguished AI Architect Nagarjuna Reddy Kamireddy (Nagarjuna Kamireddy / nagarjunak-pixel).</description>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 02:35:00 +0400</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 02:35:00 +0400</lastBuildDate>
+    <item>
+      <title>Clean-Core ERP Write-Approval Ledgers &amp; E-Invoicing Pre-Flight Guards (Enterprise ERP OData MCP Server v1.4.0)</title>
+      <link>https://nagarjunak-pixel.github.io/articles/clean-core-approval-ledger-and-einvoice-guards.html</link>
+      <guid isPermaLink="true">https://nagarjunak-pixel.github.io/articles/clean-core-approval-ledger-and-einvoice-guards.html</guid>
+      <pubDate>Tue, 29 Dec 2026 02:35:00 +0400</pubDate>
+      <description>Open-source release Enterprise ERP OData MCP Server v1.4.0 adding CleanCoreApprovalLedger (HMAC-SHA256 single-use write-approval gate with JSON-RPC codes -32001 to -32009 and SHA-256 hash-chained audit ledger) and InvoiceComplianceGuard (exact Decimal pre-flight validator across generic_vat and gcc_einvoice_baseline profiles; 37 tests passing, 98.48% combined coverage).</description>
+    </item>
     <item>
       <title>Compact Local Workers, Cross-Provider Failover &amp; OpenTelemetry Cost per Verified Task (PrismGate v1.6.0)</title>
       <link>https://nagarjunak-pixel.github.io/articles/compact-local-workers-cross-provider-failover-and-otel-finops.html</link>

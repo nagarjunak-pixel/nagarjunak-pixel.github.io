@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clean-Core ERP Write-Approval Ledgers &amp; E-Invoicing Pre-Flight Guards (Enterprise ERP OData MCP Server v1.4.0) | Nagarjuna Kamireddy</title>
+  <meta name="description" content="Release note for Enterprise ERP OData MCP Server v1.4.0 adding CleanCoreApprovalLedger (HMAC-SHA256 single-use write approval gate with SHA-256 hash-chained audit ledger and JSON-RPC codes -32001 to -32009) and InvoiceComplianceGuard (exact Decimal pre-flight validator with generic_vat and gcc_einvoice_baseline profiles).">
+  <link rel="canonical" href="https://nagarjunak-pixel.github.io/articles/clean-core-approval-ledger-and-einvoice-guards.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Clean-Core ERP Write-Approval Ledgers & E-Invoicing Pre-Flight Guards (Enterprise ERP OData MCP Server v1.4.0)",
+  "description": "Release note for Enterprise ERP OData MCP Server v1.4.0 adding CleanCoreApprovalLedger (HMAC-SHA256 single-use write approval gate with SHA-256 hash-chained audit ledger and JSON-RPC codes -32001 to -32009) and InvoiceComplianceGuard (exact Decimal pre-flight validator with generic_vat and gcc_einvoice_baseline profiles).",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "mainEntityOfPage": "https://nagarjunak-pixel.github.io/articles/clean-core-approval-ledger-and-einvoice-guards.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy",
+    "url": "https://nagarjunak-pixel.github.io/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy"
+  },
+  "keywords": [
+    "SAP S/4HANA",
+    "OData v4",
+    "Model Context Protocol",
+    "Clean Core ERP",
+    "Write Approval Gate",
+    "E-Invoicing Compliance",
+    "Audit Ledger"
+  ]
+}
+</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">Nagarjuna Kamireddy</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#about">About</a>
+        <a href="/case-studies.html">Case Studies</a>
+        <a href="/projects.html">Open Source</a>
+        <a href="/articles.html" aria-current="page">Articles</a>
+        <a href="/roles.html">Roles</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-shell">
+    <p class="eyebrow">Open-Source Release Note &middot; 29 December 2026 &middot; Enterprise ERP OData MCP Server v1.4.0</p>
+    <h1>Clean-Core ERP Write-Approval Ledgers &amp; E-Invoicing Pre-Flight Guards</h1>
+    <p class="lead">Giving AI agents read access to ERP metadata is straightforward; letting a workflow initiate state-changing OData writes or tax-invoice postings requires deterministic gates outside the prompt. <a href="https://github.com/nagarjunak-pixel/enterprise-erp-odata-mcp-server/releases/tag/v1.4.0" target="_blank" rel="noopener">Enterprise ERP OData MCP Server v1.4.0</a> adds two pure open-source runtime guards: <code>CleanCoreApprovalLedger</code> and <code>InvoiceComplianceGuard</code>.</p>
+
+    <section>
+      <h2>1. Fail-Closed HMAC Write-Approval Gate (<code>CleanCoreApprovalLedger</code>)</h2>
+      <p>Read-only OData queries (<code>GET</code> and <code>HEAD</code>) continue untouched with an <code>ALLOW_READ</code> ledger record. Every mutating request (<code>POST</code>, <code>PATCH</code>, <code>PUT</code>, <code>DELETE</code>) fails closed unless accompanied by a valid HMAC-SHA256-signed single-use human approval token bound to <code>approver_role</code>, <code>tenant_id</code> (<code>BUKRS</code>), <code>entity_set</code>, <code>http_method</code>, validity window, and canonical SHA-256 <code>payload_digest</code>.</p>
+      <ul>
+        <li><strong>Deterministic JSON-RPC Rejections (<code>-32001</code> to <code>-32009</code>):</strong> Distinct codes isolate missing tokens (<code>MISSING_APPROVAL_TOKEN</code>), bad HMAC signatures (<code>INVALID_TOKEN_SIGNATURE</code>), replay attempts (<code>TOKEN_REPLAYED</code>), premature or expired windows (<code>TOKEN_NOT_YET_VALID</code>, <code>TOKEN_EXPIRED</code>), cross-tenant reuse (<code>TENANT_MISMATCH</code>), entity or verb mismatches (<code>OPERATION_MISMATCH</code>), tampered payloads (<code>PAYLOAD_DIGEST_MISMATCH</code>), and insufficient approver rank (<code>ROLE_INSUFFICIENT</code>).</li>
+        <li><strong>Tamper-Evident Audit Chain:</strong> Every allow or block decision appends to an immutable SHA-256 hash-chained ledger verified via <code>verify_chain()</code>, returning the exact first corrupted sequence index if any historical entry is modified.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Exact Decimal E-Invoicing Pre-Flight Validator (<code>InvoiceComplianceGuard</code>)</h2>
+      <p>Before submitting a tax invoice payload into an ERP staging endpoint, <code>InvoiceComplianceGuard</code> validates mandatory fields and exact <code>Decimal</code> arithmetic under two pluggable profiles: <code>generic_vat</code> and <code>gcc_einvoice_baseline</code>.</p>
+      <ul>
+        <li><strong>ISO-4217 Currency Precision:</strong> Enforces <code>2</code> decimals by default and <code>3</code> decimals for <code>BHD</code>, <code>JOD</code>, <code>KWD</code>, and <code>OMR</code> so rounding drift is caught before ledger posting.</li>
+        <li><strong>Mandatory Profile Checks:</strong> Validates 3-letter ISO currency codes, invoice reference numbers, ISO-8601 issue dates, seller and buyer names, tax-ID formats (<code>15</code>-digit TRN/VAT format in <code>gcc_einvoice_baseline</code>), B2B <code>buyer_tax_id</code>, <code>supply_date</code>, QR readiness flag (<code>qr_payload_present</code>), duplicate sequence references per seller, and line/header tax reconciliation.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Verification &amp; Scope</h2>
+      <p>All <strong>37 tests</strong> in <code>enterprise-erp-odata-mcp-server</code> pass in <code>2.32s</code> (<code>1</code> upstream Starlette deprecation warning) with <strong>98.48%</strong> combined statement and branch coverage (<code>1725/1737</code> statements and <code>547/570</code> branches). Both new modules achieved full statement and branch coverage (<code>clean_core_approval_ledger.py</code>: <code>124/124</code> statements, <code>28/28</code> branches; <code>invoice_compliance_guard.py</code>: <code>119/119</code> statements, <code>40/40</code> branches). GitHub Actions CI run <a href="https://github.com/nagarjunak-pixel/enterprise-erp-odata-mcp-server/actions/runs/52400003519" target="_blank" rel="noopener">52400003519</a> completed with conclusion <code>success</code> on commit <code>bd9d3fd</code>. This Apache-2.0 repository is an open-source reference prototype using synthetic fixtures rather than a live production SAP tenant.</p>
+      <p>Inspect the release at <a href="https://github.com/nagarjunak-pixel/enterprise-erp-odata-mcp-server/releases/tag/v1.4.0" target="_blank" rel="noopener">GitHub Releases (v1.4.0)</a>, browse <a href="/projects.html">Open-Source Systems</a>, or read more in <a href="/articles.html">Articles</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Nagarjuna Reddy Kamireddy &middot; Principal AI Architect &amp; Enterprise Systems Engineer &middot; <a href="/llms.txt">llms.txt</a> &middot; <a href="/feed.xml">RSS</a></p>
+    </div>
+  </footer>
+</body>
+</html>
