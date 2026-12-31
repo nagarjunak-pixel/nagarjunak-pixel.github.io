@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/projects.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
@@ -35,7 +35,7 @@
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/articles.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
@@ -66,17 +66,17 @@
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/llms.txt</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/.well-known/llms.txt</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://nagarjunak-pixel.github.io/llms-full.txt</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
@@ -92,6 +92,11 @@
   <url>
     <loc>https://nagarjunak-pixel.github.io/CITATION.cff</loc>
     <lastmod>2026-12-14</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://nagarjunak-pixel.github.io/articles/stateless-mcp-gateway-tokens-and-finops-governor.html</loc>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.85</priority>
   </url>
   <url>

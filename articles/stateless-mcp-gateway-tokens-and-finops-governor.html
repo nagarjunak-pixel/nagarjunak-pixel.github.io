@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stateless MCP Gateway Capability Tokens &amp; Multi-Agent FinOps Governors (AegisRuntime v1.7.0) | Nagarjuna Kamireddy</title>
+  <meta name="description" content="Release note for AegisRuntime v1.7.0 adding StatelessMCPGatewayGuard (HMAC-SHA256 short-lived wildcard-free capability tokens, subset-only delegation attenuation, instant jti revocation, SHA-256 audit digests) and MultiAgentFinOpsGovernor (token, cost, spawn-depth, fan-out, retry-storm caps, and automatic frontier-to-compact tier routing).">
+  <link rel="canonical" href="https://nagarjunak-pixel.github.io/articles/stateless-mcp-gateway-tokens-and-finops-governor.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Stateless MCP Gateway Capability Tokens & Multi-Agent FinOps Governors (AegisRuntime v1.7.0)",
+  "description": "Release note for AegisRuntime v1.7.0 adding StatelessMCPGatewayGuard (HMAC-SHA256 short-lived wildcard-free capability tokens, subset-only delegation attenuation, instant jti revocation, SHA-256 audit digests) and MultiAgentFinOpsGovernor (token, cost, spawn-depth, fan-out, retry-storm caps, and automatic frontier-to-compact tier routing).",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "mainEntityOfPage": "https://nagarjunak-pixel.github.io/articles/stateless-mcp-gateway-tokens-and-finops-governor.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy",
+    "url": "https://nagarjunak-pixel.github.io/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://nagarjunak-pixel.github.io/#person",
+    "name": "Nagarjuna Reddy Kamireddy"
+  },
+  "keywords": [
+    "Model Context Protocol",
+    "Agent Governance",
+    "Zero-Trust Capability Tokens",
+    "LLM FinOps",
+    "Multi-Agent Systems",
+    "AegisRuntime",
+    "Pre-Execution Policy"
+  ]
+}
+</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">Nagarjuna Kamireddy</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#about">About</a>
+        <a href="/case-studies.html">Case Studies</a>
+        <a href="/projects.html">Open Source</a>
+        <a href="/articles.html" aria-current="page">Articles</a>
+        <a href="/roles.html">Roles</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article-shell">
+    <p class="eyebrow">Open-Source Release Note &middot; 1 January 2027 &middot; AegisRuntime v1.7.0</p>
+    <h1>Stateless MCP Gateway Capability Tokens &amp; Multi-Agent FinOps Governors</h1>
+    <p class="lead">Stateless Model Context Protocol (MCP) servers simplify horizontal scaling, yet shared static API keys leave enterprise teams blind to which agent called a tool, under whose authority, and how much retry fan-out cost overnight. <a href="https://github.com/nagarjunak-pixel/aegis-runtime/releases/tag/v1.7.0" target="_blank" rel="noopener">AegisRuntime v1.7.0</a> introduces two deterministic pre-execution control modules in <code>src/aegis/policy/mcp_gateway_finops.py</code>, exposed through <code>POST /api/v1/guard/mcp-gateway-finops</code>.</p>
+
+    <section>
+      <h2>1. Short-Lived Scoped MCP Tokens (<code>StatelessMCPGatewayGuard</code>)</h2>
+      <p>Every tool call passes through a constant-time HMAC-SHA256 verification gate before execution. Tokens bind <code>tenant_id</code>, <code>agent_id</code>, <code>acting_principal</code>, explicit wildcard-free tool names, capability scopes (<code>read</code>, <code>propose</code>, <code>write</code>, <code>delete</code>, <code>admin</code>), payload byte ceilings, TTL hard caps, and bounded use counts.</p>
+      <ul>
+        <li><strong>Deterministic Rejections:</strong> Distinct reason codes isolate malformed tokens, bad signatures, clock-skew violations, expired tokens, wrong tenants, revoked <code>jti</code> identifiers, unapproved tools or scopes, oversized payloads, and exhausted use counts, each paired with a canonical SHA-256 <code>audit_digest</code>.</li>
+        <li><strong>Subset-Only Attenuation:</strong> Calling <code>attenuate_token()</code> delegates narrower capabilities to sub-agents while blocking privilege escalation across tools, scopes, TTL, payload ceiling, use count, cross-tenant hops, and maximum delegation depth.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Pre-Execution Multi-Agent FinOps Control (<code>MultiAgentFinOpsGovernor</code>)</h2>
+      <p>Autonomous multi-step loops multiply inference spend rapidly when spawn trees and step retries run unchecked. <code>MultiAgentFinOpsGovernor</code> enforces admission checks before model inference or tool calls run, then reconciles actual usage into an honest unit-economics ledger.</p>
+      <ul>
+        <li><strong>Fan-Out &amp; Loop Breakers:</strong> Rejects new sub-agents exceeding <code>max_spawn_depth</code> or <code>max_children_per_parent</code>, halts repeated retries past <code>max_retries_per_step</code>, and enforces hard workflow ceilings on tokens, cost USD, and tool calls.</li>
+        <li><strong>Frontier-to-Compact Tiering:</strong> When projected frontier spend exceeds <code>frontier_cost_ratio_cap</code> after budget utilization passes <code>soft_downgrade_ratio</code>, admission either routes the step to a compact model tier (<code>ROUTE_TO_COMPACT_TIER</code>) or hard-blocks it (<code>FRONTIER_RATIO_CAP_EXCEEDED</code>).</li>
+        <li><strong>Actual Reconciliation:</strong> <code>reconcile_step()</code> and <code>snapshot()</code> report observed <code>cost_per_completed_task_usd</code>, <code>frontier_share</code>, and <code>retry_waste_ratio</code> alongside admitted, blocked, and downgraded step counts.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Verification &amp; Scope</h2>
+      <p>All <strong>119 tests</strong> in <code>aegis-runtime</code> pass under Python 3.12 with <code>ruff check</code>, <code>ruff format --check</code>, and strict <code>mypy</code> (<code>43</code> source files) reporting zero errors (<code>1</code> upstream Starlette deprecation warning). Formatting cleanup commit <code>9079ae7</code> follows release tag <code>v1.7.0</code> (<code>37cd011</code>) to restore clean CI formatting across both new and prior modules. This Apache-2.0 repository is an open-source reference implementation exercised with synthetic fixtures rather than a live production ERP or banking tenant.</p>
+      <p>Inspect the release at <a href="https://github.com/nagarjunak-pixel/aegis-runtime/releases/tag/v1.7.0" target="_blank" rel="noopener">GitHub Releases (v1.7.0)</a>, browse <a href="/projects.html">Open-Source Systems</a>, or read more in <a href="/articles.html">Articles</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2027 Nagarjuna Reddy Kamireddy &middot; Principal AI Architect &amp; Enterprise Systems Engineer &middot; <a href="/llms.txt">llms.txt</a> &middot; <a href="/feed.xml">RSS</a></p>
+    </div>
+  </footer>
+</body>
+</html>
